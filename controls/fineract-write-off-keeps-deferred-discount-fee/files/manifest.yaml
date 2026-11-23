@@ -1,0 +1,45 @@
+# Gold-traces manifest for the working-capital-loan write-off path. See the appmap-gold-traces skill.
+# Recording is server-side: the boot jar runs under -javaagent with request recording on, and the
+# runner is the project's Cucumber E2E suite over HTTPS. The engine's in-process `update --record`
+# cannot drive this; see reproduce.sh for the start/record/stop sequence.
+schema_version: 2
+
+revisions:
+  base: {sha: 1bb89089ebf8a00544d63f2fd23c3bff7cfe93c1, committed: "2026-09-11T14:09:56Z", note: main before apache/fineract#6428 (merge of #6431)}
+  head: {sha: 3597c668fad621ac4783725e96396153c7d6e9c0, committed: "2026-09-11T14:16:44Z", note: merge commit of apache/fineract#6428}
+
+commands:
+  framework: gradle
+  runner: >-
+    ./gradlew :fineract-e2e-tests-runner:cucumber -x spotlessCheck -x allureReport
+    -Pcucumber.features=src/test/resources/features-appmap-probe/WriteOffDiscountFeeProbe.feature
+  record_env:
+    JAVA_HOME: /home/ubuntu/.jdks/jdk-25.0.4.1+1
+    INITIALIZATION_ENABLED: "true"   # fresh database: the E2E suite seeds products, GL accounts and jobs once. Set to "false" (explicitly) on a database already seeded
+    TESTDB_USERNAME: root
+    TESTDB_PASSWORD: postgres
+
+entries:
+  - feature: wc-loan-write-off
+    test_file: fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/WriteOffDiscountFeeProbe.feature
+    test_name: write-off releases remaining unrealized discount fee and undo restores it - UC24
+    appmap_path: files/traces/{base,head}/uc24_writeoff.appmap.json
+    summary: >-
+      POST /working-capital-loans/{id}/transactions?command=writeoff with 990.39 of discount fee still deferred.
+      Anchor: WorkingCapitalLoanWriteOffWriteServiceImpl#writeOff. On base the tree ends after postJournalEntries
+      (246 events, 76 SQL, 2 journal rows). On head processFinalDiscountFeeAmortization follows it
+      (312 events, 91 SQL, 4 journal rows, one more m_wc_loan_transaction insert). Identical counts on two runs per side.
+  - feature: wc-loan-undo-write-off
+    test_file: fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/WriteOffDiscountFeeProbe.feature
+    test_name: write-off with unrealized discount fee, state only
+    appmap_path: files/traces/{base,head}/state_undo-writeoff.appmap.json
+    summary: >-
+      Undo of the write-off above. Base reverses the write-off only (242 events). Head first calls
+      undoFinalDiscountFeeAmortization, which reverses the linked amortization and its two journal rows (314 events).
+  - feature: wc-loan-write-off-after-charge-off
+    test_file: fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/WriteOffDiscountFeeProbe.feature
+    test_name: write-off after charge-off does not amortize the discount fee twice and both undos restore income - UC27
+    appmap_path: files/traces/{base,head}/uc27_{chargeoff,writeoff,undo-writeoff,undo-chargeoff}.appmap.json
+    summary: >-
+      Control: the charge-off already released the fee on both sides, so the write-off adds no amortization on
+      either (246 vs 248 events, same 2 journal rows). Passes on base and head.

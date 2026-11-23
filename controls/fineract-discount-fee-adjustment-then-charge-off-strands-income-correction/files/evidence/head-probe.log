@@ -1,0 +1,540 @@
+> Task :buildSrc:extractPluginRequests UP-TO-DATE
+> Task :buildSrc:generatePluginAdapters UP-TO-DATE
+> Task :buildSrc:compileJava UP-TO-DATE
+> Task :buildSrc:compileGroovy UP-TO-DATE
+> Task :buildSrc:compileGroovyPlugins UP-TO-DATE
+> Task :buildSrc:pluginDescriptors UP-TO-DATE
+> Task :buildSrc:processResources UP-TO-DATE
+> Task :buildSrc:classes UP-TO-DATE
+> Task :buildSrc:jar UP-TO-DATE
+
+> Configure project :
+matching ref: COMMIT - 6689f02bc25898a9fffa8aca81b1b6af4c7eee13
+  ref configuration: COMMIT - pattern: null
+    version: ${describe.tag.version.major}.${describe.tag.version.minor.next}.0-SNAPSHOT
+    describeTagPattern: .*(\d+\.\d+\.\d+).*
+    describeTagFirstParent: false
+
+project version: 1.16.0-SNAPSHOT
+
+> Task :spotlessInternalRegisterDependencies UP-TO-DATE
+> Task :fineract-avro-schemas:preprocessAvroSchemas UP-TO-DATE
+> Task :fineract-avro-schemas:spotlessJson UP-TO-DATE
+> Task :fineract-avro-schemas:spotlessJsonApply UP-TO-DATE
+> Task :fineract-command:compileJava UP-TO-DATE
+> Task :fineract-validation:compileJava UP-TO-DATE
+> Task :fineract-command:processResources UP-TO-DATE
+> Task :fineract-command:classes UP-TO-DATE
+> Task :fineract-avro-schemas:buildJavaSdk UP-TO-DATE
+> Task :fineract-command:jar UP-TO-DATE
+> Task :fineract-validation:processResources UP-TO-DATE
+> Task :fineract-validation:classes UP-TO-DATE
+> Task :fineract-avro-schemas:compileJava UP-TO-DATE
+> Task :fineract-avro-schemas:processResources UP-TO-DATE
+> Task :fineract-avro-schemas:classes UP-TO-DATE
+> Task :fineract-avro-schemas:jar UP-TO-DATE
+> Task :fineract-validation:jar UP-TO-DATE
+> Task :fineract-command-audit:compileJava UP-TO-DATE
+> Task :fineract-command-audit:processResources UP-TO-DATE
+> Task :fineract-command-audit:classes UP-TO-DATE
+> Task :fineract-command-audit:jar UP-TO-DATE
+> Task :fineract-document:processResources NO-SOURCE
+> Task :fineract-command-jdbc:compileJava UP-TO-DATE
+> Task :fineract-command-jdbc:processResources UP-TO-DATE
+> Task :fineract-command-jdbc:classes UP-TO-DATE
+> Task :fineract-command-jdbc:jar UP-TO-DATE
+
+> Task :fineract-tax:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-tax with 44 managed classes from 2 modules
+
+> Task :fineract-tax:processResources NO-SOURCE
+
+> Task :fineract-core:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-core with 40 managed classes from 1 modules
+
+> Task :fineract-charge:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-charge with 47 managed classes from 3 modules
+
+> Task :fineract-core:compileJava UP-TO-DATE
+> Task :fineract-core:processResources NO-SOURCE
+> Task :fineract-core:classes UP-TO-DATE
+> Task :fineract-charge:processResources UP-TO-DATE
+> Task :fineract-core:jar UP-TO-DATE
+
+> Task :fineract-branch:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-branch with 59 managed classes from 5 modules
+
+> Task :fineract-branch:processResources UP-TO-DATE
+> Task :fineract-tax:compileJava UP-TO-DATE
+> Task :fineract-tax:classes UP-TO-DATE
+> Task :fineract-tax:jar UP-TO-DATE
+> Task :fineract-document:compileJava UP-TO-DATE
+> Task :fineract-document:classes UP-TO-DATE
+> Task :fineract-charge:compileJava UP-TO-DATE
+> Task :fineract-charge:classes UP-TO-DATE
+> Task :fineract-document:jar UP-TO-DATE
+> Task :fineract-charge:jar UP-TO-DATE
+
+> Task :fineract-accounting:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-accounting with 55 managed classes from 4 modules
+
+> Task :fineract-accounting:compileJava UP-TO-DATE
+> Task :fineract-accounting:processResources UP-TO-DATE
+> Task :fineract-accounting:classes UP-TO-DATE
+> Task :fineract-accounting:jar UP-TO-DATE
+> Task :fineract-branch:compileJava UP-TO-DATE
+> Task :fineract-branch:classes UP-TO-DATE
+> Task :fineract-branch:jar UP-TO-DATE
+
+> Task :fineract-cob:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-cob with 42 managed classes from 2 modules
+
+> Task :fineract-cob:compileJava UP-TO-DATE
+> Task :fineract-cob:processResources NO-SOURCE
+> Task :fineract-cob:classes UP-TO-DATE
+> Task :fineract-cob:jar UP-TO-DATE
+> Task :fineract-report:compileJava UP-TO-DATE
+> Task :fineract-report:processResources NO-SOURCE
+> Task :fineract-report:classes UP-TO-DATE
+> Task :fineract-report:jar UP-TO-DATE
+
+> Task :fineract-rates:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-rates with 42 managed classes from 2 modules
+
+> Task :fineract-rates:compileJava UP-TO-DATE
+> Task :fineract-rates:processResources UP-TO-DATE
+> Task :fineract-rates:classes UP-TO-DATE
+> Task :fineract-rates:jar UP-TO-DATE
+
+> Task :fineract-investor:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-investor with 122 managed classes from 8 modules
+
+> Task :fineract-investor:processResources UP-TO-DATE
+
+> Task :fineract-security:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-security with 42 managed classes from 2 modules
+
+> Task :fineract-security:compileJava UP-TO-DATE
+> Task :fineract-security:processResources NO-SOURCE
+> Task :fineract-security:classes UP-TO-DATE
+> Task :fineract-security:jar UP-TO-DATE
+> Task :fineract-e2e-tests-core:compileJava NO-SOURCE
+> Task :fineract-e2e-tests-core:processResources NO-SOURCE
+> Task :fineract-e2e-tests-core:classes UP-TO-DATE
+> Task :fineract-e2e-tests-core:processTestResources UP-TO-DATE
+> Task :fineract-e2e-tests-runner:compileJava NO-SOURCE
+> Task :fineract-e2e-tests-runner:processResources NO-SOURCE
+> Task :fineract-e2e-tests-runner:classes UP-TO-DATE
+
+> Task :fineract-loan:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-loan with 114 managed classes from 7 modules
+
+> Task :fineract-loan:compileJava UP-TO-DATE
+> Task :fineract-loan:processResources UP-TO-DATE
+> Task :fineract-loan:classes UP-TO-DATE
+
+> Task :fineract-savings:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-savings with 82 managed classes from 7 modules
+
+> Task :fineract-loan:jar UP-TO-DATE
+> Task :fineract-savings:compileJava UP-TO-DATE
+> Task :fineract-investor:compileJava UP-TO-DATE
+> Task :fineract-savings:processResources UP-TO-DATE
+> Task :fineract-investor:classes UP-TO-DATE
+> Task :fineract-savings:classes UP-TO-DATE
+> Task :fineract-savings:jar UP-TO-DATE
+> Task :fineract-investor:jar UP-TO-DATE
+
+> Task :fineract-loan-origination:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-loan-origination with 142 managed classes from 9 modules
+
+> Task :fineract-loan-origination:processResources UP-TO-DATE
+> Task :fineract-e2e-tests-runner:processTestResources
+
+> Task :fineract-progressive-loan:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-progressive-loan with 117 managed classes from 8 modules
+
+> Task :fineract-progressive-loan:compileJava UP-TO-DATE
+> Task :fineract-progressive-loan:processResources UP-TO-DATE
+> Task :fineract-progressive-loan:classes UP-TO-DATE
+> Task :fineract-progressive-loan:jar UP-TO-DATE
+
+> Task :fineract-working-capital-loan:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-working-capital-loan with 139 managed classes from 8 modules
+
+> Task :fineract-working-capital-loan:compileJava UP-TO-DATE
+> Task :fineract-working-capital-loan:processResources UP-TO-DATE
+> Task :fineract-working-capital-loan:classes UP-TO-DATE
+> Task :fineract-working-capital-loan:jar UP-TO-DATE
+> Task :fineract-loan-origination:compileJava UP-TO-DATE
+> Task :fineract-loan-origination:classes UP-TO-DATE
+> Task :fineract-loan-origination:jar UP-TO-DATE
+> Task :fineract-client-feign:spotlessMisc UP-TO-DATE
+> Task :fineract-client-feign:spotlessMiscApply UP-TO-DATE
+> Task :fineract-client-feign:processResources UP-TO-DATE
+
+> Task :fineract-provider:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-provider with 272 managed classes from 15 modules
+
+> Task :fineract-provider:compileJava UP-TO-DATE
+> Task :fineract-provider:generateGitProperties
+> Task :fineract-provider:generateRebelMain UP-TO-DATE
+> Task :fineract-provider:processResources UP-TO-DATE
+> Task :fineract-provider:classes
+> Task :fineract-provider:prepareInputYaml UP-TO-DATE
+> Task :fineract-provider:resolve UP-TO-DATE
+> Task :fineract-client-feign:buildJavaSdk UP-TO-DATE
+> Task :fineract-client-feign:cleanupGeneratedJavaFiles UP-TO-DATE
+> Task :fineract-client-feign:licenseFormatMain UP-TO-DATE
+> Task :fineract-client-feign:compileJava UP-TO-DATE
+> Task :fineract-client-feign:classes UP-TO-DATE
+> Task :fineract-client-feign:jar UP-TO-DATE
+> Task :fineract-e2e-tests-core:compileTestJava UP-TO-DATE
+> Task :fineract-e2e-tests-core:testClasses UP-TO-DATE
+> Task :fineract-e2e-tests-runner:compileTestJava UP-TO-DATE
+> Task :fineract-e2e-tests-runner:testClasses
+19:03:16.025 [main] INFO  o.a.f.t.s.hook.InitializingHook - Setting up global defaults for Fineract
+> Task :fineract-e2e-tests-runner:cucumber
+
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/home/ubuntu/.gradle/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.17.8/f09415827a71be7ed621c7bd02550678f28bc81c/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+@SerialChargeAccrualConfig @WorkingCapital @AppMapProbe
+Scenario: Verify Working Capital charge-off accounting: same-day discount fee adjustment below realized income posts amortization adjustment - UC54                                   # fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/DiscountFeeAdjustmentBeforeTerminalProbe.feature:7
+  ✔ Given Admin sets the business date to "01 January 2026"                                                                                                                           # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+19:03:53.155 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan created with ID: 1
+19:03:53.220 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan 1 approve successful
+19:03:53.292 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan 1 disburse successful
+  ✔ And Admin creates a client with random data and creates-approves-disburses a working capital loan with the following data:                                                        # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.createClientAndDisburseWorkingCapitalLoanWithData(io.cucumber.datatable.DataTable)
+      | LoanProduct              | submittedOnDate | expectedDisbursementDate | principalAmount | totalPayment | periodPaymentRate | discount |
+      | WCLP_ADVANCED_ACCOUNTING | 01 January 2026 | 01 January 2026          | 9000            | 100000       | 18                | 0        |
+  ✔ And Admin adds Discount fee with "1000" amount on Working Capital loan account for last disbursement                                                                              # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.addDiscountFeeWCLoanDisbursement(java.lang.String)
+  ✔ When Admin sets the business date to "02 January 2026"                                                                                                                            # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Customer makes repayment on "02 January 2026" with 50 transaction amount on Working Capital loan                                                                              # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.makeWorkingCapitalLoanRepayment(java.lang.String,double)
+  ✔ And Admin sets the business date to "03 January 2026"                                                                                                                             # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Admin runs inline COB job for Working Capital Loan by loanId                                                                                                                  # org.apache.fineract.test.stepdef.common.WorkingCapitalLoanCobStepDef.runWorkingCapitalInlineCOBByLoanId()
+19:03:53.876 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Verified working capital loan account data for loan ID: 1
+  ✔ And Working capital loan account has the correct data:                                                                                                                            # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanAccountData(io.cucumber.datatable.DataTable)
+      | principal | totalPaidPrincipal | realizedIncome | unrealizedIncome | overpaymentAmount |
+      | 10000.0   | 50.0               | 9.61           | 990.39           | 0.0               |
+  ✔ When Admin sets the business date to "04 January 2026"                                                                                                                            # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Admin adds Discount fee adjustment with "995" amount on transaction date "04 January 2026" on Working Capital loan account for last discount                                  # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.addDiscountFeeAdjustmentWCLoanWithTransactionDate(java.lang.String,java.lang.String)
+19:03:54.046 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Charged off working capital loan 1 on 04 January 2026
+  ✔ And Admin charges off the Working Capital loan on "04 January 2026"                                                                                                               # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.chargeOffWCLoan(java.lang.String)
+  ✔ Then Working Capital Loan Transactions tab has a "DISCOUNT_FEE_AMORTIZATION_ADJUSTMENT" transaction with date "04 January 2026" which has the following Journal entries:          # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanTransactionJournalEntries(java.lang.String,java.lang.String,io.cucumber.datatable.DataTable)
+      | Type      | Account code | Account name              | Debit | Credit |
+      | EXPENSE   | 744007       | Credit Loss/Bad Debt      | 4.61  |        |
+      | LIABILITY | 240005       | Deferred Interest Revenue |       | 4.61   |
+  ✔ And Working Capital Loan has transactions:                                                                                                                                        # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.workingCapitalLoanHasTransactions(io.cucumber.datatable.DataTable)
+      | transactionDate | type                                 | transactionAmount | principalPortion | feeChargesPortion | penaltyChargesPortion | reversed |
+      | 01 January 2026 | Disbursement                         | 9000.0            | 9000.0           | 0.0               | 0.0                   | false    |
+      | 01 January 2026 | Discount Fee                         | 1000.0            | 1000.0           | 0.0               | 0.0                   | false    |
+      | 02 January 2026 | Repayment                            | 50.0              | 50.0             | 0.0               | 0.0                   | false    |
+      | 02 January 2026 | Discount Fee Amortization            | 9.61              |                  |                   |                       | false    |
+      | 04 January 2026 | Discount Fee Adjustment              | 995.0             | 995.0            | 0.0               | 0.0                   | false    |
+      | 04 January 2026 | Charge-off                           | 8955.0            | 8955.0           | 0.0               | 0.0                   | false    |
+      | 04 January 2026 | Discount Fee Amortization Adjustment | 4.61              |                  |                   |                       | false    |
+19:03:54.191 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Verified working capital loan account data for loan ID: 1
+  ✔ And Working capital loan account has the correct data:                                                                                                                            # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanAccountData(io.cucumber.datatable.DataTable)
+      | principal | totalPaidPrincipal | realizedIncome | unrealizedIncome | overpaymentAmount |
+      | 9005.0    | 50.0               | 5.0            | 0.0              | 0.0               |
+  ✔ When Admin sets the business date to "04 February 2026"                                                                                                                           # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Admin runs inline COB job for Working Capital Loan by loanId                                                                                                                  # org.apache.fineract.test.stepdef.common.WorkingCapitalLoanCobStepDef.runWorkingCapitalInlineCOBByLoanId()
+19:03:55.613 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Verified working capital loan account data for loan ID: 1
+  ✔ And Working capital loan account has the correct data:                                                                                                                            # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanAccountData(io.cucumber.datatable.DataTable)
+      | principal | totalPaidPrincipal | realizedIncome | unrealizedIncome | overpaymentAmount |
+      | 9005.0    | 50.0               | 5.0            | 0.0              | 0.0               |
+19:03:55.677 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Undid charge-off on working capital loan 1
+  ✔ When Admin undoes the charge-off on the Working Capital loan                                                                                                                      # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.undoChargeOffWCLoan()
+  ✔ Then Working Capital Loan Transactions tab has a reversed "DISCOUNT_FEE_AMORTIZATION_ADJUSTMENT" transaction with date "04 January 2026" which has the following Journal entries: # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyReversedWorkingCapitalLoanTransactionJournalEntries(java.lang.String,java.lang.String,io.cucumber.datatable.DataTable)
+      | Type      | Account code | Account name              | Debit | Credit |
+      | EXPENSE   | 744007       | Credit Loss/Bad Debt      | 4.61  |        |
+      | LIABILITY | 240005       | Deferred Interest Revenue |       | 4.61   |
+      | EXPENSE   | 744007       | Credit Loss/Bad Debt      |       | 4.61   |
+      | LIABILITY | 240005       | Deferred Interest Revenue | 4.61  |        |
+  ✔ And Working Capital Loan has transactions:                                                                                                                                        # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.workingCapitalLoanHasTransactions(io.cucumber.datatable.DataTable)
+      | transactionDate | type                                 | transactionAmount | principalPortion | feeChargesPortion | penaltyChargesPortion | reversed |
+      | 01 January 2026 | Disbursement                         | 9000.0            | 9000.0           | 0.0               | 0.0                   | false    |
+      | 01 January 2026 | Discount Fee                         | 1000.0            | 1000.0           | 0.0               | 0.0                   | false    |
+      | 02 January 2026 | Repayment                            | 50.0              | 50.0             | 0.0               | 0.0                   | false    |
+      | 02 January 2026 | Discount Fee Amortization            | 9.61              |                  |                   |                       | false    |
+      | 04 January 2026 | Discount Fee Adjustment              | 995.0             | 995.0            | 0.0               | 0.0                   | false    |
+      | 04 January 2026 | Charge-off                           | 8955.0            | 8955.0           | 0.0               | 0.0                   | true     |
+      | 04 January 2026 | Discount Fee Amortization Adjustment | 4.61              |                  |                   |                       | true     |
+19:03:55.776 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Verified working capital loan account data for loan ID: 1
+  ✔ And Working capital loan account has the correct data:                                                                                                                            # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanAccountData(io.cucumber.datatable.DataTable)
+      | principal | totalPaidPrincipal | realizedIncome | unrealizedIncome | overpaymentAmount |
+      | 9005.0    | 50.0               | 9.61           | 0.0              | 0.0               |
+  ✔ Then Admin closes the Working Capital loan with a full repayment on "04 February 2026"                                                                                            # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.closeWorkingCapitalLoanWithFullRepayment(java.lang.String)
+
+@SerialChargeAccrualConfig @WorkingCapital @AppMapProbe
+Scenario: Verify Working Capital charge-off accounting: undo of same-day discount fee adjustment on charged-off loan re-derives the final discount fee correction - UC55              # fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/DiscountFeeAdjustmentBeforeTerminalProbe.feature:66
+  ✔ Given Admin sets the business date to "01 January 2026"                                                                                                                           # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+19:03:56.217 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan created with ID: 2
+19:03:56.242 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan 2 approve successful
+19:03:56.283 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan 2 disburse successful
+  ✔ And Admin creates a client with random data and creates-approves-disburses a working capital loan with the following data:                                                        # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.createClientAndDisburseWorkingCapitalLoanWithData(io.cucumber.datatable.DataTable)
+      | LoanProduct              | submittedOnDate | expectedDisbursementDate | principalAmount | totalPayment | periodPaymentRate | discount |
+      | WCLP_ADVANCED_ACCOUNTING | 01 January 2026 | 01 January 2026          | 9000            | 100000       | 18                | 0        |
+  ✔ And Admin adds Discount fee with "1000" amount on Working Capital loan account for last disbursement                                                                              # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.addDiscountFeeWCLoanDisbursement(java.lang.String)
+  ✔ When Admin sets the business date to "02 January 2026"                                                                                                                            # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Customer makes repayment on "02 January 2026" with 50 transaction amount on Working Capital loan                                                                              # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.makeWorkingCapitalLoanRepayment(java.lang.String,double)
+  ✔ And Admin sets the business date to "03 January 2026"                                                                                                                             # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Admin runs inline COB job for Working Capital Loan by loanId                                                                                                                  # org.apache.fineract.test.stepdef.common.WorkingCapitalLoanCobStepDef.runWorkingCapitalInlineCOBByLoanId()
+19:03:56.573 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Verified working capital loan account data for loan ID: 2
+  ✔ And Working capital loan account has the correct data:                                                                                                                            # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanAccountData(io.cucumber.datatable.DataTable)
+      | principal | totalPaidPrincipal | realizedIncome | unrealizedIncome | overpaymentAmount |
+      | 10000.0   | 50.0               | 9.61           | 990.39           | 0.0               |
+  ✔ When Admin sets the business date to "04 January 2026"                                                                                                                            # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Admin adds Discount fee adjustment with "995" amount on transaction date "04 January 2026" on Working Capital loan account for last discount                                  # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.addDiscountFeeAdjustmentWCLoanWithTransactionDate(java.lang.String,java.lang.String)
+19:03:56.678 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Charged off working capital loan 2 on 04 January 2026
+  ✔ And Admin charges off the Working Capital loan on "04 January 2026"                                                                                                               # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.chargeOffWCLoan(java.lang.String)
+  ✔ Then Working Capital Loan Transactions tab has a "DISCOUNT_FEE_AMORTIZATION_ADJUSTMENT" transaction with date "04 January 2026" which has the following Journal entries:          # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanTransactionJournalEntries(java.lang.String,java.lang.String,io.cucumber.datatable.DataTable)
+      | Type      | Account code | Account name              | Debit | Credit |
+      | EXPENSE   | 744007       | Credit Loss/Bad Debt      | 4.61  |        |
+      | LIABILITY | 240005       | Deferred Interest Revenue |       | 4.61   |
+19:03:56.746 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Verified working capital loan account data for loan ID: 2
+  ✔ And Working capital loan account has the correct data:                                                                                                                            # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanAccountData(io.cucumber.datatable.DataTable)
+      | principal | totalPaidPrincipal | realizedIncome | unrealizedIncome | overpaymentAmount | chargedOff |
+      | 9005.0    | 50.0               | 5.0            | 0.0              | 0.0               | true       |
+  ✔ When Admin undo the last Discount fee adjustment on Working Capital loan account                                                                                                  # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.undoLastDiscountFeeAdjustmentWCLoan()
+19:03:56.922 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Verified working capital loan account data for loan ID: 2
+  ✔ Then Working capital loan account has the correct data:                                                                                                                           # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanAccountData(io.cucumber.datatable.DataTable)
+      | discount | principal | totalPaidPrincipal | realizedIncome | unrealizedIncome | overpaymentAmount | chargedOff |
+      | 1000.0   | 10000.0   | 50.0               | 1000.0         | 0.0              | 0.0               | true       |
+  ✔ Then Working Capital Loan Transactions tab has a "CHARGE_OFF" transaction with date "04 January 2026" which has the following Journal entries:                                    # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanTransactionJournalEntries(java.lang.String,java.lang.String,io.cucumber.datatable.DataTable)
+      | Type    | Account code | Account name         | Debit  | Credit |
+      | EXPENSE | 744007       | Credit Loss/Bad Debt | 8955.0 |        |
+      | ASSET   | 112601       | Loans Receivable     |        | 8955.0 |
+      | EXPENSE | 744007       | Credit Loss/Bad Debt |        | 8955.0 |
+      | ASSET   | 112601       | Loans Receivable     | 8955.0 |        |
+      | EXPENSE | 744007       | Credit Loss/Bad Debt | 9950.0 |        |
+      | ASSET   | 112601       | Loans Receivable     |        | 9950.0 |
+  ✔ Then Working Capital Loan Transactions tab has a reversed "DISCOUNT_FEE_AMORTIZATION_ADJUSTMENT" transaction with date "04 January 2026" which has the following Journal entries: # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyReversedWorkingCapitalLoanTransactionJournalEntries(java.lang.String,java.lang.String,io.cucumber.datatable.DataTable)
+      | Type      | Account code | Account name              | Debit | Credit |
+      | EXPENSE   | 744007       | Credit Loss/Bad Debt      | 4.61  |        |
+      | LIABILITY | 240005       | Deferred Interest Revenue |       | 4.61   |
+      | EXPENSE   | 744007       | Credit Loss/Bad Debt      |       | 4.61   |
+      | LIABILITY | 240005       | Deferred Interest Revenue | 4.61  |        |
+  ✔ Then Working Capital Loan Transactions tab has a "DISCOUNT_FEE_AMORTIZATION" transaction with date "04 January 2026" which has the following Journal entries:                     # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanTransactionJournalEntries(java.lang.String,java.lang.String,io.cucumber.datatable.DataTable)
+      | Type      | Account code | Account name              | Debit  | Credit |
+      | LIABILITY | 240005       | Deferred Interest Revenue | 990.39 |        |
+      | EXPENSE   | 744007       | Credit Loss/Bad Debt      |        | 990.39 |
+  ✔ And Working Capital Loan has transactions:                                                                                                                                        # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.workingCapitalLoanHasTransactions(io.cucumber.datatable.DataTable)
+      | transactionDate | type                                 | transactionAmount | principalPortion | feeChargesPortion | penaltyChargesPortion | reversed |
+      | 01 January 2026 | Disbursement                         | 9000.0            | 9000.0           | 0.0               | 0.0                   | false    |
+      | 01 January 2026 | Discount Fee                         | 1000.0            | 1000.0           | 0.0               | 0.0                   | false    |
+      | 02 January 2026 | Repayment                            | 50.0              | 50.0             | 0.0               | 0.0                   | false    |
+      | 02 January 2026 | Discount Fee Amortization            | 9.61              |                  |                   |                       | false    |
+      | 04 January 2026 | Discount Fee Adjustment              | 995.0             | 995.0            | 0.0               | 0.0                   | true     |
+      | 04 January 2026 | Charge-off                           | 9950.0            | 9950.0           | 0.0               | 0.0                   | false    |
+      | 04 January 2026 | Discount Fee Amortization Adjustment | 4.61              |                  |                   |                       | true     |
+      | 04 January 2026 | Discount Fee Amortization            | 990.39            |                  |                   |                       | false    |
+  ✔ Then Admin closes the Working Capital loan with all obligations met with a full repayment on "04 January 2026"                                                                    # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.closeObligationsMetWorkingCapitalLoanWithFullRepayment(java.lang.String)
+
+@SerialChargeAccrualConfig @WorkingCapital @AppMapProbe
+Scenario: Verify Working Capital charge-off accounting: backdated discount fee adjustment below realized income on charged-off loan posts the negative final correction - UC56 # fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/DiscountFeeAdjustmentBeforeTerminalProbe.feature:126
+  ✔ Given Admin sets the business date to "01 January 2026"                                                                                                                    # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+19:03:57.445 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan created with ID: 3
+19:03:57.468 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan 3 approve successful
+19:03:57.502 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan 3 disburse successful
+  ✔ And Admin creates a client with random data and creates-approves-disburses a working capital loan with the following data:                                                 # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.createClientAndDisburseWorkingCapitalLoanWithData(io.cucumber.datatable.DataTable)
+      | LoanProduct              | submittedOnDate | expectedDisbursementDate | principalAmount | totalPayment | periodPaymentRate | discount |
+      | WCLP_ADVANCED_ACCOUNTING | 01 January 2026 | 01 January 2026          | 9000            | 100000       | 18                | 0        |
+  ✔ And Admin adds Discount fee with "1000" amount on Working Capital loan account for last disbursement                                                                       # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.addDiscountFeeWCLoanDisbursement(java.lang.String)
+  ✔ When Admin sets the business date to "02 January 2026"                                                                                                                     # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Customer makes repayment on "02 January 2026" with 50 transaction amount on Working Capital loan                                                                       # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.makeWorkingCapitalLoanRepayment(java.lang.String,double)
+  ✔ And Admin sets the business date to "03 January 2026"                                                                                                                      # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Admin runs inline COB job for Working Capital Loan by loanId                                                                                                           # org.apache.fineract.test.stepdef.common.WorkingCapitalLoanCobStepDef.runWorkingCapitalInlineCOBByLoanId()
+19:03:57.762 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Verified working capital loan account data for loan ID: 3
+  ✔ And Working capital loan account has the correct data:                                                                                                                     # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanAccountData(io.cucumber.datatable.DataTable)
+      | principal | totalPaidPrincipal | realizedIncome | unrealizedIncome | overpaymentAmount |
+      | 10000.0   | 50.0               | 9.61           | 990.39           | 0.0               |
+  ✔ When Admin sets the business date to "04 January 2026"                                                                                                                     # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+19:03:57.821 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Charged off working capital loan 3 on 04 January 2026
+  ✔ And Admin charges off the Working Capital loan on "04 January 2026"                                                                                                        # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.chargeOffWCLoan(java.lang.String)
+  ✔ Then Working Capital Loan Transactions tab has a "DISCOUNT_FEE_AMORTIZATION" transaction with date "04 January 2026" which has the following Journal entries:              # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanTransactionJournalEntries(java.lang.String,java.lang.String,io.cucumber.datatable.DataTable)
+      | Type      | Account code | Account name              | Debit  | Credit |
+      | LIABILITY | 240005       | Deferred Interest Revenue | 990.39 |        |
+      | EXPENSE   | 744007       | Credit Loss/Bad Debt      |        | 990.39 |
+19:03:57.878 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Verified working capital loan account data for loan ID: 3
+  ✔ And Working capital loan account has the correct data:                                                                                                                     # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanAccountData(io.cucumber.datatable.DataTable)
+      | principal | totalPaidPrincipal | realizedIncome | unrealizedIncome | overpaymentAmount | chargedOff |
+      | 10000.0   | 50.0               | 1000.0         | 0.0              | 0.0               | true       |
+  ✔ When Admin sets the business date to "05 January 2026"                                                                                                                     # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Admin adds Discount fee adjustment with "995" amount on transaction date "03 January 2026" on Working Capital loan account for last discount                           # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.addDiscountFeeAdjustmentWCLoanWithTransactionDate(java.lang.String,java.lang.String)
+19:03:58.019 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Verified working capital loan account data for loan ID: 3
+  ✔ Then Working capital loan account has the correct data:                                                                                                                    # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanAccountData(io.cucumber.datatable.DataTable)
+      | principal | totalPaidPrincipal | realizedIncome | unrealizedIncome | overpaymentAmount | chargedOff |
+      | 9005.0    | 50.0               | 5.0            | 0.0              | 0.0               | true       |
+  ✔ Then Working Capital Loan Transactions tab has a "CHARGE_OFF" transaction with date "04 January 2026" which has the following Journal entries:                             # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanTransactionJournalEntries(java.lang.String,java.lang.String,io.cucumber.datatable.DataTable)
+      | Type    | Account code | Account name         | Debit  | Credit |
+      | EXPENSE | 744007       | Credit Loss/Bad Debt | 9950.0 |        |
+      | ASSET   | 112601       | Loans Receivable     |        | 9950.0 |
+      | EXPENSE | 744007       | Credit Loss/Bad Debt |        | 9950.0 |
+      | ASSET   | 112601       | Loans Receivable     | 9950.0 |        |
+      | EXPENSE | 744007       | Credit Loss/Bad Debt | 8955.0 |        |
+      | ASSET   | 112601       | Loans Receivable     |        | 8955.0 |
+  ✔ Then Working Capital Loan Transactions tab has a reversed "DISCOUNT_FEE_AMORTIZATION" transaction with date "04 January 2026" which has the following Journal entries:     # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyReversedWorkingCapitalLoanTransactionJournalEntries(java.lang.String,java.lang.String,io.cucumber.datatable.DataTable)
+      | Type      | Account code | Account name              | Debit  | Credit |
+      | LIABILITY | 240005       | Deferred Interest Revenue | 990.39 |        |
+      | EXPENSE   | 744007       | Credit Loss/Bad Debt      |        | 990.39 |
+      | LIABILITY | 240005       | Deferred Interest Revenue |        | 990.39 |
+      | EXPENSE   | 744007       | Credit Loss/Bad Debt      | 990.39 |        |
+  ✔ Then Working Capital Loan Transactions tab has a "DISCOUNT_FEE_AMORTIZATION_ADJUSTMENT" transaction with date "04 January 2026" which has the following Journal entries:   # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanTransactionJournalEntries(java.lang.String,java.lang.String,io.cucumber.datatable.DataTable)
+      | Type      | Account code | Account name              | Debit | Credit |
+      | EXPENSE   | 744007       | Credit Loss/Bad Debt      | 4.61  |        |
+      | LIABILITY | 240005       | Deferred Interest Revenue |       | 4.61   |
+  ✔ And Working Capital Loan has transactions:                                                                                                                                 # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.workingCapitalLoanHasTransactions(io.cucumber.datatable.DataTable)
+      | transactionDate | type                                 | transactionAmount | principalPortion | feeChargesPortion | penaltyChargesPortion | reversed |
+      | 01 January 2026 | Disbursement                         | 9000.0            | 9000.0           | 0.0               | 0.0                   | false    |
+      | 01 January 2026 | Discount Fee                         | 1000.0            | 1000.0           | 0.0               | 0.0                   | false    |
+      | 02 January 2026 | Repayment                            | 50.0              | 50.0             | 0.0               | 0.0                   | false    |
+      | 02 January 2026 | Discount Fee Amortization            | 9.61              |                  |                   |                       | false    |
+      | 03 January 2026 | Discount Fee Adjustment              | 995.0             | 995.0            | 0.0               | 0.0                   | false    |
+      | 04 January 2026 | Charge-off                           | 8955.0            | 8955.0           | 0.0               | 0.0                   | false    |
+      | 04 January 2026 | Discount Fee Amortization            | 990.39            |                  |                   |                       | true     |
+      | 04 January 2026 | Discount Fee Amortization Adjustment | 4.61              |                  |                   |                       | false    |
+  ✔ When Admin sets the business date to "04 February 2026"                                                                                                                    # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Admin runs inline COB job for Working Capital Loan by loanId                                                                                                           # org.apache.fineract.test.stepdef.common.WorkingCapitalLoanCobStepDef.runWorkingCapitalInlineCOBByLoanId()
+19:03:59.236 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Verified working capital loan account data for loan ID: 3
+  ✔ And Working capital loan account has the correct data:                                                                                                                     # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanAccountData(io.cucumber.datatable.DataTable)
+      | principal | totalPaidPrincipal | realizedIncome | unrealizedIncome | overpaymentAmount | chargedOff |
+      | 9005.0    | 50.0               | 5.0            | 0.0              | 0.0               | true       |
+  ✔ Then Admin closes the Working Capital loan with all obligations met with a full repayment on "04 February 2026"                                                            # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.closeObligationsMetWorkingCapitalLoanWithFullRepayment(java.lang.String)
+
+@SerialChargeAccrualConfig @WorkingCapital @AppMapProbe
+Scenario: Verify Working Capital Write-off: same-day discount fee adjustment below realized income posts amortization adjustment - UC30                                               # fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/DiscountFeeAdjustmentBeforeTerminalProbe.feature:191
+  ✔ Given Admin sets the business date to "01 January 2026"                                                                                                                           # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+19:03:59.646 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan created with ID: 4
+19:03:59.666 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan 4 approve successful
+19:03:59.698 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan 4 disburse successful
+  ✔ And Admin creates a client with random data and creates-approves-disburses a working capital loan with the following data:                                                        # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.createClientAndDisburseWorkingCapitalLoanWithData(io.cucumber.datatable.DataTable)
+      | LoanProduct              | submittedOnDate | expectedDisbursementDate | principalAmount | totalPayment | periodPaymentRate | discount |
+      | WCLP_ADVANCED_ACCOUNTING | 01 January 2026 | 01 January 2026          | 9000            | 100000       | 18                | 0        |
+  ✔ And Admin adds Discount fee with "1000" amount on Working Capital loan account for last disbursement                                                                              # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.addDiscountFeeWCLoanDisbursement(java.lang.String)
+  ✔ When Admin sets the business date to "02 January 2026"                                                                                                                            # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Customer makes repayment on "02 January 2026" with 50 transaction amount on Working Capital loan                                                                              # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.makeWorkingCapitalLoanRepayment(java.lang.String,double)
+  ✔ And Admin sets the business date to "03 January 2026"                                                                                                                             # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Admin runs inline COB job for Working Capital Loan by loanId                                                                                                                  # org.apache.fineract.test.stepdef.common.WorkingCapitalLoanCobStepDef.runWorkingCapitalInlineCOBByLoanId()
+19:03:59.957 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Verified working capital loan account data for loan ID: 4
+  ✔ And Working capital loan account has the correct data:                                                                                                                            # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanAccountData(io.cucumber.datatable.DataTable)
+      | principal | totalPaidPrincipal | realizedIncome | unrealizedIncome | overpaymentAmount |
+      | 10000.0   | 50.0               | 9.61           | 990.39           | 0.0               |
+  ✔ When Admin sets the business date to "04 January 2026"                                                                                                                            # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Admin adds Discount fee adjustment with "995" amount on transaction date "04 January 2026" on Working Capital loan account for last discount                                  # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.addDiscountFeeAdjustmentWCLoanWithTransactionDate(java.lang.String,java.lang.String)
+  ✔ And Admin writes off the Working Capital loan on "04 January 2026"                                                                                                                # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.writeOffWorkingCapitalLoan(java.lang.String)
+  ✔ Then Working Capital loan status will be "CLOSED_WRITTEN_OFF"                                                                                                                     # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.loanWCStatus(java.lang.String)
+  ✔ Then Working Capital Loan Transactions tab has a "DISCOUNT_FEE_AMORTIZATION_ADJUSTMENT" transaction with date "04 January 2026" which has the following Journal entries:          # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanTransactionJournalEntries(java.lang.String,java.lang.String,io.cucumber.datatable.DataTable)
+      | Type      | Account code | Account name              | Debit | Credit |
+      | EXPENSE   | e4           | Written off               | 4.61  |        |
+      | LIABILITY | 240005       | Deferred Interest Revenue |       | 4.61   |
+  ✔ And Working Capital Loan has transactions:                                                                                                                                        # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.workingCapitalLoanHasTransactions(io.cucumber.datatable.DataTable)
+      | transactionDate | type                                 | transactionAmount | principalPortion | feeChargesPortion | penaltyChargesPortion | reversed |
+      | 01 January 2026 | Disbursement                         | 9000.0            | 9000.0           | 0.0               | 0.0                   | false    |
+      | 01 January 2026 | Discount Fee                         | 1000.0            | 1000.0           | 0.0               | 0.0                   | false    |
+      | 02 January 2026 | Repayment                            | 50.0              | 50.0             | 0.0               | 0.0                   | false    |
+      | 02 January 2026 | Discount Fee Amortization            | 9.61              |                  |                   |                       | false    |
+      | 04 January 2026 | Discount Fee Adjustment              | 995.0             | 995.0            | 0.0               | 0.0                   | false    |
+      | 04 January 2026 | Close (as written-off)               | 8955.0            | 8955.0           | 0.0               | 0.0                   | false    |
+      | 04 January 2026 | Discount Fee Amortization Adjustment | 4.61              |                  |                   |                       | false    |
+19:04:00.173 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Verified working capital loan account data for loan ID: 4
+  ✔ And Working capital loan account has the correct data:                                                                                                                            # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanAccountData(io.cucumber.datatable.DataTable)
+      | principal | totalPaidPrincipal | realizedIncome | unrealizedIncome | overpaymentAmount |
+      | 9005.0    | 50.0               | 5.0            | 0.0              | 0.0               |
+  ✔ When Admin sets the business date to "04 February 2026"                                                                                                                           # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Admin runs inline COB job for Working Capital Loan by loanId                                                                                                                  # org.apache.fineract.test.stepdef.common.WorkingCapitalLoanCobStepDef.runWorkingCapitalInlineCOBByLoanId()
+19:04:00.236 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Verified working capital loan account data for loan ID: 4
+  ✔ And Working capital loan account has the correct data:                                                                                                                            # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanAccountData(io.cucumber.datatable.DataTable)
+      | principal | totalPaidPrincipal | realizedIncome | unrealizedIncome | overpaymentAmount |
+      | 9005.0    | 50.0               | 5.0            | 0.0              | 0.0               |
+  ✔ When Admin undoes the write-off on the Working Capital loan                                                                                                                       # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.undoWriteOffWorkingCapitalLoan()
+  ✔ Then Working Capital loan status will be "ACTIVE"                                                                                                                                 # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.loanWCStatus(java.lang.String)
+  ✔ Then Working Capital Loan Transactions tab has a reversed "DISCOUNT_FEE_AMORTIZATION_ADJUSTMENT" transaction with date "04 January 2026" which has the following Journal entries: # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyReversedWorkingCapitalLoanTransactionJournalEntries(java.lang.String,java.lang.String,io.cucumber.datatable.DataTable)
+      | Type      | Account code | Account name              | Debit | Credit |
+      | EXPENSE   | e4           | Written off               | 4.61  |        |
+      | LIABILITY | 240005       | Deferred Interest Revenue |       | 4.61   |
+      | EXPENSE   | e4           | Written off               |       | 4.61   |
+      | LIABILITY | 240005       | Deferred Interest Revenue | 4.61  |        |
+  ✔ And Working Capital Loan has transactions:                                                                                                                                        # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.workingCapitalLoanHasTransactions(io.cucumber.datatable.DataTable)
+      | transactionDate | type                                 | transactionAmount | principalPortion | feeChargesPortion | penaltyChargesPortion | reversed |
+      | 01 January 2026 | Disbursement                         | 9000.0            | 9000.0           | 0.0               | 0.0                   | false    |
+      | 01 January 2026 | Discount Fee                         | 1000.0            | 1000.0           | 0.0               | 0.0                   | false    |
+      | 02 January 2026 | Repayment                            | 50.0              | 50.0             | 0.0               | 0.0                   | false    |
+      | 02 January 2026 | Discount Fee Amortization            | 9.61              |                  |                   |                       | false    |
+      | 04 January 2026 | Discount Fee Adjustment              | 995.0             | 995.0            | 0.0               | 0.0                   | false    |
+      | 04 January 2026 | Close (as written-off)               | 8955.0            | 8955.0           | 0.0               | 0.0                   | true     |
+      | 04 January 2026 | Discount Fee Amortization Adjustment | 4.61              |                  |                   |                       | true     |
+19:04:00.410 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Verified working capital loan account data for loan ID: 4
+  ✔ And Working capital loan account has the correct data:                                                                                                                            # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanAccountData(io.cucumber.datatable.DataTable)
+      | principal | totalPaidPrincipal | realizedIncome | unrealizedIncome | overpaymentAmount |
+      | 9005.0    | 50.0               | 9.61           | 0.0              | 0.0               |
+  ✔ Then Admin closes the Working Capital loan with a full repayment on "04 February 2026"                                                                                            # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.closeWorkingCapitalLoanWithFullRepayment(java.lang.String)
+
+@SerialChargeAccrualConfig @WorkingCapital @AppMapProbe @AppMapProbe
+Scenario: Probe: discount fee adjustment then same-day charge-off, stopped after the charge-off                                                      # fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/DiscountFeeAdjustmentBeforeTerminalProbe.feature:255
+  ✔ Given Admin sets the business date to "01 January 2026"                                                                                          # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+19:04:00.763 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan created with ID: 5
+19:04:00.788 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan 5 approve successful
+19:04:00.820 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan 5 disburse successful
+  ✔ And Admin creates a client with random data and creates-approves-disburses a working capital loan with the following data:                       # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.createClientAndDisburseWorkingCapitalLoanWithData(io.cucumber.datatable.DataTable)
+      | LoanProduct              | submittedOnDate | expectedDisbursementDate | principalAmount | totalPayment | periodPaymentRate | discount |
+      | WCLP_ADVANCED_ACCOUNTING | 01 January 2026 | 01 January 2026          | 9000            | 100000       | 18                | 0        |
+  ✔ And Admin adds Discount fee with "1000" amount on Working Capital loan account for last disbursement                                             # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.addDiscountFeeWCLoanDisbursement(java.lang.String)
+  ✔ When Admin sets the business date to "02 January 2026"                                                                                           # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Customer makes repayment on "02 January 2026" with 50 transaction amount on Working Capital loan                                             # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.makeWorkingCapitalLoanRepayment(java.lang.String,double)
+  ✔ And Admin sets the business date to "03 January 2026"                                                                                            # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Admin runs inline COB job for Working Capital Loan by loanId                                                                                 # org.apache.fineract.test.stepdef.common.WorkingCapitalLoanCobStepDef.runWorkingCapitalInlineCOBByLoanId()
+  ✔ When Admin sets the business date to "04 January 2026"                                                                                           # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Admin adds Discount fee adjustment with "995" amount on transaction date "04 January 2026" on Working Capital loan account for last discount # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.addDiscountFeeAdjustmentWCLoanWithTransactionDate(java.lang.String,java.lang.String)
+19:04:01.207 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Charged off working capital loan 5 on 04 January 2026
+  ✔ And Admin charges off the Working Capital loan on "04 January 2026"                                                                              # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.chargeOffWCLoan(java.lang.String)
+  ✔ When Admin sets the business date to "04 February 2026"                                                                                          # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Admin runs inline COB job for Working Capital Loan by loanId                                                                                 # org.apache.fineract.test.stepdef.common.WorkingCapitalLoanCobStepDef.runWorkingCapitalInlineCOBByLoanId()
+19:04:02.229 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Verified working capital loan account data for loan ID: 5
+  ✔ Then Working capital loan account has the correct data:                                                                                          # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanAccountData(io.cucumber.datatable.DataTable)
+      | discount | principal | totalPaidPrincipal | realizedIncome | unrealizedIncome | overpaymentAmount | chargedOff |
+      | 5.0      | 9005.0    | 50.0               | 5.0            | 0.0              | 0.0               | true       |
+
+@SerialChargeAccrualConfig @WorkingCapital @AppMapProbe @AppMapProbe
+Scenario: Probe: discount fee adjustment then same-day write-off, stopped after the write-off                                                        # fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/DiscountFeeAdjustmentBeforeTerminalProbe.feature:275
+  ✔ Given Admin sets the business date to "01 January 2026"                                                                                          # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+19:04:02.486 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan created with ID: 6
+19:04:02.504 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan 6 approve successful
+19:04:02.532 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan 6 disburse successful
+  ✔ And Admin creates a client with random data and creates-approves-disburses a working capital loan with the following data:                       # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.createClientAndDisburseWorkingCapitalLoanWithData(io.cucumber.datatable.DataTable)
+      | LoanProduct              | submittedOnDate | expectedDisbursementDate | principalAmount | totalPayment | periodPaymentRate | discount |
+      | WCLP_ADVANCED_ACCOUNTING | 01 January 2026 | 01 January 2026          | 9000            | 100000       | 18                | 0        |
+  ✔ And Admin adds Discount fee with "1000" amount on Working Capital loan account for last disbursement                                             # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.addDiscountFeeWCLoanDisbursement(java.lang.String)
+  ✔ When Admin sets the business date to "02 January 2026"                                                                                           # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Customer makes repayment on "02 January 2026" with 50 transaction amount on Working Capital loan                                             # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.makeWorkingCapitalLoanRepayment(java.lang.String,double)
+  ✔ And Admin sets the business date to "03 January 2026"                                                                                            # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Admin runs inline COB job for Working Capital Loan by loanId                                                                                 # org.apache.fineract.test.stepdef.common.WorkingCapitalLoanCobStepDef.runWorkingCapitalInlineCOBByLoanId()
+  ✔ When Admin sets the business date to "04 January 2026"                                                                                           # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Admin adds Discount fee adjustment with "995" amount on transaction date "04 January 2026" on Working Capital loan account for last discount # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.addDiscountFeeAdjustmentWCLoanWithTransactionDate(java.lang.String,java.lang.String)
+  ✔ And Admin writes off the Working Capital loan on "04 January 2026"                                                                               # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.writeOffWorkingCapitalLoan(java.lang.String)
+  ✔ When Admin sets the business date to "04 February 2026"                                                                                          # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Admin runs inline COB job for Working Capital Loan by loanId                                                                                 # org.apache.fineract.test.stepdef.common.WorkingCapitalLoanCobStepDef.runWorkingCapitalInlineCOBByLoanId()
+19:04:02.865 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Verified working capital loan account data for loan ID: 6
+  ✔ Then Working capital loan account has the correct data:                                                                                          # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanAccountData(io.cucumber.datatable.DataTable)
+      | principal | totalPaidPrincipal | realizedIncome | unrealizedIncome | overpaymentAmount |
+      | 9005.0    | 50.0               | 5.0            | 0.0              | 0.0               |
+
+6 scenarios (6 passed)
+151 steps (151 passed)
+0m 47.173s
+
+[Incubating] Problems report is available at: file:///home/ubuntu/work/fineract-6434-head/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 56s
+104 actionable tasks: 18 executed, 86 up-to-date

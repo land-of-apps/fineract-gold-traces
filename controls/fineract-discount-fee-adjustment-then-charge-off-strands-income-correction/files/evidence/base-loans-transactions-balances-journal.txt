@@ -1,0 +1,182 @@
+== loan 1
+ id | loan_status_id | is_charged_off | charged_off_on_date 
+----+----------------+----------------+---------------------
+  1 |            300 | t              | 2026-01-04
+(1 row)
+
+ id | wc_loan_id | principal_paid | realized_income_from_discount_fee | version | created_by | last_modified_by |        created_on_utc         |     last_modified_on_utc      | overpayment_amount |  principal  |   fee    | fee_paid | penalty  | penalty_paid | total_disbursement | total_discount_fee | total_discount_fee_adjustment | breach_pastdue_amount | principal_adjustment | principal_written_off | fee_written_off | penalty_written_off | total_recovered 
+----+------------+----------------+-----------------------------------+---------+------------+------------------+-------------------------------+-------------------------------+--------------------+-------------+----------+----------+----------+--------------+--------------------+--------------------+-------------------------------+-----------------------+----------------------+-----------------------+-----------------+---------------------+-----------------
+  1 |          1 |      50.000000 |                          9.610000 |       6 |          1 |                1 | 2026-09-22 19:01:45.861938+00 | 2026-09-22 19:01:46.699814+00 |           0.000000 | 9005.000000 | 0.000000 | 0.000000 | 0.000000 |     0.000000 |        9000.000000 |        1000.000000 |                    995.000000 |              0.000000 |             0.000000 |              0.000000 |        0.000000 |            0.000000 |        0.000000
+(1 row)
+
+ id | type | transaction_date | transaction_amount | is_reversed 
+----+------+------------------+--------------------+-------------
+  1 |    1 | 2026-01-01       |        9000.000000 | f
+  2 |   44 | 2026-01-01       |        1000.000000 | f
+  3 |    2 | 2026-01-02       |          50.000000 | f
+  4 |   45 | 2026-01-02       |           9.610000 | f
+  5 |   46 | 2026-01-04       |         995.000000 | f
+  6 |   27 | 2026-01-04       |        8955.000000 | f
+(6 rows)
+
+ gl_code |           name            | debit_minus_credit 
+---------+---------------------------+--------------------
+ 112601  | Loans Receivable          |       -9000.000000
+ 145023  | Suspense/Clearing account |          50.000000
+ 240005  | Deferred Interest Revenue |           4.610000
+ 404000  | Interest Income           |          -9.610000
+ 744007  | Credit Loss/Bad Debt      |        8955.000000
+(5 rows)
+
+== loan 2
+ id | loan_status_id | is_charged_off | charged_off_on_date 
+----+----------------+----------------+---------------------
+  2 |            300 | t              | 2026-01-04
+(1 row)
+
+ id | wc_loan_id | principal_paid | realized_income_from_discount_fee | version | created_by | last_modified_by |        created_on_utc         |     last_modified_on_utc      | overpayment_amount |  principal  |   fee    | fee_paid | penalty  | penalty_paid | total_disbursement | total_discount_fee | total_discount_fee_adjustment | breach_pastdue_amount | principal_adjustment | principal_written_off | fee_written_off | penalty_written_off | total_recovered 
+----+------------+----------------+-----------------------------------+---------+------------+------------------+-------------------------------+-------------------------------+--------------------+-------------+----------+----------+----------+--------------+--------------------+--------------------+-------------------------------+-----------------------+----------------------+-----------------------+-----------------+---------------------+-----------------
+  2 |          2 |      50.000000 |                          9.610000 |       6 |          1 |                1 | 2026-09-22 19:01:47.149463+00 | 2026-09-22 19:01:47.600708+00 |           0.000000 | 9005.000000 | 0.000000 | 0.000000 | 0.000000 |     0.000000 |        9000.000000 |        1000.000000 |                    995.000000 |              0.000000 |             0.000000 |              0.000000 |        0.000000 |            0.000000 |        0.000000
+(1 row)
+
+ id | type | transaction_date | transaction_amount | is_reversed 
+----+------+------------------+--------------------+-------------
+  7 |    1 | 2026-01-01       |        9000.000000 | f
+  8 |   44 | 2026-01-01       |        1000.000000 | f
+  9 |    2 | 2026-01-02       |          50.000000 | f
+ 10 |   45 | 2026-01-02       |           9.610000 | f
+ 11 |   46 | 2026-01-04       |         995.000000 | f
+ 12 |   27 | 2026-01-04       |        8955.000000 | f
+(6 rows)
+
+ gl_code |           name            | debit_minus_credit 
+---------+---------------------------+--------------------
+ 112601  | Loans Receivable          |       -9000.000000
+ 145023  | Suspense/Clearing account |          50.000000
+ 240005  | Deferred Interest Revenue |           4.610000
+ 404000  | Interest Income           |          -9.610000
+ 744007  | Credit Loss/Bad Debt      |        8955.000000
+(5 rows)
+
+== loan 3
+ id | loan_status_id | is_charged_off | charged_off_on_date 
+----+----------------+----------------+---------------------
+  3 |            300 | t              | 2026-01-04
+(1 row)
+
+ id | wc_loan_id | principal_paid | realized_income_from_discount_fee | version | created_by | last_modified_by |        created_on_utc         |     last_modified_on_utc      | overpayment_amount |  principal  |   fee    | fee_paid | penalty  | penalty_paid | total_disbursement | total_discount_fee | total_discount_fee_adjustment | breach_pastdue_amount | principal_adjustment | principal_written_off | fee_written_off | penalty_written_off | total_recovered 
+----+------------+----------------+-----------------------------------+---------+------------+------------------+-------------------------------+-------------------------------+--------------------+-------------+----------+----------+----------+--------------+--------------------+--------------------+-------------------------------+-----------------------+----------------------+-----------------------+-----------------+---------------------+-----------------
+  3 |          3 |      50.000000 |                          9.610000 |      10 |          1 |                1 | 2026-09-22 19:01:47.965978+00 | 2026-09-22 19:01:48.552676+00 |           0.000000 | 9005.000000 | 0.000000 | 0.000000 | 0.000000 |     0.000000 |        9000.000000 |        1000.000000 |                    995.000000 |              0.000000 |             0.000000 |              0.000000 |        0.000000 |            0.000000 |        0.000000
+(1 row)
+
+ id | type | transaction_date | transaction_amount | is_reversed 
+----+------+------------------+--------------------+-------------
+ 13 |    1 | 2026-01-01       |        9000.000000 | f
+ 14 |   44 | 2026-01-01       |        1000.000000 | f
+ 15 |    2 | 2026-01-02       |          50.000000 | f
+ 16 |   45 | 2026-01-02       |           9.610000 | f
+ 17 |   27 | 2026-01-04       |        8955.000000 | f
+ 18 |   45 | 2026-01-04       |         990.390000 | t
+ 19 |   46 | 2026-01-03       |         995.000000 | f
+(7 rows)
+
+ gl_code |           name            | debit_minus_credit 
+---------+---------------------------+--------------------
+ 112601  | Loans Receivable          |       -9000.000000
+ 145023  | Suspense/Clearing account |          50.000000
+ 240005  | Deferred Interest Revenue |           4.610000
+ 404000  | Interest Income           |          -9.610000
+ 744007  | Credit Loss/Bad Debt      |        8955.000000
+(5 rows)
+
+== loan 4
+ id | loan_status_id | is_charged_off | charged_off_on_date 
+----+----------------+----------------+---------------------
+  4 |            601 | f              | 
+(1 row)
+
+ id | wc_loan_id | principal_paid | realized_income_from_discount_fee | version | created_by | last_modified_by |        created_on_utc         |     last_modified_on_utc      | overpayment_amount |  principal  |   fee    | fee_paid | penalty  | penalty_paid | total_disbursement | total_discount_fee | total_discount_fee_adjustment | breach_pastdue_amount | principal_adjustment | principal_written_off | fee_written_off | penalty_written_off | total_recovered 
+----+------------+----------------+-----------------------------------+---------+------------+------------------+-------------------------------+-------------------------------+--------------------+-------------+----------+----------+----------+--------------+--------------------+--------------------+-------------------------------+-----------------------+----------------------+-----------------------+-----------------+---------------------+-----------------
+  4 |          4 |      50.000000 |                          9.610000 |       7 |          1 |                1 | 2026-09-22 19:01:48.894914+00 | 2026-09-22 19:01:49.339085+00 |           0.000000 | 9005.000000 | 0.000000 | 0.000000 | 0.000000 |     0.000000 |        9000.000000 |        1000.000000 |                    995.000000 |              0.000000 |             0.000000 |           8955.000000 |        0.000000 |            0.000000 |        0.000000
+(1 row)
+
+ id | type | transaction_date | transaction_amount | is_reversed 
+----+------+------------------+--------------------+-------------
+ 20 |    1 | 2026-01-01       |        9000.000000 | f
+ 21 |   44 | 2026-01-01       |        1000.000000 | f
+ 22 |    2 | 2026-01-02       |          50.000000 | f
+ 23 |   45 | 2026-01-02       |           9.610000 | f
+ 24 |   46 | 2026-01-04       |         995.000000 | f
+ 25 |    6 | 2026-01-04       |        8955.000000 | f
+(6 rows)
+
+ gl_code |           name            | debit_minus_credit 
+---------+---------------------------+--------------------
+ 112601  | Loans Receivable          |       -9000.000000
+ 145023  | Suspense/Clearing account |          50.000000
+ 240005  | Deferred Interest Revenue |           4.610000
+ 404000  | Interest Income           |          -9.610000
+ e4      | Written off               |        8955.000000
+(5 rows)
+
+== loan 5
+ id | loan_status_id | is_charged_off | charged_off_on_date 
+----+----------------+----------------+---------------------
+  5 |            300 | t              | 2026-01-04
+(1 row)
+
+ id | wc_loan_id | principal_paid | realized_income_from_discount_fee | version | created_by | last_modified_by |        created_on_utc         |     last_modified_on_utc      | overpayment_amount |  principal  |   fee    | fee_paid | penalty  | penalty_paid | total_disbursement | total_discount_fee | total_discount_fee_adjustment | breach_pastdue_amount | principal_adjustment | principal_written_off | fee_written_off | penalty_written_off | total_recovered 
+----+------------+----------------+-----------------------------------+---------+------------+------------------+-------------------------------+-------------------------------+--------------------+-------------+----------+----------+----------+--------------+--------------------+--------------------+-------------------------------+-----------------------+----------------------+-----------------------+-----------------+---------------------+-----------------
+  5 |          5 |      50.000000 |                          9.610000 |       6 |          1 |                1 | 2026-09-22 19:01:49.720376+00 | 2026-09-22 19:01:50.050981+00 |           0.000000 | 9005.000000 | 0.000000 | 0.000000 | 0.000000 |     0.000000 |        9000.000000 |        1000.000000 |                    995.000000 |              0.000000 |             0.000000 |              0.000000 |        0.000000 |            0.000000 |        0.000000
+(1 row)
+
+ id | type | transaction_date | transaction_amount | is_reversed 
+----+------+------------------+--------------------+-------------
+ 26 |    1 | 2026-01-01       |        9000.000000 | f
+ 27 |   44 | 2026-01-01       |        1000.000000 | f
+ 28 |    2 | 2026-01-02       |          50.000000 | f
+ 29 |   45 | 2026-01-02       |           9.610000 | f
+ 30 |   46 | 2026-01-04       |         995.000000 | f
+ 31 |   27 | 2026-01-04       |        8955.000000 | f
+(6 rows)
+
+ gl_code |           name            | debit_minus_credit 
+---------+---------------------------+--------------------
+ 112601  | Loans Receivable          |       -9000.000000
+ 145023  | Suspense/Clearing account |          50.000000
+ 240005  | Deferred Interest Revenue |           4.610000
+ 404000  | Interest Income           |          -9.610000
+ 744007  | Credit Loss/Bad Debt      |        8955.000000
+(5 rows)
+
+== loan 6
+ id | loan_status_id | is_charged_off | charged_off_on_date 
+----+----------------+----------------+---------------------
+  6 |            601 | f              | 
+(1 row)
+
+ id | wc_loan_id | principal_paid | realized_income_from_discount_fee | version | created_by | last_modified_by |        created_on_utc         |     last_modified_on_utc      | overpayment_amount |  principal  |   fee    | fee_paid | penalty  | penalty_paid | total_disbursement | total_discount_fee | total_discount_fee_adjustment | breach_pastdue_amount | principal_adjustment | principal_written_off | fee_written_off | penalty_written_off | total_recovered 
+----+------------+----------------+-----------------------------------+---------+------------+------------------+-------------------------------+-------------------------------+--------------------+-------------+----------+----------+----------+--------------+--------------------+--------------------+-------------------------------+-----------------------+----------------------+-----------------------+-----------------+---------------------+-----------------
+  6 |          6 |      50.000000 |                          9.610000 |       7 |          1 |                1 | 2026-09-22 19:01:51.535955+00 | 2026-09-22 19:01:51.870452+00 |           0.000000 | 9005.000000 | 0.000000 | 0.000000 | 0.000000 |     0.000000 |        9000.000000 |        1000.000000 |                    995.000000 |              0.000000 |             0.000000 |           8955.000000 |        0.000000 |            0.000000 |        0.000000
+(1 row)
+
+ id | type | transaction_date | transaction_amount | is_reversed 
+----+------+------------------+--------------------+-------------
+ 32 |    1 | 2026-01-01       |        9000.000000 | f
+ 33 |   44 | 2026-01-01       |        1000.000000 | f
+ 34 |    2 | 2026-01-02       |          50.000000 | f
+ 35 |   45 | 2026-01-02       |           9.610000 | f
+ 36 |   46 | 2026-01-04       |         995.000000 | f
+ 37 |    6 | 2026-01-04       |        8955.000000 | f
+(6 rows)
+
+ gl_code |           name            | debit_minus_credit 
+---------+---------------------------+--------------------
+ 112601  | Loans Receivable          |       -9000.000000
+ 145023  | Suspense/Clearing account |          50.000000
+ 240005  | Deferred Interest Revenue |           4.610000
+ 404000  | Interest Income           |          -9.610000
+ e4      | Written off               |        8955.000000
+(5 rows)
+
+1046

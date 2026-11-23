@@ -1,0 +1,14 @@
+name: fineract
+appmap_dir: tmp/appmap
+language: java
+packages:
+  - path: org.apache.fineract.portfolio.workingcapitalloan.service
+  - path: org.apache.fineract.portfolio.workingcapitalloan.api
+  - path: org.apache.fineract.portfolio.workingcapitalloan.domain
+    shallow: true
+  - path: org.apache.fineract.accounting.journalentry.service
+  - path: org.apache.fineract.portfolio.loanaccount.domain.transactionprocessor
+  - path: org.apache.fineract.portfolio.loanaccount.service
+  - path: org.apache.fineract.portfolio.loanaccount.api
+  - path: org.apache.fineract.portfolio.loanaccount.domain
+    shallow: true

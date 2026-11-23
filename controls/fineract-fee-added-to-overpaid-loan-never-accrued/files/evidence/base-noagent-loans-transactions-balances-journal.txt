@@ -1,0 +1,51 @@
+== loan 1
+ id | loan_status_id | is_charged_off | charged_off_on_date 
+----+----------------+----------------+---------------------
+  1 |            700 | f              | 
+(1 row)
+
+ id | wc_loan_id | principal_paid | realized_income_from_discount_fee | version | created_by | last_modified_by |        created_on_utc         |     last_modified_on_utc      | overpayment_amount |  principal  |    fee    | fee_paid  | penalty  | penalty_paid | total_disbursement | total_discount_fee | total_discount_fee_adjustment | breach_pastdue_amount | principal_adjustment | principal_written_off | fee_written_off | penalty_written_off | total_recovered 
+----+------------+----------------+-----------------------------------+---------+------------+------------------+-------------------------------+-------------------------------+--------------------+-------------+-----------+-----------+----------+--------------+--------------------+--------------------+-------------------------------+-----------------------+----------------------+-----------------------+-----------------+---------------------+-----------------
+  1 |          1 |    9000.000000 |                          0.000000 |       5 |          1 |                1 | 2026-09-22 19:24:36.584467+00 | 2026-09-22 19:24:37.171825+00 |          60.000000 | 9000.000000 | 40.000000 | 40.000000 | 0.000000 |     0.000000 |        9000.000000 |           0.000000 |                      0.000000 |              0.000000 |             0.000000 |              0.000000 |        0.000000 |            0.000000 |        0.000000
+(1 row)
+
+ id | type | transaction_date | transaction_amount | is_reversed 
+----+------+------------------+--------------------+-------------
+  1 |    1 | 2028-09-01       |        9000.000000 | f
+  2 |    2 | 2028-09-05       |        9100.000000 | f
+(2 rows)
+
+ gl_code |           name            | debit_minus_credit 
+---------+---------------------------+--------------------
+ 112601  | Loans Receivable          |       -9000.000000
+ 145023  | Suspense/Clearing account |        9100.000000
+ 245000  | Other Credit Liability    |        -100.000000
+(3 rows)
+
+== loan 2
+ id | loan_status_id | is_charged_off | charged_off_on_date 
+----+----------------+----------------+---------------------
+  2 |            300 | f              | 
+(1 row)
+
+ id | wc_loan_id | principal_paid | realized_income_from_discount_fee | version | created_by | last_modified_by |        created_on_utc         |     last_modified_on_utc     | overpayment_amount |  principal  |    fee    | fee_paid  | penalty  | penalty_paid | total_disbursement | total_discount_fee | total_discount_fee_adjustment | breach_pastdue_amount | principal_adjustment | principal_written_off | fee_written_off | penalty_written_off | total_recovered 
+----+------------+----------------+-----------------------------------+---------+------------+------------------+-------------------------------+------------------------------+--------------------+-------------+-----------+-----------+----------+--------------+--------------------+--------------------+-------------------------------+-----------------------+----------------------+-----------------------+-----------------+---------------------+-----------------
+  2 |          2 |    9000.000000 |                          0.000000 |       5 |          1 |                1 | 2026-09-22 19:24:37.662757+00 | 2026-09-22 19:24:38.04052+00 |           0.000000 | 9000.000000 | 40.000000 | 30.000000 | 0.000000 |     0.000000 |        9000.000000 |           0.000000 |                      0.000000 |              0.000000 |             0.000000 |              0.000000 |        0.000000 |            0.000000 |        0.000000
+(1 row)
+
+ id | type | transaction_date | transaction_amount | is_reversed 
+----+------+------------------+--------------------+-------------
+  3 |    1 | 2028-10-01       |        9000.000000 | f
+  4 |    2 | 2028-10-05       |        9030.000000 | f
+  5 |   10 | 2028-10-20       |          40.000000 | f
+(3 rows)
+
+ gl_code |           name            | debit_minus_credit 
+---------+---------------------------+--------------------
+ 112601  | Loans Receivable          |       -9000.000000
+ 112603  | Interest/Fee Receivable   |          40.000000
+ 145023  | Suspense/Clearing account |        9030.000000
+ 245000  | Other Credit Liability    |         -30.000000
+ 404007  | Fee Income                |         -40.000000
+(5 rows)
+

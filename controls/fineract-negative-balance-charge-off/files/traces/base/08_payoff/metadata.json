@@ -1,0 +1,35 @@
+{
+  "name": "POST /fineract-provider/api/v1/loans/1/transactions (200) - 13:53:10.628",
+  "app": "fineract",
+  "language": {
+    "name": "java",
+    "version": "25.0.4.1+1-LTS",
+    "engine": "OpenJDK 64-Bit Server VM"
+  },
+  "client": {
+    "name": "appmap-java",
+    "url": "https://github.com/appland/appmap-java"
+  },
+  "recorder": {
+    "name": "request_recording",
+    "type": "requests"
+  },
+  "recording": {},
+  "git": {
+    "repository": "https://git-manager.devin.ai/proxy/github.com/apache/fineract.git",
+    "branch": "appmap-base",
+    "commit": "d8e9014df3b90acdd982e6ed8d0ea69679636acd"
+  },
+  "sanitized": {
+    "version": "3.203.0",
+    "allow_values": [
+      "2026-04-21",
+      "2026-06-10",
+      "EUR 0.00",
+      "EUR 150.00",
+      "EUR 455.54",
+      "EUR 50.00",
+      "EUR 505.54"
+    ]
+  }
+}

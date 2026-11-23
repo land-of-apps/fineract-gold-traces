@@ -1,0 +1,35 @@
+## 1790097322_682__fineract-provider_api_v1_working-capital-loans_1_transactions.appmap.json
+  WorkingCapitalLoanModelProcessingService#findLoanIdsRequiringModelRecalculation
+    WorkingCapitalLoanTransactionsApiResource#executeLoanTransactionById
+      SQL INSERT INTO "m_portfolio_command_source" ("action_name", "checked_on_date_utc", "client_id", "client_ip", "command_as_js
+      WorkingCapitalLoanChargeOffWriteServiceImpl#chargeOff
+        WorkingCapitalLoanTransactionFinder#getLastUserTransactionDate
+        WorkingCapitalLoanTransaction#chargeOff
+        SQL INSERT INTO "m_wc_loan_transaction" ("created_by", "created_on_utc", "external_id", "last_modified_by", "last_modified_o
+        WorkingCapitalLoanTransactionAllocation#forPortions
+        SQL UPDATE "m_wc_loan_transaction" SET "last_modified_on_utc" = ?, "version" = ? WHERE (("id" = ?) AND ("version" = ?))
+        SQL INSERT INTO "m_wc_loan_transaction_allocation" ("created_by", "created_on_utc", "fee_charges_portion", "last_modified_by
+        WorkingCapitalLoan#markAsChargedOff
+        SQL UPDATE "m_wc_loan" SET "is_charged_off" = ?, "charged_off_on_date" = ?, "charged_off_by_userid" = ?, "last_modified_on_u
+        AccrualWithDeferredRevenueAmortizationAccountingProcessorForWorkingCapitalLoan#postJournalEntries
+          AccountingProcessorHelperImpl#getLatestClosureByBranch
+          AccountingProcessorHelperImpl#checkForBranchClosures
+          LoanTransactionType#values
+          AccrualWithDeferredRevenueAmortizationAccountingProcessorForWorkingCapitalLoan$JournalEntryPostingHelper#post
+            AccountingProcessorHelperImpl#getLinkedGLAccountForWorkingCapitalLoanProduct
+            AccountingProcessorHelperImpl#createDebitJournalEntryForWorkingCapitalLoan
+              AccountingProcessorHelperImpl#persistJournalEntry
+                SQL INSERT INTO "acc_gl_journal_entry" ("amount", "client_transaction_id", "created_by", "created_on_utc", "currency_code", 
+          AccrualWithDeferredRevenueAmortizationAccountingProcessorForWorkingCapitalLoan$JournalEntryPostingHelper#post
+          AccrualWithDeferredRevenueAmortizationAccountingProcessorForWorkingCapitalLoan$JournalEntryPostingHelper#post
+          AccrualWithDeferredRevenueAmortizationAccountingProcessorForWorkingCapitalLoan$JournalEntryPostingHelper#post
+            AccountingProcessorHelperImpl#getLinkedGLAccountForWorkingCapitalLoanProduct
+            AccountingProcessorHelperImpl#createCreditJournalEntryForWorkingCapitalLoan
+              AccountingProcessorHelperImpl#persistJournalEntry
+                SQL INSERT INTO "acc_gl_journal_entry" ("amount", "client_transaction_id", "created_by", "created_on_utc", "currency_code", 
+          AccrualWithDeferredRevenueAmortizationAccountingProcessorForWorkingCapitalLoan$JournalEntryPostingHelper#post
+          AccrualWithDeferredRevenueAmortizationAccountingProcessorForWorkingCapitalLoan$JournalEntryPostingHelper#post
+        WorkingCapitalLoanDiscountFeeAmortizationServiceImpl#processFinalDiscountFeeAmortizationOnChargeOff
+      SQL UPDATE "m_portfolio_command_source" SET "client_id" = ?, "loan_external_id" = ?, "made_on_date_utc" = ?, "office_id" = ?
+  SQL UPDATE "m_portfolio_command_source" SET "result" = ? WHERE ("id" = ?)
+sql calls 58 status [200]

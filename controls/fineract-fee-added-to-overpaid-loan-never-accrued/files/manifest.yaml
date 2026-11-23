@@ -1,0 +1,57 @@
+# Gold-traces manifest for a charge added to a working-capital loan that is already overpaid, under
+# charge-accrual-date=due-date. See the appmap-gold-traces skill. Recording is server-side: the boot jar runs
+# under -javaagent with request recording on, and the runner is the project's Cucumber E2E suite over HTTPS.
+# The engine's in-process `update --record` cannot drive this; see reproduce.sh.
+schema_version: 2
+
+revisions:
+  base: {sha: f5ff16756975a60c2518ad6bc3a5dcad573d4b65, committed: "2026-09-09T19:49:01Z", note: main before apache/fineract#6332 (merge of #6413), first parent of the merge}
+  head: {sha: 02b49e20fd, committed: "2026-09-10T15:13:17Z", note: merge commit of apache/fineract#6332}
+
+commands:
+  framework: gradle
+  runner: >-
+    ./gradlew :fineract-e2e-tests-runner:cucumber -x spotlessCheck -x allureReport
+    -Pcucumber.features=src/test/resources/features-appmap-probe/ChargeAddedToOverpaidLoanProbe.feature
+  record_env:
+    JAVA_HOME: /home/ubuntu/.jdks/jdk-25.0.4.1+1
+    INITIALIZATION_ENABLED: "true"   # fresh database: the E2E suite seeds products, GL accounts and jobs once
+    TESTDB_USERNAME: root
+    TESTDB_PASSWORD: postgres
+
+entries:
+  - feature: wc-loan-repayment-that-overpays
+    test_file: fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/ChargeAddedToOverpaidLoanProbe.feature
+    test_name: "Probe 1 (step: Customer makes repayment on 05 September 2028 with 9100.0 transaction amount)"
+    appmap_path: files/traces/{base,head}/loan1_repayment_9100_overpays.appmap.json
+    summary: >-
+      POST /working-capital-loans/1/transactions?command=repayment, 9100 on a 9000 loan. Same shape on both sides:
+      the loan becomes OVERPAID and accrueOnClosure(closingDate=2028-09-05) -> processClosureAccruals runs with no
+      charge to accrue (284 / 282 events, 200).
+  - feature: wc-loan-charge-added-while-overpaid
+    test_file: fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/ChargeAddedToOverpaidLoanProbe.feature
+    test_name: "Probe 1 (step: Admin adds WORKING_CAPITAL_SPECIFIED_DUE_DATE_FEE ... with 20 September 2028 due date and 40.0 transaction amount)"
+    appmap_path: files/traces/{base,head}/loan1_add_fee_40_while_overpaid.appmap.json
+    summary: >-
+      POST /working-capital-loans/1/charges, 40 fee on a loan overpaid by 100. Anchor:
+      WorkingCapitalLoanChargeWritePlatformServiceImpl#addCharge -> processOnChargeAdded. Base: returns after
+      processOnChargeAdded, the fee is settled from the overpayment and no accrual is posted (144 events). Head:
+      continues into accrueOnClosure(closingDate=2028-09-05) -> processClosureAccruals ->
+      WorkingCapitalLoanTransaction#accrual(amount=40.0) (226 events). 200 on both sides.
+  - feature: wc-loan-cob-on-overpaid-loan
+    test_file: fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/ChargeAddedToOverpaidLoanProbe.feature
+    test_name: "Probe 1 (step: Admin runs inline COB job for Working Capital Loan by loanId, 21 September 2028)"
+    appmap_path: files/traces/{base,head}/loan1_cob_21_sep_overpaid_not_swept.appmap.json
+    summary: >-
+      POST /jobs/WC_LOAN_COB/inline the day after the fee's due date, loan OVERPAID. Same on both sides: 74 events,
+      one m_wc_loan select, no charge-accrual service call. The overpaid loan is not in the job's set, so the
+      due-date sweep never reaches its fee.
+  - feature: wc-loan-cob-due-date-accrual-control
+    test_file: fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/ChargeAddedToOverpaidLoanProbe.feature
+    test_name: "Probe 2, control (step: Admin runs inline COB job for Working Capital Loan by loanId, 21 October 2028)"
+    appmap_path: files/traces/{base,head}/loan2_cob_walk_to_21_oct_control_accrual.appmap.json
+    summary: >-
+      POST /jobs/WC_LOAN_COB/inline walking 5 to 20 October on the ACTIVE control loan (fee 40 against a 30
+      overpayment). Both sides: one process...Accruals(businessDate=...) per day (processDueDateAccruals on base,
+      processChargeAccrualsOnCOB on head) and WorkingCapitalLoanTransaction#accrual(amount=40.000000,
+      transactionDate=2028-10-20) on the due date (3926 events).

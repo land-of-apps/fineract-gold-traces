@@ -1,0 +1,339 @@
+> Task :buildSrc:extractPluginRequests UP-TO-DATE
+> Task :buildSrc:generatePluginAdapters UP-TO-DATE
+> Task :buildSrc:compileJava UP-TO-DATE
+> Task :buildSrc:compileGroovy UP-TO-DATE
+> Task :buildSrc:compileGroovyPlugins UP-TO-DATE
+> Task :buildSrc:pluginDescriptors UP-TO-DATE
+> Task :buildSrc:processResources UP-TO-DATE
+> Task :buildSrc:classes UP-TO-DATE
+> Task :buildSrc:jar UP-TO-DATE
+
+> Configure project :
+matching ref: COMMIT - 4b95e9d5f576971e3e74fa20ab60edcf3ec01755
+  ref configuration: COMMIT - pattern: null
+    version: ${describe.tag.version.major}.${describe.tag.version.minor.next}.0-SNAPSHOT
+    describeTagPattern: .*(\d+\.\d+\.\d+).*
+    describeTagFirstParent: false
+
+project version: 1.16.0-SNAPSHOT
+
+> Task :spotlessInternalRegisterDependencies UP-TO-DATE
+> Task :fineract-avro-schemas:preprocessAvroSchemas UP-TO-DATE
+> Task :fineract-avro-schemas:spotlessJson UP-TO-DATE
+> Task :fineract-avro-schemas:spotlessJsonApply UP-TO-DATE
+> Task :fineract-avro-schemas:buildJavaSdk UP-TO-DATE
+> Task :fineract-avro-schemas:compileJava UP-TO-DATE
+> Task :fineract-validation:compileJava UP-TO-DATE
+> Task :fineract-command:compileJava UP-TO-DATE
+> Task :fineract-avro-schemas:processResources UP-TO-DATE
+> Task :fineract-avro-schemas:classes UP-TO-DATE
+> Task :fineract-validation:processResources UP-TO-DATE
+> Task :fineract-validation:classes UP-TO-DATE
+> Task :fineract-validation:jar UP-TO-DATE
+> Task :fineract-command:processResources UP-TO-DATE
+> Task :fineract-command:classes UP-TO-DATE
+> Task :fineract-avro-schemas:jar UP-TO-DATE
+> Task :fineract-command:jar UP-TO-DATE
+> Task :fineract-command-audit:processResources UP-TO-DATE
+> Task :fineract-command-jdbc:compileJava UP-TO-DATE
+> Task :fineract-command-jdbc:processResources UP-TO-DATE
+> Task :fineract-command-jdbc:classes UP-TO-DATE
+> Task :fineract-command-audit:compileJava UP-TO-DATE
+> Task :fineract-command-audit:classes UP-TO-DATE
+> Task :fineract-command-jdbc:jar UP-TO-DATE
+> Task :fineract-command-audit:jar UP-TO-DATE
+> Task :fineract-document:processResources NO-SOURCE
+
+> Task :fineract-core:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-core with 40 managed classes from 1 modules
+
+> Task :fineract-core:compileJava UP-TO-DATE
+> Task :fineract-core:processResources NO-SOURCE
+> Task :fineract-core:classes UP-TO-DATE
+> Task :fineract-core:jar UP-TO-DATE
+
+> Task :fineract-charge:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-charge with 47 managed classes from 3 modules
+
+> Task :fineract-charge:processResources UP-TO-DATE
+
+> Task :fineract-branch:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-branch with 59 managed classes from 5 modules
+
+> Task :fineract-branch:processResources UP-TO-DATE
+> Task :fineract-document:compileJava UP-TO-DATE
+> Task :fineract-document:classes UP-TO-DATE
+> Task :fineract-document:jar UP-TO-DATE
+
+> Task :fineract-accounting:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-accounting with 55 managed classes from 4 modules
+
+> Task :fineract-accounting:processResources UP-TO-DATE
+
+> Task :fineract-tax:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-tax with 44 managed classes from 2 modules
+
+> Task :fineract-cob:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-cob with 42 managed classes from 2 modules
+
+> Task :fineract-tax:compileJava UP-TO-DATE
+> Task :fineract-tax:processResources NO-SOURCE
+> Task :fineract-tax:classes UP-TO-DATE
+> Task :fineract-tax:jar UP-TO-DATE
+> Task :fineract-cob:compileJava UP-TO-DATE
+> Task :fineract-cob:processResources NO-SOURCE
+> Task :fineract-cob:classes UP-TO-DATE
+> Task :fineract-cob:jar UP-TO-DATE
+
+> Task :fineract-rates:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-rates with 42 managed classes from 2 modules
+
+> Task :fineract-charge:compileJava UP-TO-DATE
+> Task :fineract-charge:classes UP-TO-DATE
+> Task :fineract-charge:jar UP-TO-DATE
+> Task :fineract-accounting:compileJava UP-TO-DATE
+> Task :fineract-rates:compileJava UP-TO-DATE
+> Task :fineract-accounting:classes UP-TO-DATE
+> Task :fineract-rates:processResources UP-TO-DATE
+> Task :fineract-rates:classes UP-TO-DATE
+> Task :fineract-accounting:jar UP-TO-DATE
+> Task :fineract-rates:jar UP-TO-DATE
+> Task :fineract-branch:compileJava UP-TO-DATE
+> Task :fineract-report:compileJava UP-TO-DATE
+> Task :fineract-branch:classes UP-TO-DATE
+> Task :fineract-report:processResources NO-SOURCE
+> Task :fineract-report:classes UP-TO-DATE
+> Task :fineract-branch:jar UP-TO-DATE
+> Task :fineract-report:jar UP-TO-DATE
+
+> Task :fineract-investor:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-investor with 122 managed classes from 8 modules
+
+> Task :fineract-investor:processResources UP-TO-DATE
+
+> Task :fineract-loan:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-loan with 114 managed classes from 7 modules
+
+> Task :fineract-loan:compileJava UP-TO-DATE
+> Task :fineract-loan:processResources UP-TO-DATE
+> Task :fineract-loan:classes UP-TO-DATE
+> Task :fineract-loan:jar UP-TO-DATE
+> Task :fineract-investor:compileJava UP-TO-DATE
+> Task :fineract-investor:classes UP-TO-DATE
+> Task :fineract-investor:jar UP-TO-DATE
+> Task :fineract-e2e-tests-core:compileJava NO-SOURCE
+> Task :fineract-e2e-tests-core:processResources NO-SOURCE
+> Task :fineract-e2e-tests-core:classes UP-TO-DATE
+> Task :fineract-e2e-tests-core:processTestResources UP-TO-DATE
+> Task :fineract-e2e-tests-runner:compileJava NO-SOURCE
+> Task :fineract-e2e-tests-runner:processResources NO-SOURCE
+> Task :fineract-e2e-tests-runner:classes UP-TO-DATE
+> Task :fineract-e2e-tests-runner:processTestResources UP-TO-DATE
+
+> Task :fineract-security:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-security with 42 managed classes from 2 modules
+
+> Task :fineract-security:compileJava UP-TO-DATE
+> Task :fineract-security:processResources NO-SOURCE
+> Task :fineract-security:classes UP-TO-DATE
+> Task :fineract-security:jar UP-TO-DATE
+
+> Task :fineract-working-capital-loan:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-working-capital-loan with 139 managed classes from 8 modules
+
+> Task :fineract-working-capital-loan:compileJava UP-TO-DATE
+
+> Task :fineract-loan-origination:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-loan-origination with 142 managed classes from 9 modules
+
+> Task :fineract-loan-origination:processResources UP-TO-DATE
+> Task :fineract-working-capital-loan:processResources UP-TO-DATE
+> Task :fineract-working-capital-loan:classes UP-TO-DATE
+> Task :fineract-working-capital-loan:jar UP-TO-DATE
+
+> Task :fineract-progressive-loan:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-progressive-loan with 117 managed classes from 8 modules
+
+> Task :fineract-loan-origination:compileJava UP-TO-DATE
+> Task :fineract-loan-origination:classes UP-TO-DATE
+> Task :fineract-progressive-loan:compileJava UP-TO-DATE
+> Task :fineract-progressive-loan:processResources UP-TO-DATE
+> Task :fineract-progressive-loan:classes UP-TO-DATE
+> Task :fineract-loan-origination:jar UP-TO-DATE
+> Task :fineract-progressive-loan:jar UP-TO-DATE
+
+> Task :fineract-savings:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-savings with 82 managed classes from 7 modules
+
+> Task :fineract-savings:compileJava UP-TO-DATE
+> Task :fineract-savings:processResources UP-TO-DATE
+> Task :fineract-savings:classes UP-TO-DATE
+> Task :fineract-savings:jar UP-TO-DATE
+> Task :fineract-client-feign:spotlessMisc UP-TO-DATE
+> Task :fineract-client-feign:spotlessMiscApply UP-TO-DATE
+> Task :fineract-client-feign:processResources UP-TO-DATE
+
+> Task :fineract-provider:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-provider with 272 managed classes from 15 modules
+
+> Task :fineract-provider:compileJava UP-TO-DATE
+> Task :fineract-provider:generateGitProperties
+> Task :fineract-provider:generateRebelMain UP-TO-DATE
+> Task :fineract-provider:processResources UP-TO-DATE
+> Task :fineract-provider:classes
+> Task :fineract-provider:prepareInputYaml UP-TO-DATE
+> Task :fineract-provider:resolve UP-TO-DATE
+> Task :fineract-client-feign:buildJavaSdk UP-TO-DATE
+> Task :fineract-client-feign:cleanupGeneratedJavaFiles UP-TO-DATE
+> Task :fineract-client-feign:licenseFormatMain UP-TO-DATE
+> Task :fineract-client-feign:compileJava UP-TO-DATE
+> Task :fineract-client-feign:classes UP-TO-DATE
+> Task :fineract-client-feign:jar UP-TO-DATE
+> Task :fineract-e2e-tests-core:compileTestJava UP-TO-DATE
+> Task :fineract-e2e-tests-core:testClasses UP-TO-DATE
+> Task :fineract-e2e-tests-runner:compileTestJava UP-TO-DATE
+> Task :fineract-e2e-tests-runner:testClasses UP-TO-DATE
+17:16:55.533 [main] INFO  o.a.f.t.s.hook.InitializingHook - Setting up global defaults for Fineract
+> Task :fineract-e2e-tests-runner:cucumber
+
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/home/ubuntu/.gradle/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.17.8/f09415827a71be7ed621c7bd02550678f28bc81c/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+@WorkingCapital @AppMapProbe @AppMapProbe
+Scenario: A charged-off loan refuses a new discount fee (contract asserted by the PR)                                          # fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/ChargedOffDiscountFeeProbe.feature:6
+  ✔ Given Admin sets the business date to "01 January 2026"                                                                    # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+17:17:27.012 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan created with ID: 1
+17:17:27.055 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan 1 approve successful
+17:17:27.108 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan 1 disburse successful
+  ✔ And Admin creates a client with random data and creates-approves-disburses a working capital loan with the following data: # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.createClientAndDisburseWorkingCapitalLoanWithData(io.cucumber.datatable.DataTable)
+      | LoanProduct         | submittedOnDate | expectedDisbursementDate | principalAmount | totalPayment | periodPaymentRate | discount |
+      | WCLP_ACC_DEF_REV_AM | 01 January 2026 | 01 January 2026          | 9000            | 100000       | 18                | 0        |
+17:17:27.249 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Charged off working capital loan 1 on 01 January 2026
+  ✔ And Admin charges off the Working Capital loan on "01 January 2026"                                                        # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.chargeOffWCLoan(java.lang.String)
+  ✘ Then Adding Discount fee with "1000" amount on Working Capital loan account results an error with the following data:      # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.addingDiscountFeeWCLoanResultsAnError(java.lang.String,io.cucumber.datatable.DataTable)
+      | httpCode | message                          |
+      | 403      | error.msg.wc.loan.is.charged.off |
+        java.lang.AssertionError: Expected call to fail, but it succeeded with result: class PostWorkingCapitalLoanTransactionsResponse {
+            clientId: 1
+            loanId: 1
+            officeId: 1
+            resourceExternalId: 78c4dd20-82e7-4050-8961-45818ec47bce
+            resourceId: 3
+        }
+        	at org.apache.fineract.client.feign.util.FeignCalls.fail(FeignCalls.java:93)
+        	at org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.addingDiscountFeeWCLoanResultsAnError(WorkingCapitalLoanAccountStepDef.java:2100)
+        	at ✽.Adding Discount fee with "1000" amount on Working Capital loan account results an error with the following data:(file:///home/ubuntu/work/fineract-6431-base/fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/ChargedOffDiscountFeeProbe.feature:12)
+  ↷ When Admin undoes the charge-off on the Working Capital loan                                                               # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.undoChargeOffWCLoan()
+  ↷ Then Working capital loan account has the correct data:                                                                    # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanAccountData(io.cucumber.datatable.DataTable)
+      | status | chargedOff | chargedOffOnDate | discount |
+      | Active | false      | null             | null     |
+
+@WorkingCapital @AppMapProbe @AppMapProbe
+Scenario: What a charged-off loan does with a discount fee it accepts (state only, completes where the fee is accepted)        # fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/ChargedOffDiscountFeeProbe.feature:21
+  ✔ Given Admin sets the business date to "01 January 2026"                                                                    # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+17:17:27.578 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan created with ID: 2
+17:17:27.605 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan 2 approve successful
+17:17:27.638 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan 2 disburse successful
+  ✔ And Admin creates a client with random data and creates-approves-disburses a working capital loan with the following data: # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.createClientAndDisburseWorkingCapitalLoanWithData(io.cucumber.datatable.DataTable)
+      | LoanProduct         | submittedOnDate | expectedDisbursementDate | principalAmount | totalPayment | periodPaymentRate | discount |
+      | WCLP_ACC_DEF_REV_AM | 01 January 2026 | 01 January 2026          | 9000            | 100000       | 18                | 0        |
+17:17:27.707 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Charged off working capital loan 2 on 01 January 2026
+  ✔ And Admin charges off the Working Capital loan on "01 January 2026"                                                        # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.chargeOffWCLoan(java.lang.String)
+  ✔ And Admin adds Discount fee with "1000" amount on Working Capital loan account for last disbursement                       # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.addDiscountFeeWCLoanDisbursement(java.lang.String)
+  ✔ When Admin sets the business date to "02 January 2026"                                                                     # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Admin runs inline COB job for Working Capital Loan by loanId                                                           # org.apache.fineract.test.stepdef.common.WorkingCapitalLoanCobStepDef.runWorkingCapitalInlineCOBByLoanId()
+  ✔ Then Working Capital loan status will be "ACTIVE"                                                                          # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.loanWCStatus(java.lang.String)
+  ✘ When Admin undoes the charge-off on the Working Capital loan                                                               # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.undoChargeOffWCLoan()
+        org.apache.fineract.client.feign.util.CallFailedRuntimeException: HTTP failed: status=403, request=https://localhost:8443/fineract-provider/api/v1/working-capital-loans/2/transactions?command=undoChargeOff, errorBody={"developerMessage":"Request was understood but caused a domain rule violation.","httpStatusCode":"403","defaultUserMessage":"Errors contain reason for domain rule violation.","userMessageGlobalisationCode":"validation.msg.domain.rule.violation","errors":[{"developerMessage":"Loan: 2 charge-off cannot be undone. User transaction was found after charge-off!","defaultUserMessage":"Loan: 2 charge-off cannot be undone. User transaction was found after charge-off!","userMessageGlobalisationCode":"error.msg.wc.loan.charge.off.is.not.the.last.user.transaction","parameterName":"id","args":[{"value":2}]}]}
+        	at org.apache.fineract.client.feign.util.FeignCalls.ok(FeignCalls.java:46)
+        	at org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.undoChargeOffWCLoan(WorkingCapitalLoanAccountStepDef.java:4406)
+        	at ✽.Admin undoes the charge-off on the Working Capital loan(file:///home/ubuntu/work/fineract-6431-base/fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/ChargedOffDiscountFeeProbe.feature:31)
+        Caused by: org.apache.fineract.client.feign.FeignException: status 403 (Validation errors: [id] Loan: 2 charge-off cannot be undone. User transaction was found after charge-off!)
+        	at org.apache.fineract.client.feign.FineractErrorDecoder.decode(FineractErrorDecoder.java:54)
+        	at feign.InvocationContext.decodeError(InvocationContext.java:133)
+        	at feign.InvocationContext.proceed(InvocationContext.java:80)
+        	at feign.ResponseHandler.handleResponse(ResponseHandler.java:69)
+        	at feign.SynchronousMethodHandler.executeAndDecode(SynchronousMethodHandler.java:109)
+        	at feign.SynchronousMethodHandler.invoke(SynchronousMethodHandler.java:53)
+        	at feign.ReflectiveFeign$FeignInvocationHandler.invoke(ReflectiveFeign.java:104)
+        	at jdk.proxy2/jdk.proxy2.$Proxy138.executeWorkingCapitalLoanTransactionById(Unknown Source)
+        	at org.apache.fineract.client.feign.services.WorkingCapitalLoanTransactionsApi.executeWorkingCapitalLoanTransactionById(WorkingCapitalLoanTransactionsApi.java:225)
+        	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:735)
+        	at feign.DefaultMethodHandler.invoke(DefaultMethodHandler.java:146)
+        	at feign.ReflectiveFeign$FeignInvocationHandler.invoke(ReflectiveFeign.java:104)
+        	at jdk.proxy2/jdk.proxy2.$Proxy138.executeWorkingCapitalLoanTransactionById(Unknown Source)
+        	at org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.lambda$undoChargeOffWCLoan$0(WorkingCapitalLoanAccountStepDef.java:4407)
+        	at org.apache.fineract.client.feign.util.FeignCalls.ok(FeignCalls.java:44)
+        	... 2 more
+  ↷ Then Working capital loan account has the correct data:                                                                    # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanAccountData(io.cucumber.datatable.DataTable)
+      | status | chargedOff | chargedOffOnDate |
+      | Active | false      | null             |
+
+Failed scenarios:
+  1) A charged-off loan refuses a new discount fee (contract asserted by the PR) # file:///home/ubuntu/work/fineract-6431-base/fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/ChargedOffDiscountFeeProbe.feature:6
+       java.lang.AssertionError: Expected call to fail, but it succeeded with result: class PostWorkingCapitalLoanTransactionsResponse {
+           clientId: 1
+           loanId: 1
+           officeId: 1
+           resourceExternalId: 78c4dd20-82e7-4050-8961-45818ec47bce
+           resourceId: 3
+       }
+       	at org.apache.fineract.client.feign.util.FeignCalls.fail(FeignCalls.java:93)
+       	at org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.addingDiscountFeeWCLoanResultsAnError(WorkingCapitalLoanAccountStepDef.java:2100)
+       	at ✽.Adding Discount fee with "1000" amount on Working Capital loan account results an error with the following data:(file:///home/ubuntu/work/fineract-6431-base/fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/ChargedOffDiscountFeeProbe.feature:12)
+
+  2) What a charged-off loan does with a discount fee it accepts (state only, completes where the fee is accepted) # file:///home/ubuntu/work/fineract-6431-base/fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/ChargedOffDiscountFeeProbe.feature:21
+       org.apache.fineract.client.feign.util.CallFailedRuntimeException: HTTP failed: status=403, request=https://localhost:8443/fineract-provider/api/v1/working-capital-loans/2/transactions?command=undoChargeOff, errorBody={"developerMessage":"Request was understood but caused a domain rule violation.","httpStatusCode":"403","defaultUserMessage":"Errors contain reason for domain rule violation.","userMessageGlobalisationCode":"validation.msg.domain.rule.violation","errors":[{"developerMessage":"Loan: 2 charge-off cannot be undone. User transaction was found after charge-off!","defaultUserMessage":"Loan: 2 charge-off cannot be undone. User transaction was found after charge-off!","userMessageGlobalisationCode":"error.msg.wc.loan.charge.off.is.not.the.last.user.transaction","parameterName":"id","args":[{"value":2}]}]}
+       	at org.apache.fineract.client.feign.util.FeignCalls.ok(FeignCalls.java:46)
+       	at org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.undoChargeOffWCLoan(WorkingCapitalLoanAccountStepDef.java:4406)
+       	at ✽.Admin undoes the charge-off on the Working Capital loan(file:///home/ubuntu/work/fineract-6431-base/fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/ChargedOffDiscountFeeProbe.feature:31)
+       Caused by: org.apache.fineract.client.feign.FeignException: status 403 (Validation errors: [id] Loan: 2 charge-off cannot be undone. User transaction was found after charge-off!)
+       	at org.apache.fineract.client.feign.FineractErrorDecoder.decode(FineractErrorDecoder.java:54)
+       	at feign.InvocationContext.decodeError(InvocationContext.java:133)
+       	at feign.InvocationContext.proceed(InvocationContext.java:80)
+       	at feign.ResponseHandler.handleResponse(ResponseHandler.java:69)
+       	at feign.SynchronousMethodHandler.executeAndDecode(SynchronousMethodHandler.java:109)
+       	at feign.SynchronousMethodHandler.invoke(SynchronousMethodHandler.java:53)
+       	at feign.ReflectiveFeign$FeignInvocationHandler.invoke(ReflectiveFeign.java:104)
+       	at jdk.proxy2/jdk.proxy2.$Proxy138.executeWorkingCapitalLoanTransactionById(Unknown Source)
+       	at org.apache.fineract.client.feign.services.WorkingCapitalLoanTransactionsApi.executeWorkingCapitalLoanTransactionById(WorkingCapitalLoanTransactionsApi.java:225)
+       	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:735)
+       	at feign.DefaultMethodHandler.invoke(DefaultMethodHandler.java:146)
+       	at feign.ReflectiveFeign$FeignInvocationHandler.invoke(ReflectiveFeign.java:104)
+       	at jdk.proxy2/jdk.proxy2.$Proxy138.executeWorkingCapitalLoanTransactionById(Unknown Source)
+       	at org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.lambda$undoChargeOffWCLoan$0(WorkingCapitalLoanAccountStepDef.java:4407)
+       	at org.apache.fineract.client.feign.util.FeignCalls.ok(FeignCalls.java:44)
+       	... 2 more
+
+
+2 scenarios (2 failed)
+27 steps (22 passed, 3 skipped, 2 failed)
+0m 32.772s
+
+> Task :fineract-e2e-tests-runner:cucumber FAILED
+
+[Incubating] Problems report is available at: file:///home/ubuntu/work/fineract-6431-base/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':fineract-e2e-tests-runner:cucumber' (registered by plugin 'se.thinkcode.cucumber-runner').
+> java.lang.RuntimeException: The execution failed
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 42s
+104 actionable tasks: 17 executed, 87 up-to-date

@@ -1,0 +1,361 @@
+> Task :buildSrc:extractPluginRequests UP-TO-DATE
+> Task :buildSrc:generatePluginAdapters UP-TO-DATE
+> Task :buildSrc:compileJava UP-TO-DATE
+> Task :buildSrc:compileGroovy UP-TO-DATE
+> Task :buildSrc:compileGroovyPlugins UP-TO-DATE
+> Task :buildSrc:pluginDescriptors UP-TO-DATE
+> Task :buildSrc:processResources UP-TO-DATE
+> Task :buildSrc:classes UP-TO-DATE
+> Task :buildSrc:jar UP-TO-DATE
+
+> Configure project :
+matching ref: COMMIT - f5ff16756975a60c2518ad6bc3a5dcad573d4b65
+  ref configuration: COMMIT - pattern: null
+    version: ${describe.tag.version.major}.${describe.tag.version.minor.next}.0-SNAPSHOT
+    describeTagPattern: .*(\d+\.\d+\.\d+).*
+    describeTagFirstParent: false
+
+project version: 1.16.0-SNAPSHOT
+
+> Task :spotlessInternalRegisterDependencies UP-TO-DATE
+> Task :fineract-avro-schemas:preprocessAvroSchemas UP-TO-DATE
+> Task :fineract-avro-schemas:spotlessJson UP-TO-DATE
+> Task :fineract-avro-schemas:spotlessJsonApply UP-TO-DATE
+> Task :fineract-avro-schemas:buildJavaSdk UP-TO-DATE
+> Task :fineract-avro-schemas:compileJava UP-TO-DATE
+> Task :fineract-avro-schemas:processResources UP-TO-DATE
+> Task :fineract-avro-schemas:classes UP-TO-DATE
+> Task :fineract-command:compileJava UP-TO-DATE
+> Task :fineract-avro-schemas:jar UP-TO-DATE
+> Task :fineract-validation:compileJava UP-TO-DATE
+> Task :fineract-command:processResources UP-TO-DATE
+> Task :fineract-command:classes UP-TO-DATE
+> Task :fineract-validation:processResources UP-TO-DATE
+> Task :fineract-validation:classes UP-TO-DATE
+> Task :fineract-command:jar UP-TO-DATE
+> Task :fineract-validation:jar UP-TO-DATE
+> Task :fineract-command-audit:compileJava UP-TO-DATE
+> Task :fineract-command-jdbc:compileJava UP-TO-DATE
+> Task :fineract-command-jdbc:processResources UP-TO-DATE
+> Task :fineract-command-jdbc:classes UP-TO-DATE
+> Task :fineract-command-jdbc:jar UP-TO-DATE
+> Task :fineract-document:processResources NO-SOURCE
+> Task :fineract-command-audit:processResources UP-TO-DATE
+> Task :fineract-command-audit:classes UP-TO-DATE
+> Task :fineract-command-audit:jar UP-TO-DATE
+
+> Task :fineract-core:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-core with 40 managed classes from 1 modules
+
+> Task :fineract-tax:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-tax with 44 managed classes from 2 modules
+
+> Task :fineract-tax:processResources NO-SOURCE
+> Task :fineract-core:compileJava UP-TO-DATE
+
+> Task :fineract-charge:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-charge with 47 managed classes from 3 modules
+
+> Task :fineract-core:processResources NO-SOURCE
+> Task :fineract-core:classes UP-TO-DATE
+> Task :fineract-core:jar UP-TO-DATE
+> Task :fineract-charge:processResources UP-TO-DATE
+> Task :fineract-tax:compileJava UP-TO-DATE
+> Task :fineract-tax:classes UP-TO-DATE
+> Task :fineract-tax:jar UP-TO-DATE
+> Task :fineract-document:compileJava UP-TO-DATE
+> Task :fineract-document:classes UP-TO-DATE
+> Task :fineract-document:jar UP-TO-DATE
+> Task :fineract-charge:compileJava UP-TO-DATE
+> Task :fineract-charge:classes UP-TO-DATE
+> Task :fineract-charge:jar UP-TO-DATE
+
+> Task :fineract-branch:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-branch with 59 managed classes from 5 modules
+
+> Task :fineract-branch:processResources UP-TO-DATE
+
+> Task :fineract-accounting:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-accounting with 55 managed classes from 4 modules
+
+> Task :fineract-accounting:compileJava UP-TO-DATE
+> Task :fineract-accounting:processResources UP-TO-DATE
+> Task :fineract-accounting:classes UP-TO-DATE
+> Task :fineract-accounting:jar UP-TO-DATE
+> Task :fineract-branch:compileJava UP-TO-DATE
+> Task :fineract-branch:classes UP-TO-DATE
+> Task :fineract-branch:jar UP-TO-DATE
+
+> Task :fineract-cob:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-cob with 42 managed classes from 2 modules
+
+> Task :fineract-cob:compileJava UP-TO-DATE
+> Task :fineract-cob:processResources NO-SOURCE
+> Task :fineract-cob:classes UP-TO-DATE
+> Task :fineract-cob:jar UP-TO-DATE
+
+> Task :fineract-rates:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-rates with 42 managed classes from 2 modules
+
+> Task :fineract-rates:compileJava UP-TO-DATE
+> Task :fineract-rates:processResources UP-TO-DATE
+> Task :fineract-rates:classes UP-TO-DATE
+> Task :fineract-report:compileJava UP-TO-DATE
+> Task :fineract-rates:jar UP-TO-DATE
+> Task :fineract-report:processResources NO-SOURCE
+> Task :fineract-report:classes UP-TO-DATE
+> Task :fineract-report:jar UP-TO-DATE
+
+> Task :fineract-investor:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-investor with 122 managed classes from 8 modules
+
+> Task :fineract-investor:processResources UP-TO-DATE
+
+> Task :fineract-loan:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-loan with 114 managed classes from 7 modules
+
+> Task :fineract-loan:compileJava UP-TO-DATE
+> Task :fineract-loan:processResources UP-TO-DATE
+> Task :fineract-loan:classes UP-TO-DATE
+> Task :fineract-loan:jar UP-TO-DATE
+> Task :fineract-client-feign:spotlessMisc FROM-CACHE
+> Task :fineract-client-feign:spotlessMiscApply UP-TO-DATE
+> Task :fineract-investor:compileJava UP-TO-DATE
+> Task :fineract-investor:classes UP-TO-DATE
+> Task :fineract-investor:jar UP-TO-DATE
+> Task :fineract-e2e-tests-core:compileJava NO-SOURCE
+> Task :fineract-e2e-tests-core:processResources NO-SOURCE
+> Task :fineract-e2e-tests-core:classes UP-TO-DATE
+> Task :fineract-e2e-tests-core:processTestResources
+> Task :fineract-e2e-tests-runner:compileJava NO-SOURCE
+> Task :fineract-e2e-tests-runner:processResources NO-SOURCE
+> Task :fineract-e2e-tests-runner:classes UP-TO-DATE
+> Task :fineract-client-feign:processResources
+
+> Task :fineract-security:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-security with 42 managed classes from 2 modules
+
+> Task :fineract-security:compileJava UP-TO-DATE
+> Task :fineract-security:processResources NO-SOURCE
+> Task :fineract-security:classes UP-TO-DATE
+> Task :fineract-security:jar UP-TO-DATE
+
+> Task :fineract-progressive-loan:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-progressive-loan with 117 managed classes from 8 modules
+
+> Task :fineract-progressive-loan:compileJava UP-TO-DATE
+> Task :fineract-progressive-loan:processResources UP-TO-DATE
+> Task :fineract-progressive-loan:classes UP-TO-DATE
+> Task :fineract-progressive-loan:jar UP-TO-DATE
+
+> Task :fineract-working-capital-loan:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-working-capital-loan with 139 managed classes from 8 modules
+
+> Task :fineract-working-capital-loan:compileJava UP-TO-DATE
+> Task :fineract-working-capital-loan:processResources UP-TO-DATE
+> Task :fineract-working-capital-loan:classes UP-TO-DATE
+> Task :fineract-working-capital-loan:jar UP-TO-DATE
+
+> Task :fineract-savings:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-savings with 82 managed classes from 7 modules
+
+> Task :fineract-savings:compileJava UP-TO-DATE
+> Task :fineract-savings:processResources UP-TO-DATE
+> Task :fineract-savings:classes UP-TO-DATE
+> Task :fineract-savings:jar UP-TO-DATE
+
+> Task :fineract-loan-origination:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-loan-origination with 142 managed classes from 9 modules
+
+> Task :fineract-loan-origination:compileJava UP-TO-DATE
+> Task :fineract-loan-origination:processResources UP-TO-DATE
+> Task :fineract-loan-origination:classes UP-TO-DATE
+> Task :fineract-loan-origination:jar UP-TO-DATE
+> Task :fineract-e2e-tests-runner:processTestResources
+
+> Task :fineract-provider:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-provider with 272 managed classes from 15 modules
+
+> Task :fineract-provider:compileJava UP-TO-DATE
+> Task :fineract-provider:generateGitProperties
+> Task :fineract-provider:generateRebelMain UP-TO-DATE
+> Task :fineract-provider:processResources UP-TO-DATE
+> Task :fineract-provider:classes
+> Task :fineract-provider:prepareInputYaml UP-TO-DATE
+> Task :fineract-provider:resolve
+> Task :fineract-client-feign:buildJavaSdk FROM-CACHE
+> Task :fineract-client-feign:cleanupGeneratedJavaFiles
+> Task :fineract-client-feign:licenseFormatMain UP-TO-DATE
+> Task :fineract-client-feign:compileJava FROM-CACHE
+> Task :fineract-client-feign:classes
+> Task :fineract-client-feign:jar
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by lombok.permit.Permit
+WARNING: Please consider reporting this to the maintainers of class lombok.permit.Permit
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+
+> Task :fineract-e2e-tests-core:compileTestJava
+/home/ubuntu/work/fineract-6332-base/fineract-e2e-tests-core/src/test/java/org/apache/fineract/test/support/TestContext.java:36: warning: [unchecked] unchecked cast
+        return (T) storedValue;
+                   ^
+  required: T
+  found:    Object
+  where T is a type-variable:
+    T extends Object declared in method <T>get(String)
+/home/ubuntu/work/fineract-6332-base/fineract-e2e-tests-core/src/test/java/org/apache/fineract/test/messaging/event/loan/transaction/LoanAdjustTransactionBusinessEvent.java:34: warning: [cast] redundant cast to Long
+        return loanTransactionAdjustmentDataV1 -> (Long) loanTransactionAdjustmentDataV1.getTransactionToAdjust().getId();
+                                                  ^
+/home/ubuntu/work/fineract-6332-base/fineract-e2e-tests-core/src/test/java/org/apache/fineract/test/messaging/EventAssertion.java:106: warning: [unchecked] unchecked cast
+            eventMessage = (EventMessage<R>) new EmptyEventMessage();
+                                             ^
+  required: EventMessage<R>
+  found:    EmptyEventMessage
+  where R,T are type-variables:
+    R extends Object declared in method <R,T>assertEvent(Class<T>,Long)
+    T extends Event<R> declared in method <R,T>assertEvent(Class<T>,Long)
+/home/ubuntu/work/fineract-6332-base/fineract-e2e-tests-core/src/test/java/org/apache/fineract/test/messaging/store/EventStore.java:67: warning: [unchecked] unchecked cast
+        return receivedEvents.stream().filter(em -> em.getType().equals(type.getEventName())).map(em -> (EventMessage<R>) em)
+                                                                                                                          ^
+  required: EventMessage<R>
+  found:    EventMessage<CAP#1>
+  where R,T are type-variables:
+    R extends Object declared in method <R,T>findByType(T)
+    T extends Event<R> declared in method <R,T>findByType(T)
+  where CAP#1 is a fresh type-variable:
+    CAP#1 extends Object from capture of ?
+/home/ubuntu/work/fineract-6332-base/fineract-e2e-tests-core/src/test/java/org/apache/fineract/test/helper/Utils.java:110: warning: [unchecked] unchecked call to ArrayList(Collection<? extends E>) as a member of the raw type ArrayList
+        List copyB = new ArrayList(b);
+                     ^
+  where E is a type-variable:
+    E extends Object declared in class ArrayList
+/home/ubuntu/work/fineract-6332-base/fineract-e2e-tests-core/src/test/java/org/apache/fineract/test/testrail/TestRailClient.java:112: warning: [unchecked] unchecked cast
+                ArrayList<Result> results = (ArrayList<Result>) fieldStepResults.get(objectScenario);
+                                                                                    ^
+  required: ArrayList<Result>
+  found:    Object
+/home/ubuntu/work/fineract-6332-base/fineract-e2e-tests-core/src/test/java/org/apache/fineract/test/stepdef/loan/WorkingCapitalBatchApiStepDef.java:303: warning: [unchecked] unchecked conversion
+            final Map<String, Object> result = GSON.fromJson(jsonBody, Map.class);
+                                                            ^
+  required: Map<String,Object>
+  found:    Map
+/home/ubuntu/work/fineract-6332-base/fineract-e2e-tests-core/src/test/java/org/apache/fineract/test/stepdef/loan/LoanStepDef.java:2657: warning: [deprecation] retrieveTransactionsByLoanId(Long,Map<String,Object>,Map<String,String>) in LoanTransactionsApi has been deprecated
+                .retrieveTransactionsByLoanId(loanId, Map.<String, Object>of("page", 0, "size", 200), Map.of()));
+                ^
+8 warnings
+
+> Task :fineract-e2e-tests-core:testClasses
+> Task :fineract-e2e-tests-runner:compileTestJava FROM-CACHE
+> Task :fineract-e2e-tests-runner:testClasses
+19:19:24.682 [main] INFO  o.a.f.t.s.hook.InitializingHook - Setting up global defaults for Fineract
+> Task :fineract-e2e-tests-runner:cucumber
+
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/home/ubuntu/.gradle/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.17.8/f09415827a71be7ed621c7bd02550678f28bc81c/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+@SerialChargeAccrualConfig @WorkingCapital
+Scenario: Probe 1, fee smaller than the overpayment: the loan stays OVERPAID, the fee is settled, and its income must be recognized                                         # fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/ChargeAddedToOverpaidLoanProbe.feature:5
+  ✔ Given Admin sets the business date to "01 September 2028"                                                                                                               # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+19:20:03.168 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan created with ID: 1
+19:20:03.224 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan 1 approve successful
+19:20:03.284 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan 1 disburse successful
+  ✔ And Admin creates a client with random data and creates-approves-disburses a working capital loan with the following data:                                              # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.createClientAndDisburseWorkingCapitalLoanWithData(io.cucumber.datatable.DataTable)
+      | LoanProduct         | submittedOnDate   | expectedDisbursementDate | principalAmount | totalPayment | periodPaymentRate | discount |
+      | WCLP_ACC_DEF_REV_AM | 01 September 2028 | 01 September 2028        | 9000            | 100000       | 18                | 0        |
+  ✔ When Global config "charge-accrual-date" value set to "due-date"                                                                                                        # org.apache.fineract.test.stepdef.common.GlobalConfigurationStepDef.setGlobalConfigValueString(java.lang.String,java.lang.String)
+  ✔ And Admin sets the business date to "05 September 2028"                                                                                                                 # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Admin runs inline COB job for Working Capital Loan by loanId                                                                                                        # org.apache.fineract.test.stepdef.common.WorkingCapitalLoanCobStepDef.runWorkingCapitalInlineCOBByLoanId()
+  ✔ And Customer makes repayment on "05 September 2028" with 9100.0 transaction amount on Working Capital loan                                                              # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.makeWorkingCapitalLoanRepayment(java.lang.String,double)
+  ✔ Then Working Capital loan status will be "OVERPAID"                                                                                                                     # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.loanWCStatus(java.lang.String)
+  ✔ And Admin adds "WORKING_CAPITAL_SPECIFIED_DUE_DATE_FEE" specified due date charge to working capital loan with "20 September 2028" due date and 40.0 transaction amount # org.apache.fineract.test.stepdef.loan.WorkingCapitalChargeStepDef.addWorkingCapitalCharge(java.lang.String,java.lang.String,java.lang.Double)
+  ✔ Then Working Capital loan status will be "OVERPAID"                                                                                                                     # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.loanWCStatus(java.lang.String)
+  ✔ And Working Capital Loan charge balances has the following data:                                                                                                        # org.apache.fineract.test.stepdef.loan.WorkingCapitalChargeStepDef.verifyWorkingCapitalLoanChargeBalances(io.cucumber.datatable.DataTable)
+      | Fee Amount | Fee Outstanding | Fee Paid | Penalty Amount | Penalty Outstanding | Penalty Paid |
+      | 40.0       | 0.0             | 40.0     | 0.0            | 0.0                 | 0.0          |
+  ✔ When Admin sets the business date to "21 September 2028"                                                                                                                # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Admin runs inline COB job for Working Capital Loan by loanId                                                                                                        # org.apache.fineract.test.stepdef.common.WorkingCapitalLoanCobStepDef.runWorkingCapitalInlineCOBByLoanId()
+  ✔ And Admin sets the business date to "22 September 2028"                                                                                                                 # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Admin runs inline COB job for Working Capital Loan by loanId                                                                                                        # org.apache.fineract.test.stepdef.common.WorkingCapitalLoanCobStepDef.runWorkingCapitalInlineCOBByLoanId()
+  ✘ Then Working Capital Loan Transactions tab has a "ACCRUAL" transaction with date "05 September 2028" which has the following Journal entries:                           # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanTransactionJournalEntries(java.lang.String,java.lang.String,io.cucumber.datatable.DataTable)
+      | Type   | Account code | Account name            | Debit | Credit |
+      | ASSET  | 112603       | Interest/Fee Receivable | 40.0  |        |
+      | INCOME | 404007       | Fee Income              |       | 40.0   |
+        org.opentest4j.AssertionFailedError: [The number of journal entries for the transaction does not match the expected count! Expected: 2, Actual: 0] 
+        expected: 2
+         but was: 0
+        	at org.apache.fineract.test.stepdef.common.JournalEntriesStepDef.checkJournalEntriesData(JournalEntriesStepDef.java:106)
+        	at org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyJournalEntries(WorkingCapitalLoanAccountStepDef.java:4180)
+        	at org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyTransactionsJournalEntries(WorkingCapitalLoanAccountStepDef.java:4158)
+        	at org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanTransactionJournalEntries(WorkingCapitalLoanAccountStepDef.java:4113)
+        	at ✽.Working Capital Loan Transactions tab has a "ACCRUAL" transaction with date "05 September 2028" which has the following Journal entries:(file:///home/ubuntu/work/fineract-6332-base/fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/ChargeAddedToOverpaidLoanProbe.feature:26)
+  ↷ And Working Capital Loan has transactions:                                                                                                                              # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.workingCapitalLoanHasTransactions(io.cucumber.datatable.DataTable)
+      | transactionDate   | type         | transactionAmount | principalPortion | feeChargesPortion | penaltyChargesPortion | reversed |
+      | 01 September 2028 | Disbursement | 9000.0            | 9000.0           | 0.0               | 0.0                   | false    |
+      | 05 September 2028 | Repayment    | 9100.0            | 9000.0           | 40.0              | 0.0                   | false    |
+      | 05 September 2028 | Accrual      | 40.0              | 0.0              | 40.0              | 0.0                   | false    |
+
+@SerialChargeAccrualConfig @WorkingCapital
+Scenario: Probe 2, control, fee larger than the overpayment: the loan reopens and the due-date COB sweep reaches it                                                       # fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/ChargeAddedToOverpaidLoanProbe.feature:36
+  ✔ Given Admin sets the business date to "01 October 2028"                                                                                                               # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+19:20:04.296 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan created with ID: 2
+19:20:04.318 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan 2 approve successful
+19:20:04.348 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan 2 disburse successful
+  ✔ And Admin creates a client with random data and creates-approves-disburses a working capital loan with the following data:                                            # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.createClientAndDisburseWorkingCapitalLoanWithData(io.cucumber.datatable.DataTable)
+      | LoanProduct         | submittedOnDate | expectedDisbursementDate | principalAmount | totalPayment | periodPaymentRate | discount |
+      | WCLP_ACC_DEF_REV_AM | 01 October 2028 | 01 October 2028          | 9000            | 100000       | 18                | 0        |
+  ✔ When Global config "charge-accrual-date" value set to "due-date"                                                                                                      # org.apache.fineract.test.stepdef.common.GlobalConfigurationStepDef.setGlobalConfigValueString(java.lang.String,java.lang.String)
+  ✔ And Admin sets the business date to "05 October 2028"                                                                                                                 # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Admin runs inline COB job for Working Capital Loan by loanId                                                                                                      # org.apache.fineract.test.stepdef.common.WorkingCapitalLoanCobStepDef.runWorkingCapitalInlineCOBByLoanId()
+  ✔ And Customer makes repayment on "05 October 2028" with 9030.0 transaction amount on Working Capital loan                                                              # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.makeWorkingCapitalLoanRepayment(java.lang.String,double)
+  ✔ Then Working Capital loan status will be "OVERPAID"                                                                                                                   # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.loanWCStatus(java.lang.String)
+  ✔ And Admin adds "WORKING_CAPITAL_SPECIFIED_DUE_DATE_FEE" specified due date charge to working capital loan with "20 October 2028" due date and 40.0 transaction amount # org.apache.fineract.test.stepdef.loan.WorkingCapitalChargeStepDef.addWorkingCapitalCharge(java.lang.String,java.lang.String,java.lang.Double)
+  ✔ Then Working Capital loan status will be "ACTIVE"                                                                                                                     # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.loanWCStatus(java.lang.String)
+  ✔ When Admin sets the business date to "21 October 2028"                                                                                                                # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+  ✔ And Admin runs inline COB job for Working Capital Loan by loanId                                                                                                      # org.apache.fineract.test.stepdef.common.WorkingCapitalLoanCobStepDef.runWorkingCapitalInlineCOBByLoanId()
+  ✔ Then Working Capital Loan Transactions tab has a "ACCRUAL" transaction with date "20 October 2028" which has the following Journal entries:                           # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanTransactionJournalEntries(java.lang.String,java.lang.String,io.cucumber.datatable.DataTable)
+      | Type   | Account code | Account name            | Debit | Credit |
+      | ASSET  | 112603       | Interest/Fee Receivable | 40.0  |        |
+      | INCOME | 404007       | Fee Income              |       | 40.0   |
+
+Failed scenarios:
+  1) Probe 1, fee smaller than the overpayment: the loan stays OVERPAID, the fee is settled, and its income must be recognized # file:///home/ubuntu/work/fineract-6332-base/fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/ChargeAddedToOverpaidLoanProbe.feature:5
+       org.opentest4j.AssertionFailedError: [The number of journal entries for the transaction does not match the expected count! Expected: 2, Actual: 0] 
+       expected: 2
+        but was: 0
+       	at org.apache.fineract.test.stepdef.common.JournalEntriesStepDef.checkJournalEntriesData(JournalEntriesStepDef.java:106)
+       	at org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyJournalEntries(WorkingCapitalLoanAccountStepDef.java:4180)
+       	at org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyTransactionsJournalEntries(WorkingCapitalLoanAccountStepDef.java:4158)
+       	at org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.verifyWorkingCapitalLoanTransactionJournalEntries(WorkingCapitalLoanAccountStepDef.java:4113)
+       	at ✽.Working Capital Loan Transactions tab has a "ACCRUAL" transaction with date "05 September 2028" which has the following Journal entries:(file:///home/ubuntu/work/fineract-6332-base/fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/ChargeAddedToOverpaidLoanProbe.feature:26)
+
+
+2 scenarios (1 passed, 1 failed)
+40 steps (38 passed, 1 skipped, 1 failed)
+0m 40.930s
+
+> Task :fineract-e2e-tests-runner:cucumber FAILED
+
+[Incubating] Problems report is available at: file:///home/ubuntu/work/fineract-6332-base/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':fineract-e2e-tests-runner:cucumber' (registered by plugin 'se.thinkcode.cucumber-runner').
+> java.lang.RuntimeException: The execution failed
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 1m 12s
+104 actionable tasks: 24 executed, 4 from cache, 76 up-to-date

@@ -1,0 +1,46 @@
+ id | loan_status_id | is_charged_off | charged_off_on_date 
+----+----------------+----------------+---------------------
+  1 |            300 | f              | 
+(1 row)
+
+ id | wc_loan_id | principal_paid | realized_income_from_discount_fee | version | created_by | last_modified_by |        created_on_utc         |     last_modified_on_utc      | overpayment_amount |  principal  |   fee    | fee_paid | penalty  | penalty_paid | total_disbursement | total_discount_fee | total_discount_fee_adjustment | breach_pastdue_amount | principal_adjustment | principal_written_off | fee_written_off | penalty_written_off | total_recovered 
+----+------------+----------------+-----------------------------------+---------+------------+------------------+-------------------------------+-------------------------------+--------------------+-------------+----------+----------+----------+--------------+--------------------+--------------------+-------------------------------+-----------------------+----------------------+-----------------------+-----------------+---------------------+-----------------
+  1 |          1 |       0.000000 |                          0.000000 |       2 |          1 |                1 | 2026-09-22 17:11:48.729007+00 | 2026-09-22 17:11:48.855464+00 |           0.000000 | 9000.000000 | 0.000000 | 0.000000 | 0.000000 |     0.000000 |        9000.000000 |           0.000000 |                      0.000000 |              0.000000 |             0.000000 |              0.000000 |        0.000000 |            0.000000 |        0.000000
+(1 row)
+
+ id | type | transaction_date | transaction_amount | is_reversed 
+----+------+------------------+--------------------+-------------
+  1 |    1 | 2026-01-01       |        9000.000000 | f
+  2 |   27 | 2026-01-01       |        9000.000000 | t
+(2 rows)
+
+ gl_code |         name         | debit_minus_credit 
+---------+----------------------+--------------------
+ 112601  | Loans Receivable     |           0.000000
+ 744007  | Credit Loss/Bad Debt |           0.000000
+(2 rows)
+
+== loan 2
+ id | loan_status_id | is_charged_off | charged_off_on_date 
+----+----------------+----------------+---------------------
+  2 |            300 | t              | 2026-01-01
+(1 row)
+
+ id | wc_loan_id | principal_paid | realized_income_from_discount_fee | version | created_by | last_modified_by |        created_on_utc         |     last_modified_on_utc      | overpayment_amount |  principal  |   fee    | fee_paid | penalty  | penalty_paid | total_disbursement | total_discount_fee | total_discount_fee_adjustment | breach_pastdue_amount | principal_adjustment | principal_written_off | fee_written_off | penalty_written_off | total_recovered 
+----+------------+----------------+-----------------------------------+---------+------------+------------------+-------------------------------+-------------------------------+--------------------+-------------+----------+----------+----------+--------------+--------------------+--------------------+-------------------------------+-----------------------+----------------------+-----------------------+-----------------+---------------------+-----------------
+  2 |          2 |       0.000000 |                          0.000000 |       2 |          1 |                1 | 2026-09-22 17:11:49.495583+00 | 2026-09-22 17:11:49.556031+00 |           0.000000 | 9000.000000 | 0.000000 | 0.000000 | 0.000000 |     0.000000 |        9000.000000 |           0.000000 |                      0.000000 |              0.000000 |             0.000000 |              0.000000 |        0.000000 |            0.000000 |        0.000000
+(1 row)
+
+ id | type | transaction_date | transaction_amount | is_reversed 
+----+------+------------------+--------------------+-------------
+  3 |    1 | 2026-01-01       |        9000.000000 | f
+  4 |   27 | 2026-01-01       |        9000.000000 | f
+(2 rows)
+
+ gl_code |         name         | debit_minus_credit 
+---------+----------------------+--------------------
+ 112601  | Loans Receivable     |       -9000.000000
+ 744007  | Credit Loss/Bad Debt |        9000.000000
+(2 rows)
+
+1

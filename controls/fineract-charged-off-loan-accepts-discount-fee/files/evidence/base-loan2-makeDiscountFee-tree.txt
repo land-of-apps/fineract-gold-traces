@@ -1,0 +1,39 @@
+## 1790097323_263__fineract-provider_api_v1_working-capital-loans_2_transactions.appmap.json
+  WorkingCapitalLoanModelProcessingService#findLoanIdsRequiringModelRecalculation
+    WorkingCapitalLoanTransactionsApiResource#executeLoanTransactionById
+      SQL INSERT INTO "m_portfolio_command_source" ("action_name", "checked_on_date_utc", "client_id", "client_ip", "command_as_js
+      WorkingCapitalLoanWritePlatformServiceImpl#makeDiscountFee
+        WorkingCapitalLoanTransactionRelationRepository#findByToTransactionAndFromTransactionReversedAndFromTransactionTransactionType
+        WorkingCapitalLoanTransaction#discountFee
+        SQL UPDATE "m_wc_loan" SET "discount" = ?, "last_modified_on_utc" = ?, "version" = ? WHERE (("id" = ?) AND ("version" = ?))
+        SQL INSERT INTO "m_wc_loan_transaction" ("created_by", "created_on_utc", "external_id", "last_modified_by", "last_modified_o
+        SQL INSERT INTO "m_wc_loan_transaction_relation" ("created_by", "created_on_utc", "last_modified_by", "last_modified_on_utc"
+        WorkingCapitalLoanTransactionAllocation#forDisbursementDiscount
+        SQL UPDATE "m_wc_loan_transaction" SET "last_modified_on_utc" = ?, "version" = ? WHERE (("id" = ?) AND ("version" = ?))
+        SQL INSERT INTO "m_wc_loan_transaction_allocation" ("created_by", "created_on_utc", "fee_charges_portion", "last_modified_by
+        WorkingCapitalLoanAmortizationScheduleWriteServiceImpl#applyDiscountFeeAdjustment
+          WorkingCapitalLoanCurrencyResolver#resolveCurrency
+          ProjectedAmortizationScheduleRepositoryWrapperImpl#readModel
+            ProjectedAmortizationScheduleModelParserServiceGsonImpl#fromJson
+          WorkingCapitalLoanCurrencyResolver#resolveCurrency
+          ProjectedAmortizationScheduleRepositoryWrapperImpl#writeModel
+            ProjectedAmortizationScheduleModelParserServiceGsonImpl#toJson
+        AccrualWithDeferredRevenueAmortizationAccountingProcessorForWorkingCapitalLoan#postJournalEntriesForDiscountFee
+          AccountingProcessorHelperImpl#getLatestClosureByBranch
+            SQL UPDATE "m_wc_loan" SET "expected_maturedon_date" = ?, "last_modified_on_utc" = ?, "version" = ? WHERE (("id" = ?) AND ("
+            SQL UPDATE "m_wc_loan_amortization_model" SET "last_modified_on_utc" = ?, "json_model" = ?, "version" = ? WHERE (("id" = ?) 
+          AccountingProcessorHelperImpl#checkForBranchClosures
+          AccountingProcessorHelperImpl#getLinkedGLAccountForWorkingCapitalLoanProduct
+          AccountingProcessorHelperImpl#createDebitJournalEntryForWorkingCapitalLoan
+            AccountingProcessorHelperImpl#persistJournalEntry
+              SQL INSERT INTO "acc_gl_journal_entry" ("amount", "client_transaction_id", "created_by", "created_on_utc", "currency_code", 
+          AccountingProcessorHelperImpl#getLinkedGLAccountForWorkingCapitalLoanProduct
+          AccountingProcessorHelperImpl#createCreditJournalEntryForWorkingCapitalLoan
+            AccountingProcessorHelperImpl#persistJournalEntry
+              SQL INSERT INTO "acc_gl_journal_entry" ("amount", "client_transaction_id", "created_by", "created_on_utc", "currency_code", 
+        SQL UPDATE "m_wc_loan_balance" SET "total_discount_fee" = ?, "principal" = ?, "last_modified_on_utc" = ?, "version" = ? WHER
+          LoanTransactionType#values
+          SQL UPDATE "m_wc_loan_delinquency_range_schedule" SET "paid_amount" = ?, "last_modified_on_utc" = ?, "version" = ? WHERE (("
+      SQL UPDATE "m_portfolio_command_source" SET "client_id" = ?, "loan_id" = ?, "made_on_date_utc" = ?, "office_id" = ?, "resour
+  SQL UPDATE "m_portfolio_command_source" SET "result" = ? WHERE ("id" = ?)
+sql calls 77 status [200]

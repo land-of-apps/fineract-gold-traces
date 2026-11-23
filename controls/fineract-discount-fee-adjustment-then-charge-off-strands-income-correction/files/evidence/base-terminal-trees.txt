@@ -1,0 +1,21 @@
+## 1790103710_023__fineract-provider_api_v1_working-capital-loans_5_transactions.appmap.json | POST /fineract-provider/api/v1/working-capital-loans/5/transactions (200) - 19:01:50.023
+POST /fineract-provider/api/v1/working-capital-loans/5/transactions
+      WorkingCapitalLoanWritePlatformServiceImpl#makeDiscountFeeAdjustment(loanId=5, command=org.apache.fineract.infrastructure.core.) -> CommandProcessingResult(commandId=null, officeId=1, groupId=null, clientId=5, loanId=5, sa
+        WorkingCapitalLoanTransaction#discountFeeAdjustment(externalId=org.apache.fineract.infrastructure.core., amount=995, transactionDate=2026-01-04, classification=None, paymentDetail=None) -> org.apache.fineract.portfolio.workingcapitalloan.domain.WorkingCapitalLoanTransaction@6dbc
+        AccrualWithDeferredRevenueAmortizationAccountingProcessorForWorkingCapitalLoan#postJournalEntriesForDiscountFeeAdjustment()
+events 268, correction-path calls 3, inserts 0, status [200]
+
+## 1790103710_071__fineract-provider_api_v1_working-capital-loans_5_transactions.appmap.json | POST /fineract-provider/api/v1/working-capital-loans/5/transactions (200) - 19:01:50.071
+POST /fineract-provider/api/v1/working-capital-loans/5/transactions
+      WorkingCapitalLoanChargeOffWriteServiceImpl#chargeOff(loanId=5, command=org.apache.fineract.infrastructure.core.) -> CommandProcessingResult(commandId=null, officeId=1, groupId=null, clientId=5, loanId=5, sa
+        WorkingCapitalLoanTransaction#chargeOff(amount=8955.000000, transactionDate=2026-01-04, externalId=org.apache.fineract.infrastructure.core.) -> org.apache.fineract.portfolio.workingcapitalloan.domain.WorkingCapitalLoanTransaction@3684
+        WorkingCapitalLoanDiscountFeeAmortizationServiceImpl#processFinalDiscountFeeAmortization()
+events 196, correction-path calls 3, inserts 0, status [200]
+
+## 1790103711_860__fineract-provider_api_v1_working-capital-loans_6_transactions.appmap.json | POST /fineract-provider/api/v1/working-capital-loans/6/transactions (200) - 19:01:51.860
+POST /fineract-provider/api/v1/working-capital-loans/6/transactions
+      WorkingCapitalLoanWriteOffWriteServiceImpl#writeOff(loanId=6, command=org.apache.fineract.infrastructure.core.) -> CommandProcessingResult(commandId=null, officeId=1, groupId=null, clientId=6, loanId=6, sa
+        WorkingCapitalLoanWriteOffDomainService#writeOff(writtenOffOnDate=2026-01-04, writtenOffBy=AppUser [username=mifos, getId()=1], writeOffReason=None, charges=[])
+        WorkingCapitalLoanTransaction#writeOff(amount=8955.000000, transactionDate=2026-01-04, externalId=org.apache.fineract.infrastructure.core.) -> org.apache.fineract.portfolio.workingcapitalloan.domain.WorkingCapitalLoanTransaction@12da
+        WorkingCapitalLoanDiscountFeeAmortizationServiceImpl#processFinalDiscountFeeAmortization()
+events 256, correction-path calls 4, inserts 0, status [200]

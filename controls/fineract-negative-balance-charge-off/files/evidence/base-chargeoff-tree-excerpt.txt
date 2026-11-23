@@ -1,0 +1,17 @@
+1099:              CALL   org/apache/fineract/portfolio/loanaccount/domain/LoanRepaymentScheduleInstallment#getPrincipalOutstanding [0ms]  → EUR 45.00
+1100:              CALL   org/apache/fineract/portfolio/loanaccount/domain/LoanRepaymentScheduleInstallment#getPrincipalOutstanding [0ms]  → EUR 45.00
+1101:              CALL   org/apache/fineract/portfolio/loanaccount/domain/LoanRepaymentScheduleInstallment#getPrincipalOutstanding [0ms]  → EUR 45.00
+1102:              CALL   org/apache/fineract/portfolio/loanaccount/domain/LoanRepaymentScheduleInstallment#getPrincipalOutstanding [0ms]  → EUR 45.00
+1103:              CALL   org/apache/fineract/portfolio/loanaccount/domain/Loan#getInstallmentsUpToTransactionDate [0ms]  → [org.apache.fineract.portfolio.loanaccount.domain.LoanRepaymentScheduleInstallment@3be4c92f, org.apache.fineract.portfolio.loanaccount.domain.LoanRepaymentScheduleInstallment@2ef19d65, org.apache.fineract.port
+1104:              CALL   org/apache/fineract/portfolio/loanaccount/service/schedule/LoanScheduleComponent#updateLoanSchedule [0ms]
+1105:                CALL   org/apache/fineract/portfolio/loanaccount/domain/LoanRepaymentScheduleInstallment#copyFrom [0ms]
+1106:                CALL   org/apache/fineract/portfolio/loanaccount/domain/LoanRepaymentScheduleInstallment#copyFrom [0ms]
+1107:                CALL   org/apache/fineract/portfolio/loanaccount/domain/LoanRepaymentScheduleInstallment#copyFrom [0ms]
+1108:                CALL   org/apache/fineract/portfolio/loanaccount/domain/Loan#updateLoanScheduleDependentDerivedFields [0ms]
+1109:                CALL   org/apache/fineract/portfolio/loanaccount/service/LoanBalanceService#updateLoanSummaryDerivedFields [0ms]
+1110:                  CALL   org/apache/fineract/portfolio/loanaccount/domain/Loan#updateLoanScheduleDependentDerivedFields [0ms]
+1111:                  CALL   org/apache/fineract/portfolio/loanaccount/service/LoanBalanceService#refreshSummaryAndBalancesForDisbursedLoan [0ms]
+1112:                    CALL   org/apache/fineract/portfolio/loanaccount/service/LoanBalanceService#calculateTotalOverpayment [0ms]  → EUR 50.00
+1113:                      CALL   org/apache/fineract/portfolio/loanaccount/domain/LoanTransaction#getAmount [0ms]  → EUR 100.00
+1114:                      CALL   org/apache/fineract/portfolio/loanaccount/domain/LoanTransaction#getAmount [0ms]  → EUR 50.00
+1115:                      CALL   org/apache/fineract/portfolio/loanaccount/domain/LoanRepaymentScheduleInstallment#getPrincipalCompleted [0ms]  → EUR 100.00

@@ -1,0 +1,32 @@
+ id | loan_status_id | is_charged_off | charged_off_on_date |  discount   | expected_maturedon_date 
+----+----------------+----------------+---------------------+-------------+-------------------------
+  1 |            300 | t              | 2026-01-01          | 1000.000000 | 2026-07-20
+(1 row)
+
+  principal   | principal_paid | total_disbursement | total_discount_fee | realized | principal_written_off 
+--------------+----------------+--------------------+--------------------+----------+-----------------------
+ 10000.000000 |       0.000000 |        9000.000000 |        1000.000000 | 0.000000 |              0.000000
+(1 row)
+
+ id | type |    date    |   amount    | rev 
+----+------+------------+-------------+-----
+  1 |    1 | 2026-01-01 | 9000.000000 | f
+  2 |   27 | 2026-01-01 | 9000.000000 | f
+  3 |   44 | 2026-01-01 | 1000.000000 | f
+(3 rows)
+
+ id | txn | entry_date | dc | gl_code |           name            |   amount    | reversed 
+----+-----+------------+----+---------+---------------------------+-------------+----------
+  1 | WC2 | 2026-01-01 |  2 | 744007  | Credit Loss/Bad Debt      | 9000.000000 | f
+  2 | WC2 | 2026-01-01 |  1 | 112601  | Loans Receivable          | 9000.000000 | f
+  3 | WC3 | 2026-01-01 |  2 | 112601  | Loans Receivable          | 1000.000000 | f
+  4 | WC3 | 2026-01-01 |  1 | 240005  | Deferred Interest Revenue | 1000.000000 | f
+(4 rows)
+
+ gl_code |           name            | debit_minus_credit 
+---------+---------------------------+--------------------
+ 112601  | Loans Receivable          |       -8000.000000
+ 240005  | Deferred Interest Revenue |       -1000.000000
+ 744007  | Credit Loss/Bad Debt      |        9000.000000
+(3 rows)
+

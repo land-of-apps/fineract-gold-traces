@@ -1,0 +1,110 @@
+[
+  {
+    "caller": "HTTP server requests",
+    "callee": "org/apache/fineract/portfolio/loanaccount/api"
+  },
+  {
+    "caller": "org/apache/fineract/portfolio/loanaccount/api",
+    "callee": "Database"
+  },
+  {
+    "caller": "org/apache/fineract/portfolio/loanaccount/api",
+    "callee": "org/apache/fineract/portfolio/loanaccount/service"
+  },
+  {
+    "caller": "org/apache/fineract/portfolio/loanaccount/domain",
+    "callee": "Database"
+  },
+  {
+    "caller": "org/apache/fineract/portfolio/loanaccount/domain",
+    "callee": "org/apache/fineract/portfolio/loanaccount/domain/reaging"
+  },
+  {
+    "caller": "org/apache/fineract/portfolio/loanaccount/domain",
+    "callee": "org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor"
+  },
+  {
+    "caller": "org/apache/fineract/portfolio/loanaccount/domain",
+    "callee": "org/apache/fineract/portfolio/loanaccount/loanschedule/data"
+  },
+  {
+    "caller": "org/apache/fineract/portfolio/loanaccount/domain",
+    "callee": "org/apache/fineract/portfolio/loanaccount/loanschedule/domain"
+  },
+  {
+    "caller": "org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor",
+    "callee": "org/apache/fineract/portfolio/loanaccount/domain"
+  },
+  {
+    "caller": "org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl",
+    "callee": "Database"
+  },
+  {
+    "caller": "org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl",
+    "callee": "org/apache/fineract/portfolio/loanaccount/domain"
+  },
+  {
+    "caller": "org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl",
+    "callee": "org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor"
+  },
+  {
+    "caller": "org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl",
+    "callee": "org/apache/fineract/portfolio/loanaccount/loanschedule/domain"
+  },
+  {
+    "caller": "org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl",
+    "callee": "org/apache/fineract/portfolio/loanaccount/service"
+  },
+  {
+    "caller": "org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl",
+    "callee": "org/apache/fineract/portfolio/loanaccount/service/schedule"
+  },
+  {
+    "caller": "org/apache/fineract/portfolio/loanaccount/loanschedule/domain",
+    "callee": "org/apache/fineract/portfolio/loanaccount/domain"
+  },
+  {
+    "caller": "org/apache/fineract/portfolio/loanaccount/loanschedule/domain",
+    "callee": "org/apache/fineract/portfolio/loanaccount/loanschedule/data"
+  },
+  {
+    "caller": "org/apache/fineract/portfolio/loanaccount/service",
+    "callee": "Database"
+  },
+  {
+    "caller": "org/apache/fineract/portfolio/loanaccount/service",
+    "callee": "org/apache/fineract/portfolio/loanaccount/domain"
+  },
+  {
+    "caller": "org/apache/fineract/portfolio/loanaccount/service",
+    "callee": "org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl"
+  },
+  {
+    "caller": "org/apache/fineract/portfolio/loanaccount/service",
+    "callee": "org/apache/fineract/portfolio/loanaccount/loanschedule/domain"
+  },
+  {
+    "caller": "org/apache/fineract/portfolio/loanaccount/service",
+    "callee": "org/apache/fineract/portfolio/loanaccount/service/listener"
+  },
+  {
+    "caller": "org/apache/fineract/portfolio/loanaccount/service",
+    "callee": "org/apache/fineract/portfolio/loanaccount/service/schedule"
+  },
+  {
+    "caller": "org/apache/fineract/portfolio/loanaccount/service/schedule",
+    "callee": "org/apache/fineract/portfolio/loanaccount/domain"
+  },
+  {
+    "caller": "org/apache/fineract/portfolio/loanaccount/service/schedule",
+    "callee": "org/apache/fineract/portfolio/loanaccount/loanschedule/data"
+  },
+  {
+    "caller": "org/apache/fineract/portfolio/loanaccount/service/schedule",
+    "callee": "org/apache/fineract/portfolio/loanaccount/loanschedule/domain"
+  },
+  {
+    "caller": "org/apache/fineract/portfolio/loanaccount/service/schedule",
+    "callee": "org/apache/fineract/portfolio/loanaccount/service"
+  }
+]

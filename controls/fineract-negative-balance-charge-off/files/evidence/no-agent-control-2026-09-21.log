@@ -1,0 +1,14 @@
+== base = d8e9014df3 committed 2026-09-14 18:14:35 +0100 NO AGENT
+NOTICE:  database "fineract_default" does not exist, skipping
+NOTICE:  database "fineract_tenants" does not exist, skipping
+javaagent flags on server process: 0
+        org.opentest4j.AssertionFailedError: [Wrong amount in Loan total outstanding. Actual amount is: 505.54 - But expected amount is: 455.54] 
+       org.opentest4j.AssertionFailedError: [Wrong amount in Loan total outstanding. Actual amount is: 505.54 - But expected amount is: 455.54] 
+2 scenarios (2 failed)
+38 steps (35 passed, 1 skipped, 2 failed)
+no recordings written (expected)
+== head = fc04c60951 committed 2026-09-15 13:05:51 +0100 NO AGENT
+javaagent flags on server process: 0
+2 scenarios (2 passed)
+38 steps (38 passed)
+no recordings written (expected)

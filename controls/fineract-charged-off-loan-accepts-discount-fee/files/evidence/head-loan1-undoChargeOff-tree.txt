@@ -1,0 +1,28 @@
+## 1790097109_112__fineract-provider_api_v1_working-capital-loans_1_transactions.appmap.json
+  WorkingCapitalLoanModelProcessingService#findLoanIdsRequiringModelRecalculation
+    WorkingCapitalLoanTransactionsApiResource#executeLoanTransactionById
+      SQL INSERT INTO "m_portfolio_command_source" ("action_name", "checked_on_date_utc", "client_id", "client_ip", "command_as_js
+      WorkingCapitalLoanChargeOffWriteServiceImpl#undoChargeOff
+        WorkingCapitalLoanTransactionFinder#findChargedOffTransaction
+        WorkingCapitalLoanTransactionFinder#getLastUserTransaction
+        WorkingCapitalLoanTransactionFinder#findChargedOffTransaction
+        WorkingCapitalLoanDiscountFeeAmortizationServiceImpl#undoDiscountFeeAmortizationOnChargeOff
+          WorkingCapitalLoanTransactionRelationRepository#findAllByToTransactionAndFromTransactionReversedAndFromTransactionTransactionType
+        SQL UPDATE "m_wc_loan_transaction" SET "is_reversed" = ?, "reversal_external_id" = ?, "reversed_on_date" = ?, "last_modified
+        WorkingCapitalLoan#liftChargeOff
+        SQL UPDATE "m_wc_loan" SET "is_charged_off" = ?, "charged_off_on_date" = ?, "charged_off_by_userid" = ?, "last_modified_on_u
+        WorkingCapitalLoanAdjustTransactionEventPublisher#publishReversal
+        AccrualWithDeferredRevenueAmortizationAccountingProcessorForWorkingCapitalLoan#postReversalJournalEntries
+          AccountingProcessorHelperImpl#getLatestClosureByBranch
+          AccountingProcessorHelperImpl#checkForBranchClosures
+          AccountingProcessorHelperImpl#persistJournalEntry
+            SQL INSERT INTO "acc_gl_journal_entry" ("amount", "client_transaction_id", "created_by", "created_on_utc", "currency_code", 
+          AccountingProcessorHelperImpl#persistJournalEntry
+            SQL UPDATE "acc_gl_journal_entry" SET "reversed" = ?, "reversal_id" = ?, "last_modified_on_utc" = ? WHERE ("id" = ?)
+          AccountingProcessorHelperImpl#persistJournalEntry
+            SQL INSERT INTO "acc_gl_journal_entry" ("amount", "client_transaction_id", "created_by", "created_on_utc", "currency_code", 
+          AccountingProcessorHelperImpl#persistJournalEntry
+            SQL UPDATE "acc_gl_journal_entry" SET "reversed" = ?, "reversal_id" = ?, "last_modified_on_utc" = ? WHERE ("id" = ?)
+      SQL UPDATE "m_portfolio_command_source" SET "client_id" = ?, "loan_external_id" = ?, "made_on_date_utc" = ?, "office_id" = ?
+  SQL UPDATE "m_portfolio_command_source" SET "result" = ? WHERE ("id" = ?)
+sql calls 57 status [200]

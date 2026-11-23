@@ -1,0 +1,17 @@
+211:  ✔ And Admin successfully approves the loan on "21 April 2026" with "600" amount and expected disbursement date on "21 April 2026"                                                                                      # org.apache.fineract.test.stepdef.loan.LoanStepDef.approveLoan(java.lang.String,java.lang.String,java.lang.String)
+220:  ✘ Then Loan has 0.0 overpaid amount                                                                                                                                                                                    # org.apache.fineract.test.stepdef.loan.LoanStepDef.loanOverpaid(double)
+221:        org.opentest4j.AssertionFailedError: [Wrong amount in Loan total outstanding. Actual amount is: 505.54 - But expected amount is: 0.0] 
+222:        expected: 0.0
+235:  ✔ And Admin successfully approves the loan on "21 April 2026" with "600" amount and expected disbursement date on "21 April 2026"                                                                                      # org.apache.fineract.test.stepdef.loan.LoanStepDef.approveLoan(java.lang.String,java.lang.String,java.lang.String)
+245:  ✘ Then Loan has 455.54 outstanding amount                                                                                                                                                                              # org.apache.fineract.test.stepdef.loan.LoanStepDef.loanOutstanding(double)
+246:        org.opentest4j.AssertionFailedError: [Wrong amount in Loan total outstanding. Actual amount is: 505.54 - But expected amount is: 455.54] 
+247:        expected: 455.54
+260:  ✔ And Admin successfully approves the loan on "21 April 2026" with "600" amount and expected disbursement date on "21 April 2026"                                                                                      # org.apache.fineract.test.stepdef.loan.LoanStepDef.approveLoan(java.lang.String,java.lang.String,java.lang.String)
+277:  ✘ Then Loan Repayment schedule has the following data in Total row:                                                                                                                                                    # org.apache.fineract.test.stepdef.loan.LoanStepDef.loanRepaymentScheduleAmountCheck(io.cucumber.datatable.DataTable)
+289:Failed scenarios:
+291:       org.opentest4j.AssertionFailedError: [Wrong amount in Loan total outstanding. Actual amount is: 505.54 - But expected amount is: 0.0] 
+292:       expected: 0.0
+298:       org.opentest4j.AssertionFailedError: [Wrong amount in Loan total outstanding. Actual amount is: 505.54 - But expected amount is: 455.54] 
+299:       expected: 455.54
+316:3 scenarios (3 failed)
+317:56 steps (53 passed, 3 failed)

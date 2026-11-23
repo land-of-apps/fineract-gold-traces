@@ -1,0 +1,15 @@
+  ✔ Then Working Capital loan status will be "CLOSED_WRITTEN_OFF"                                                                                                          # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.loanWCStatus(java.lang.String)
+  ✔ And Working Capital loan balance principalOutstanding is "0.0"                                                                                                         # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.assertWorkingCapitalLoanBalancePrincipalOutstanding(java.lang.String)
+  ✘ And Working Capital Loan has transactions:                                                                                                                             # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.workingCapitalLoanHasTransactions(io.cucumber.datatable.DataTable)
+        org.opentest4j.AssertionFailedError: expected: <6> but was: <5>
+  ✔ Given Admin sets the business date to "01 January 2026"                                                                                                                # org.apache.fineract.test.stepdef.common.BusinessDateStepDef.setBusinessDate(java.lang.String)
+15:18:51.153 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan created with ID: 22
+--
+  ✔ Then Admin closes the Working Capital loan with a full repayment on "04 January 2026"                                                                                  # org.apache.fineract.test.stepdef.loan.WorkingCapitalLoanAccountStepDef.closeWorkingCapitalLoanWithFullRepayment(java.lang.String)
+Failed scenarios:
+  1) Verify Working Capital Write-off: write-off releases remaining unrealized discount fee and undo restores it - UC24 # file:///home/ubuntu/work/fineract-6428-base/fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/WriteOffDiscountFeeProbe.feature:26
+       org.opentest4j.AssertionFailedError: expected: <6> but was: <5>
+3 scenarios (2 passed, 1 failed)
+82 steps (69 passed, 12 skipped, 1 failed)
+3 scenarios (2 passed, 1 failed)
+82 steps (69 passed, 12 skipped, 1 failed)

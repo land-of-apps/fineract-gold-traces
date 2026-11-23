@@ -1,0 +1,7 @@
+## 1790097109_654__fineract-provider_api_v1_working-capital-loans_2_transactions.appmap.json
+  WorkingCapitalLoanModelProcessingService#findLoanIdsRequiringModelRecalculation
+    WorkingCapitalLoanTransactionsApiResource#executeLoanTransactionById
+      SQL INSERT INTO "m_portfolio_command_source" ("action_name", "checked_on_date_utc", "client_id", "client_ip", "command_as_js
+      WorkingCapitalLoanWritePlatformServiceImpl#makeDiscountFee
+      SQL UPDATE "m_portfolio_command_source" SET "made_on_date_utc" = ?, "result" = ?, "result_status_code" = ?, "status" = ? WHE
+sql calls 34 status [403]

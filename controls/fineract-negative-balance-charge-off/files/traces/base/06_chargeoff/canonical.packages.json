@@ -1,0 +1,12 @@
+[
+  "org/apache/fineract/portfolio/loanaccount/api",
+  "org/apache/fineract/portfolio/loanaccount/domain",
+  "org/apache/fineract/portfolio/loanaccount/domain/reaging",
+  "org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor",
+  "org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl",
+  "org/apache/fineract/portfolio/loanaccount/loanschedule/data",
+  "org/apache/fineract/portfolio/loanaccount/loanschedule/domain",
+  "org/apache/fineract/portfolio/loanaccount/service",
+  "org/apache/fineract/portfolio/loanaccount/service/listener",
+  "org/apache/fineract/portfolio/loanaccount/service/schedule"
+]

@@ -1,0 +1,62 @@
+## runner_s1_loan1_summary_2024-03-15.appmap.json | GET /loans/1 summary on business date 2024-03-15, scenario 1 assertion (base)
+GET /fineract-provider/api/v1/loans/1
+  ProgressiveLoanSummaryDataProvider#computeTotalUnpaidPayableNotDueInterestAmountOnActualPeriod(businessDate=2024-03-15) -> 0.710000
+    InterestScheduleModelRepositoryWrapperImpl#getSavedModel(businessDate=2024-03-15) -> Optional[ProgressiveLoanInterestScheduleModel(repaymentPeriods=[RepaymentPeriod(
+        SQL SELECT t1."id", t1."business_date", t1."json_model", t1."json_model_version", t1."last_mod
+        SQL SELECT "id", "allow_compounding_on_eod", "compounding_frequency_nth_day_enum", "compoundin
+    ProgressiveEMICalculator#getOutstandingAmountsTillDate(targetDate=2024-03-15) -> OutstandingDetails(outstandingPrincipal=EUR 83.57, outstandingInterest=EUR 0.71)
+events 1134, sql under the summary 2, status [200]
+
+## walk_s2_loan2_summary_2024-03-15.appmap.json | GET /loans/2 summary on business date 2024-03-15 (base)
+GET /fineract-provider/api/v1/loans/2
+  ProgressiveLoanSummaryDataProvider#computeTotalUnpaidPayableNotDueInterestAmountOnActualPeriod(businessDate=2024-03-15) -> 0.710000
+    InterestScheduleModelRepositoryWrapperImpl#getSavedModel(businessDate=2024-03-15) -> Optional[ProgressiveLoanInterestScheduleModel(repaymentPeriods=[RepaymentPeriod(
+        SQL SELECT t1."id", t1."business_date", t1."json_model", t1."json_model_version", t1."last_mod
+        SQL SELECT "id", "allow_compounding_on_eod", "compounding_frequency_nth_day_enum", "compoundin
+    ProgressiveEMICalculator#getOutstandingAmountsTillDate(targetDate=2024-03-15) -> OutstandingDetails(outstandingPrincipal=EUR 83.57, outstandingInterest=EUR 0.71)
+events 1130, sql under the summary 2, status [200]
+
+## walk_s2_loan2_summary_2024-03-16.appmap.json | GET /loans/2 summary on business date 2024-03-16 (base)
+GET /fineract-provider/api/v1/loans/2
+  ProgressiveLoanSummaryDataProvider#computeTotalUnpaidPayableNotDueInterestAmountOnActualPeriod(businessDate=2024-03-16) -> 0.710000
+    InterestScheduleModelRepositoryWrapperImpl#getSavedModel(businessDate=2024-03-16) -> Optional[ProgressiveLoanInterestScheduleModel(repaymentPeriods=[RepaymentPeriod(
+        SQL SELECT t1."id", t1."business_date", t1."json_model", t1."json_model_version", t1."last_mod
+        SQL SELECT "id", "allow_compounding_on_eod", "compounding_frequency_nth_day_enum", "compoundin
+      AdvancedPaymentScheduleTransactionProcessor#recalculateInterestForDate(targetDate=2024-03-16)
+        AdvancedPaymentScheduleTransactionProcessor#recalculateInterestForDate(targetDate=2024-03-16)
+    ProgressiveEMICalculator#getOutstandingAmountsTillDate(targetDate=2024-03-16) -> OutstandingDetails(outstandingPrincipal=EUR 83.57, outstandingInterest=EUR 0.71)
+events 2498, sql under the summary 2, status [200]
+
+## walk_s2_loan2_summary_2024-03-25.appmap.json | GET /loans/2 summary on business date 2024-03-25 (base)
+GET /fineract-provider/api/v1/loans/2
+  ProgressiveLoanSummaryDataProvider#computeTotalUnpaidPayableNotDueInterestAmountOnActualPeriod(businessDate=2024-03-25) -> 0.710000
+    InterestScheduleModelRepositoryWrapperImpl#getSavedModel(businessDate=2024-03-25) -> Optional[ProgressiveLoanInterestScheduleModel(repaymentPeriods=[RepaymentPeriod(
+        SQL SELECT t1."id", t1."business_date", t1."json_model", t1."json_model_version", t1."last_mod
+        SQL SELECT "id", "allow_compounding_on_eod", "compounding_frequency_nth_day_enum", "compoundin
+      AdvancedPaymentScheduleTransactionProcessor#recalculateInterestForDate(targetDate=2024-03-25)
+        AdvancedPaymentScheduleTransactionProcessor#recalculateInterestForDate(targetDate=2024-03-25)
+    ProgressiveEMICalculator#getOutstandingAmountsTillDate(targetDate=2024-03-25) -> OutstandingDetails(outstandingPrincipal=EUR 83.57, outstandingInterest=EUR 0.71)
+events 2500, sql under the summary 2, status [200]
+
+## walk_s2_loan2_summary_2024-04-01.appmap.json | GET /loans/2 summary on business date 2024-04-01 (base)
+GET /fineract-provider/api/v1/loans/2
+  ProgressiveLoanSummaryDataProvider#computeTotalUnpaidPayableNotDueInterestAmountOnActualPeriod(businessDate=2024-04-01) -> 0.590000
+    InterestScheduleModelRepositoryWrapperImpl#getSavedModel(businessDate=2024-04-01) -> Optional[ProgressiveLoanInterestScheduleModel(repaymentPeriods=[RepaymentPeriod(
+        SQL SELECT t1."id", t1."business_date", t1."json_model", t1."json_model_version", t1."last_mod
+        SQL SELECT "id", "allow_compounding_on_eod", "compounding_frequency_nth_day_enum", "compoundin
+      AdvancedPaymentScheduleTransactionProcessor#recalculateInterestForDate(targetDate=2024-04-01)
+        AdvancedPaymentScheduleTransactionProcessor#recalculateInterestForDate(targetDate=2024-04-01)
+    ProgressiveEMICalculator#getOutstandingAmountsTillDate(targetDate=2024-04-01) -> OutstandingDetails(outstandingPrincipal=EUR 83.57, outstandingInterest=EUR 0.71)
+events 2368, sql under the summary 2, status [200]
+
+## walk_s2_loan2_summary_2024-05-01.appmap.json | GET /loans/2 summary on business date 2024-05-01 (base)
+GET /fineract-provider/api/v1/loans/2
+  ProgressiveLoanSummaryDataProvider#computeTotalUnpaidPayableNotDueInterestAmountOnActualPeriod(businessDate=2024-05-01) -> 0.470000
+    InterestScheduleModelRepositoryWrapperImpl#getSavedModel(businessDate=2024-05-01) -> Optional[ProgressiveLoanInterestScheduleModel(repaymentPeriods=[RepaymentPeriod(
+        SQL SELECT t1."id", t1."business_date", t1."json_model", t1."json_model_version", t1."last_mod
+        SQL SELECT "id", "allow_compounding_on_eod", "compounding_frequency_nth_day_enum", "compoundin
+      AdvancedPaymentScheduleTransactionProcessor#recalculateInterestForDate(targetDate=2024-05-01)
+        AdvancedPaymentScheduleTransactionProcessor#recalculateInterestForDate(targetDate=2024-05-01)
+    ProgressiveEMICalculator#getOutstandingAmountsTillDate(targetDate=2024-05-01) -> OutstandingDetails(outstandingPrincipal=EUR 83.57, outstandingInterest=EUR 0.71)
+events 2394, sql under the summary 2, status [200]
+

@@ -1,0 +1,437 @@
+16c0cd3d76e5ce37ccdad109c788bf00c84feeacd5ac405e893cda80803965c7
+== base = d8e9014df3 committed 2026-09-14 18:14:35 +0100  Merge pull request #6410
+NOTICE:  database "fineract_default" does not exist, skipping
+NOTICE:  database "fineract_tenants" does not exist, skipping
+> Task :buildSrc:extractPluginRequests UP-TO-DATE
+> Task :buildSrc:generatePluginAdapters UP-TO-DATE
+> Task :buildSrc:compileJava UP-TO-DATE
+> Task :buildSrc:compileGroovy UP-TO-DATE
+> Task :buildSrc:compileGroovyPlugins UP-TO-DATE
+> Task :buildSrc:pluginDescriptors UP-TO-DATE
+> Task :buildSrc:processResources UP-TO-DATE
+> Task :buildSrc:classes UP-TO-DATE
+> Task :buildSrc:jar UP-TO-DATE
+
+> Configure project :
+matching ref: COMMIT - d8e9014df3b90acdd982e6ed8d0ea69679636acd
+  ref configuration: COMMIT - pattern: null
+    version: ${describe.tag.version.major}.${describe.tag.version.minor.next}.0-SNAPSHOT
+    describeTagPattern: .*(\d+\.\d+\.\d+).*
+    describeTagFirstParent: false
+
+project version: 1.16.0-SNAPSHOT
+
+> Task :spotlessInternalRegisterDependencies UP-TO-DATE
+> Task :fineract-avro-schemas:preprocessAvroSchemas UP-TO-DATE
+> Task :fineract-avro-schemas:spotlessJson UP-TO-DATE
+> Task :fineract-avro-schemas:spotlessJsonApply UP-TO-DATE
+> Task :fineract-avro-schemas:buildJavaSdk UP-TO-DATE
+> Task :fineract-command:compileJava UP-TO-DATE
+> Task :fineract-validation:compileJava UP-TO-DATE
+> Task :fineract-avro-schemas:compileJava UP-TO-DATE
+> Task :fineract-validation:processResources UP-TO-DATE
+> Task :fineract-command:processResources UP-TO-DATE
+> Task :fineract-validation:classes UP-TO-DATE
+> Task :fineract-command:classes UP-TO-DATE
+> Task :fineract-command:jar UP-TO-DATE
+> Task :fineract-avro-schemas:processResources UP-TO-DATE
+> Task :fineract-avro-schemas:classes UP-TO-DATE
+> Task :fineract-avro-schemas:jar UP-TO-DATE
+> Task :fineract-validation:jar UP-TO-DATE
+> Task :fineract-command-audit:compileJava UP-TO-DATE
+> Task :fineract-command-audit:processResources UP-TO-DATE
+> Task :fineract-command-audit:classes UP-TO-DATE
+> Task :fineract-command-audit:jar UP-TO-DATE
+> Task :fineract-document:processResources NO-SOURCE
+> Task :fineract-command-jdbc:compileJava UP-TO-DATE
+> Task :fineract-command-jdbc:processResources UP-TO-DATE
+> Task :fineract-command-jdbc:classes UP-TO-DATE
+> Task :fineract-command-jdbc:jar UP-TO-DATE
+
+> Task :fineract-tax:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-tax with 44 managed classes from 2 modules
+
+> Task :fineract-tax:processResources NO-SOURCE
+
+> Task :fineract-accounting:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-accounting with 55 managed classes from 4 modules
+
+> Task :fineract-accounting:processResources UP-TO-DATE
+
+> Task :fineract-charge:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-charge with 47 managed classes from 3 modules
+
+> Task :fineract-charge:processResources UP-TO-DATE
+
+> Task :fineract-cob:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-cob with 42 managed classes from 2 modules
+
+> Task :fineract-cob:processResources NO-SOURCE
+
+> Task :fineract-core:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-core with 40 managed classes from 1 modules
+
+> Task :fineract-core:compileJava UP-TO-DATE
+> Task :fineract-core:processResources NO-SOURCE
+> Task :fineract-core:classes UP-TO-DATE
+> Task :fineract-core:jar UP-TO-DATE
+> Task :fineract-tax:compileJava UP-TO-DATE
+
+> Task :fineract-branch:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-branch with 59 managed classes from 5 modules
+
+> Task :fineract-tax:classes UP-TO-DATE
+> Task :fineract-branch:processResources UP-TO-DATE
+> Task :fineract-tax:jar UP-TO-DATE
+> Task :fineract-charge:compileJava UP-TO-DATE
+> Task :fineract-cob:compileJava UP-TO-DATE
+> Task :fineract-charge:classes UP-TO-DATE
+> Task :fineract-cob:classes UP-TO-DATE
+> Task :fineract-charge:jar UP-TO-DATE
+> Task :fineract-cob:jar UP-TO-DATE
+> Task :fineract-accounting:compileJava UP-TO-DATE
+> Task :fineract-accounting:classes UP-TO-DATE
+> Task :fineract-accounting:jar UP-TO-DATE
+> Task :fineract-document:compileJava UP-TO-DATE
+> Task :fineract-document:classes UP-TO-DATE
+> Task :fineract-document:jar UP-TO-DATE
+> Task :fineract-branch:compileJava UP-TO-DATE
+> Task :fineract-branch:classes UP-TO-DATE
+> Task :fineract-branch:jar UP-TO-DATE
+> Task :fineract-report:compileJava UP-TO-DATE
+> Task :fineract-report:processResources NO-SOURCE
+> Task :fineract-report:classes UP-TO-DATE
+> Task :fineract-report:jar UP-TO-DATE
+
+> Task :fineract-rates:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-rates with 42 managed classes from 2 modules
+
+> Task :fineract-rates:compileJava UP-TO-DATE
+> Task :fineract-rates:processResources UP-TO-DATE
+> Task :fineract-rates:classes UP-TO-DATE
+> Task :fineract-rates:jar UP-TO-DATE
+
+> Task :fineract-investor:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-investor with 122 managed classes from 8 modules
+
+> Task :fineract-investor:processResources UP-TO-DATE
+
+> Task :fineract-loan:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-loan with 114 managed classes from 7 modules
+
+> Task :fineract-loan:compileJava UP-TO-DATE
+> Task :fineract-loan:processResources UP-TO-DATE
+> Task :fineract-loan:classes UP-TO-DATE
+> Task :fineract-loan:jar UP-TO-DATE
+> Task :fineract-investor:compileJava UP-TO-DATE
+> Task :fineract-investor:classes UP-TO-DATE
+> Task :fineract-investor:jar UP-TO-DATE
+
+> Task :fineract-security:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-security with 42 managed classes from 2 modules
+
+> Task :fineract-security:compileJava UP-TO-DATE
+> Task :fineract-security:processResources NO-SOURCE
+> Task :fineract-security:classes UP-TO-DATE
+> Task :fineract-security:jar UP-TO-DATE
+
+> Task :fineract-progressive-loan:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-progressive-loan with 117 managed classes from 8 modules
+
+> Task :fineract-progressive-loan:compileJava UP-TO-DATE
+> Task :fineract-progressive-loan:processResources UP-TO-DATE
+> Task :fineract-progressive-loan:classes UP-TO-DATE
+> Task :fineract-progressive-loan:jar UP-TO-DATE
+
+> Task :fineract-loan-origination:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-loan-origination with 142 managed classes from 9 modules
+
+> Task :fineract-loan-origination:processResources UP-TO-DATE
+
+> Task :fineract-savings:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-savings with 82 managed classes from 7 modules
+
+> Task :fineract-savings:compileJava UP-TO-DATE
+> Task :fineract-savings:processResources UP-TO-DATE
+> Task :fineract-savings:classes UP-TO-DATE
+> Task :fineract-savings:jar UP-TO-DATE
+
+> Task :fineract-working-capital-loan:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-working-capital-loan with 139 managed classes from 8 modules
+
+> Task :fineract-working-capital-loan:compileJava UP-TO-DATE
+> Task :fineract-working-capital-loan:processResources UP-TO-DATE
+> Task :fineract-working-capital-loan:classes UP-TO-DATE
+> Task :fineract-working-capital-loan:jar UP-TO-DATE
+> Task :fineract-loan-origination:compileJava UP-TO-DATE
+> Task :fineract-loan-origination:classes UP-TO-DATE
+> Task :fineract-loan-origination:jar UP-TO-DATE
+
+> Task :fineract-provider:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-provider with 272 managed classes from 15 modules
+
+> Task :fineract-provider:compileJava UP-TO-DATE
+> Task :fineract-provider:generateGitProperties
+> Task :fineract-provider:generateRebelMain UP-TO-DATE
+> Task :fineract-provider:processResources UP-TO-DATE
+> Task :fineract-provider:classes
+> Task :fineract-provider:prepareInputYaml UP-TO-DATE
+> Task :fineract-provider:resolve UP-TO-DATE
+> Task :fineract-provider:resolveMainClassName UP-TO-DATE
+> Task :fineract-provider:bootJar UP-TO-DATE
+
+[Incubating] Problems report is available at: file:///home/ubuntu/repos/fineract-clean/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 7s
+93 actionable tasks: 16 executed, 77 up-to-date
+CREATE DATABASE
+CREATE DATABASE
+base charge-off recording: (2884, 'tmp/appmap/request_recording/1790003485_415__fineract-provider_api_v1_loans_2_transactions.appmap.json')
+        org.opentest4j.AssertionFailedError: [Wrong amount in Loan total outstanding. Actual amount is: 505.54 - But expected amount is: 455.54] 
+       org.opentest4j.AssertionFailedError: [Wrong amount in Loan total outstanding. Actual amount is: 505.54 - But expected amount is: 455.54] 
+2 scenarios (2 failed)
+Query DB at /home/ubuntu/.appmap/data/e55fedac0bd9/query.db (schema v5)
+              CALL   org/apache/fineract/portfolio/loanaccount/domain/Loan#getInstallmentsUpToTransactionDate [0ms]  → [org.apache.fineract.portfolio.loanacco
+              CALL   org/apache/fineract/portfolio/loanaccount/service/schedule/LoanScheduleComponent#updateLoanSchedule [0ms]
+                CALL   org/apache/fineract/portfolio/loanaccount/domain/LoanRepaymentScheduleInstallment#copyFrom [0ms]
+                CALL   org/apache/fineract/portfolio/loanaccount/domain/LoanRepaymentScheduleInstallment#copyFrom [0ms]
+                CALL   org/apache/fineract/portfolio/loanaccount/domain/LoanRepaymentScheduleInstallment#copyFrom [0ms]
+                CALL   org/apache/fineract/portfolio/loanaccount/domain/Loan#updateLoanScheduleDependentDerivedFields [0ms]
+                CALL   org/apache/fineract/portfolio/loanaccount/service/LoanBalanceService#updateLoanSummaryDerivedFields [0ms]
+                  CALL   org/apache/fineract/portfolio/loanaccount/domain/Loan#updateLoanScheduleDependentDerivedFields [0ms]
+                  CALL   org/apache/fineract/portfolio/loanaccount/service/LoanBalanceService#refreshSummaryAndBalancesForDisbursedLoan [0ms]
+                    CALL   org/apache/fineract/portfolio/loanaccount/service/LoanBalanceService#calculateTotalOverpayment [0ms]  → EUR 50.00
+                      CALL   org/apache/fineract/portfolio/loanaccount/domain/LoanTransaction#getAmount [0ms]  → EUR 100.00
+                      CALL   org/apache/fineract/portfolio/loanaccount/domain/LoanTransaction#getAmount [0ms]  → EUR 50.00
+                      CALL   org/apache/fineract/portfolio/loanaccount/domain/LoanRepaymentScheduleInstallment#getPrincipalCompleted [0ms]  → EUR 100.00
+== head = fc04c60951 committed 2026-09-15 13:05:51 +0100  Merge pull request #6444
+> Task :buildSrc:extractPluginRequests UP-TO-DATE
+> Task :buildSrc:generatePluginAdapters UP-TO-DATE
+> Task :buildSrc:compileJava UP-TO-DATE
+> Task :buildSrc:compileGroovy UP-TO-DATE
+> Task :buildSrc:compileGroovyPlugins UP-TO-DATE
+> Task :buildSrc:pluginDescriptors UP-TO-DATE
+> Task :buildSrc:processResources UP-TO-DATE
+> Task :buildSrc:classes UP-TO-DATE
+> Task :buildSrc:jar UP-TO-DATE
+
+> Configure project :
+matching ref: COMMIT - fc04c60951247ae70b7a3feb979f41945ba8c224
+  ref configuration: COMMIT - pattern: null
+    version: ${describe.tag.version.major}.${describe.tag.version.minor.next}.0-SNAPSHOT
+    describeTagPattern: .*(\d+\.\d+\.\d+).*
+    describeTagFirstParent: false
+
+project version: 1.16.0-SNAPSHOT
+
+> Task :spotlessInternalRegisterDependencies UP-TO-DATE
+> Task :fineract-avro-schemas:preprocessAvroSchemas UP-TO-DATE
+> Task :fineract-avro-schemas:spotlessJson UP-TO-DATE
+> Task :fineract-avro-schemas:spotlessJsonApply UP-TO-DATE
+> Task :fineract-avro-schemas:buildJavaSdk UP-TO-DATE
+> Task :fineract-validation:compileJava UP-TO-DATE
+> Task :fineract-validation:processResources UP-TO-DATE
+> Task :fineract-command:compileJava UP-TO-DATE
+> Task :fineract-validation:classes UP-TO-DATE
+> Task :fineract-command:processResources UP-TO-DATE
+> Task :fineract-command:classes UP-TO-DATE
+> Task :fineract-avro-schemas:compileJava UP-TO-DATE
+> Task :fineract-validation:jar UP-TO-DATE
+> Task :fineract-command:jar UP-TO-DATE
+> Task :fineract-avro-schemas:processResources UP-TO-DATE
+> Task :fineract-avro-schemas:classes UP-TO-DATE
+> Task :fineract-avro-schemas:jar UP-TO-DATE
+> Task :fineract-command-audit:compileJava UP-TO-DATE
+> Task :fineract-command-audit:processResources UP-TO-DATE
+> Task :fineract-command-audit:classes UP-TO-DATE
+> Task :fineract-command-audit:jar UP-TO-DATE
+> Task :fineract-document:processResources NO-SOURCE
+> Task :fineract-command-jdbc:compileJava UP-TO-DATE
+> Task :fineract-command-jdbc:processResources UP-TO-DATE
+> Task :fineract-command-jdbc:classes UP-TO-DATE
+> Task :fineract-command-jdbc:jar UP-TO-DATE
+
+> Task :fineract-core:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-core with 40 managed classes from 1 modules
+
+> Task :fineract-tax:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-tax with 44 managed classes from 2 modules
+
+> Task :fineract-tax:processResources NO-SOURCE
+> Task :fineract-core:compileJava UP-TO-DATE
+> Task :fineract-core:processResources NO-SOURCE
+> Task :fineract-core:classes UP-TO-DATE
+> Task :fineract-core:jar UP-TO-DATE
+> Task :fineract-tax:compileJava UP-TO-DATE
+> Task :fineract-tax:classes UP-TO-DATE
+> Task :fineract-tax:jar UP-TO-DATE
+
+> Task :fineract-accounting:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-accounting with 55 managed classes from 4 modules
+
+> Task :fineract-accounting:processResources UP-TO-DATE
+
+> Task :fineract-branch:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-branch with 59 managed classes from 5 modules
+
+> Task :fineract-branch:processResources UP-TO-DATE
+> Task :fineract-document:compileJava UP-TO-DATE
+> Task :fineract-document:classes UP-TO-DATE
+> Task :fineract-document:jar UP-TO-DATE
+
+> Task :fineract-charge:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-charge with 47 managed classes from 3 modules
+
+> Task :fineract-charge:compileJava UP-TO-DATE
+> Task :fineract-charge:processResources UP-TO-DATE
+> Task :fineract-charge:classes UP-TO-DATE
+> Task :fineract-charge:jar UP-TO-DATE
+> Task :fineract-accounting:compileJava UP-TO-DATE
+> Task :fineract-accounting:classes UP-TO-DATE
+> Task :fineract-accounting:jar UP-TO-DATE
+> Task :fineract-branch:compileJava UP-TO-DATE
+> Task :fineract-branch:classes UP-TO-DATE
+> Task :fineract-branch:jar UP-TO-DATE
+
+> Task :fineract-cob:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-cob with 42 managed classes from 2 modules
+
+> Task :fineract-cob:compileJava UP-TO-DATE
+> Task :fineract-cob:processResources NO-SOURCE
+> Task :fineract-cob:classes UP-TO-DATE
+> Task :fineract-cob:jar UP-TO-DATE
+> Task :fineract-report:compileJava UP-TO-DATE
+> Task :fineract-report:processResources NO-SOURCE
+> Task :fineract-report:classes UP-TO-DATE
+> Task :fineract-report:jar UP-TO-DATE
+
+> Task :fineract-rates:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-rates with 42 managed classes from 2 modules
+
+> Task :fineract-rates:compileJava UP-TO-DATE
+> Task :fineract-rates:processResources UP-TO-DATE
+> Task :fineract-rates:classes UP-TO-DATE
+> Task :fineract-rates:jar UP-TO-DATE
+
+> Task :fineract-loan:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-loan with 114 managed classes from 7 modules
+
+> Task :fineract-loan:compileJava UP-TO-DATE
+> Task :fineract-loan:processResources UP-TO-DATE
+> Task :fineract-loan:classes UP-TO-DATE
+> Task :fineract-loan:jar UP-TO-DATE
+
+> Task :fineract-security:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-security with 42 managed classes from 2 modules
+
+> Task :fineract-security:compileJava UP-TO-DATE
+> Task :fineract-security:processResources NO-SOURCE
+> Task :fineract-security:classes UP-TO-DATE
+> Task :fineract-security:jar UP-TO-DATE
+
+> Task :fineract-progressive-loan:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-progressive-loan with 117 managed classes from 8 modules
+
+> Task :fineract-loan-origination:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-loan-origination with 142 managed classes from 9 modules
+
+> Task :fineract-loan-origination:processResources UP-TO-DATE
+
+> Task :fineract-savings:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-savings with 82 managed classes from 7 modules
+
+> Task :fineract-savings:compileJava UP-TO-DATE
+> Task :fineract-savings:processResources UP-TO-DATE
+> Task :fineract-savings:classes UP-TO-DATE
+> Task :fineract-savings:jar UP-TO-DATE
+> Task :fineract-progressive-loan:compileJava FROM-CACHE
+> Task :fineract-progressive-loan:processResources UP-TO-DATE
+> Task :fineract-progressive-loan:classes UP-TO-DATE
+> Task :fineract-progressive-loan:jar
+
+> Task :fineract-working-capital-loan:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-working-capital-loan with 139 managed classes from 8 modules
+
+> Task :fineract-investor:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-investor with 122 managed classes from 8 modules
+
+> Task :fineract-working-capital-loan:compileJava UP-TO-DATE
+> Task :fineract-working-capital-loan:processResources UP-TO-DATE
+> Task :fineract-working-capital-loan:classes UP-TO-DATE
+> Task :fineract-working-capital-loan:jar UP-TO-DATE
+> Task :fineract-investor:compileJava UP-TO-DATE
+> Task :fineract-loan-origination:compileJava UP-TO-DATE
+> Task :fineract-investor:processResources UP-TO-DATE
+> Task :fineract-loan-origination:classes UP-TO-DATE
+> Task :fineract-investor:classes UP-TO-DATE
+> Task :fineract-loan-origination:jar UP-TO-DATE
+> Task :fineract-investor:jar UP-TO-DATE
+
+> Task :fineract-provider:generateStaticWeavingPersistenceXml
+Generated EclipseLink static weaving persistence.xml for :fineract-provider with 272 managed classes from 15 modules
+
+> Task :fineract-provider:compileJava FROM-CACHE
+> Task :fineract-provider:generateGitProperties
+> Task :fineract-provider:generateRebelMain UP-TO-DATE
+> Task :fineract-provider:processResources
+> Task :fineract-provider:classes
+> Task :fineract-provider:prepareInputYaml UP-TO-DATE
+> Task :fineract-provider:resolve
+> Task :fineract-provider:resolveMainClassName
+> Task :fineract-provider:bootJar
+
+[Incubating] Problems report is available at: file:///home/ubuntu/repos/fineract-clean/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 25s
+93 actionable tasks: 21 executed, 2 from cache, 70 up-to-date
+CREATE DATABASE
+CREATE DATABASE
+head charge-off recording: (2928, 'tmp/appmap/request_recording/1790003621_174__fineract-provider_api_v1_loans_1_transactions.appmap.json')
+2 scenarios (2 passed)
+Query DB at /home/ubuntu/.appmap/data/996b330f07af/query.db (schema v5)
+              CALL   org/apache/fineract/portfolio/loanaccount/domain/Loan#getInstallmentsUpToTransactionDate [0ms]  → [org.apache.fineract.portfolio.loanacco
+              CALL   org/apache/fineract/portfolio/loanaccount/service/schedule/LoanScheduleComponent#updateLoanSchedule [0ms]
+                CALL   org/apache/fineract/portfolio/loanaccount/domain/LoanRepaymentScheduleInstallment#copyFrom [0ms]
+                CALL   org/apache/fineract/portfolio/loanaccount/domain/LoanRepaymentScheduleInstallment#copyFrom [0ms]
+                CALL   org/apache/fineract/portfolio/loanaccount/domain/LoanRepaymentScheduleInstallment#copyFrom [0ms]
+                CALL   org/apache/fineract/portfolio/loanaccount/domain/LoanRepaymentScheduleInstallment#copyFrom [0ms]
+                CALL   org/apache/fineract/portfolio/loanaccount/domain/Loan#updateLoanScheduleDependentDerivedFields [0ms]
+                CALL   org/apache/fineract/portfolio/loanaccount/service/LoanBalanceService#updateLoanSummaryDerivedFields [0ms]
+                  CALL   org/apache/fineract/portfolio/loanaccount/domain/Loan#updateLoanScheduleDependentDerivedFields [0ms]
+                  CALL   org/apache/fineract/portfolio/loanaccount/service/LoanBalanceService#refreshSummaryAndBalancesForDisbursedLoan [0ms]
+                    CALL   org/apache/fineract/portfolio/loanaccount/service/LoanBalanceService#calculateTotalOverpayment [0ms]  → EUR 0.00
+                      CALL   org/apache/fineract/portfolio/loanaccount/domain/LoanTransaction#getAmount [0ms]  → EUR 100.00
+                      CALL   org/apache/fineract/portfolio/loanaccount/domain/LoanTransaction#getAmount [0ms]  → EUR 50.00
+== base: 2884 events
+  AdvancedPaymentScheduleTransactionProcessor#keepInstallmentsStartingOnTransactionDate: 0
+  LoanRepaymentScheduleService#isPrincipalExceedingRunningBalance: 0
+  Loan#getInstallmentsUpToTransactionDate: 1
+  LoanScheduleComponent#updateLoanSchedule: 2
+  LoanBalanceService#calculateTotalOverpayment: 4
+  ret calculateTotalOverpayment: ['EUR 150.00', 'EUR 50.00', 'EUR 50.00', 'EUR 50.00']
+  ret getInstallmentsUpToTransactionDate: ['[org.apache.fineract.portfolio.loanaccount.domain.LoanRepaymentScheduleInstallment@2a3b2bd1, org.apache.fineract.portfolio.loanaccount.domain.LoanRepaymentSched']
+  ret getTotalOutstanding: ['EUR 0.00', 'EUR 0.00', 'EUR 455.54']
+  sql delete m_loan_arrears_aging                          1
+== head: 2928 events
+  AdvancedPaymentScheduleTransactionProcessor#keepInstallmentsStartingOnTransactionDate: 0
+  LoanRepaymentScheduleService#isPrincipalExceedingRunningBalance: 0
+  Loan#getInstallmentsUpToTransactionDate: 1
+  LoanScheduleComponent#updateLoanSchedule: 2
+  LoanBalanceService#calculateTotalOverpayment: 4
+  ret calculateTotalOverpayment: ['EUR 150.00', 'EUR 0.00', 'EUR 0.00', 'EUR 0.00']
+  ret getInstallmentsUpToTransactionDate: ['[org.apache.fineract.portfolio.loanaccount.domain.LoanRepaymentScheduleInstallment@36333b3, org.apache.fineract.portfolio.loanaccount.domain.LoanRepaymentSchedu']
+  ret getTotalOutstanding: ['EUR 0.00', 'EUR 0.00', 'EUR 455.54', 'EUR 0.00']
+  sql delete m_loan_arrears_aging                          1
+browse: appmap query ui --appmap-dir traces/head --port 8092

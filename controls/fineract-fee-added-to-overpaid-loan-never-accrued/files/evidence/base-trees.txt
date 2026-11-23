@@ -1,0 +1,39 @@
+
+POST /fineract-provider/api/v1/jobs/WC_LOAN_COB/inline -> 200   (294 events, 1790104803_425__fineract-provider_api_v1_jobs_WC_LOAN_COB_inline.appmap.json)
+    WorkingCapitalLoanChargeAccrualService#processDueDateAccruals(businessDate=2028-09-04)
+
+POST /fineract-provider/api/v1/working-capital-loans/1/transactions -> 200   (284 events, 1790104803_570__fineract-provider_api_v1_working-capital-loans_1_transactions.appmap.json)
+          WorkingCapitalLoanChargeAccrualService#accrueOnClosure(closingDate=2028-09-05)
+            WorkingCapitalLoanChargeAccrualService#processClosureAccruals(closingDate=2028-09-05)
+
+POST /fineract-provider/api/v1/working-capital-loans/1/charges -> 200   (144 events, 1790104803_716__fineract-provider_api_v1_working-capital-loans_1_charges.appmap.json)
+        WorkingCapitalLoanChargeAccrualService#processOnChargeAdded(charge=org.apache.fineract.portfolio.workingcapitalloan.domain.W...)
+
+POST /fineract-provider/api/v1/jobs/WC_LOAN_COB/inline -> 200   (310 events, 1790104804_415__fineract-provider_api_v1_jobs_WC_LOAN_COB_inline.appmap.json)
+    WorkingCapitalLoanChargeAccrualService#processDueDateAccruals(businessDate=2028-10-04)
+
+POST /fineract-provider/api/v1/working-capital-loans/2/transactions -> 200   (276 events, 1790104804_481__fineract-provider_api_v1_working-capital-loans_2_transactions.appmap.json)
+          WorkingCapitalLoanChargeAccrualService#accrueOnClosure(closingDate=2028-10-05)
+            WorkingCapitalLoanChargeAccrualService#processClosureAccruals(closingDate=2028-10-05)
+
+POST /fineract-provider/api/v1/working-capital-loans/2/charges -> 200   (168 events, 1790104804_566__fineract-provider_api_v1_working-capital-loans_2_charges.appmap.json)
+        WorkingCapitalLoanChargeAccrualService#processOnChargeAdded(charge=org.apache.fineract.portfolio.workingcapitalloan.domain.W...)
+
+POST /fineract-provider/api/v1/jobs/WC_LOAN_COB/inline -> 200   (3926 events, 1790104804_643__fineract-provider_api_v1_jobs_WC_LOAN_COB_inline.appmap.json)
+    WorkingCapitalLoanChargeAccrualService#processDueDateAccruals(businessDate=2028-10-05)
+    WorkingCapitalLoanChargeAccrualService#processDueDateAccruals(businessDate=2028-10-06)
+    WorkingCapitalLoanChargeAccrualService#processDueDateAccruals(businessDate=2028-10-07)
+    WorkingCapitalLoanChargeAccrualService#processDueDateAccruals(businessDate=2028-10-08)
+    WorkingCapitalLoanChargeAccrualService#processDueDateAccruals(businessDate=2028-10-09)
+    WorkingCapitalLoanChargeAccrualService#processDueDateAccruals(businessDate=2028-10-10)
+    WorkingCapitalLoanChargeAccrualService#processDueDateAccruals(businessDate=2028-10-11)
+    WorkingCapitalLoanChargeAccrualService#processDueDateAccruals(businessDate=2028-10-12)
+    WorkingCapitalLoanChargeAccrualService#processDueDateAccruals(businessDate=2028-10-13)
+    WorkingCapitalLoanChargeAccrualService#processDueDateAccruals(businessDate=2028-10-14)
+    WorkingCapitalLoanChargeAccrualService#processDueDateAccruals(businessDate=2028-10-15)
+    WorkingCapitalLoanChargeAccrualService#processDueDateAccruals(businessDate=2028-10-16)
+    WorkingCapitalLoanChargeAccrualService#processDueDateAccruals(businessDate=2028-10-17)
+    WorkingCapitalLoanChargeAccrualService#processDueDateAccruals(businessDate=2028-10-18)
+    WorkingCapitalLoanChargeAccrualService#processDueDateAccruals(businessDate=2028-10-19)
+    WorkingCapitalLoanChargeAccrualService#processDueDateAccruals(businessDate=2028-10-20)
+      WorkingCapitalLoanTransaction#accrual(externalId=org.apache.fineract.infrastructure.core.domain.ExternalId@66, amount=40.000000, transactionDate=2028-10-20)

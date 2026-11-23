@@ -1,0 +1,44 @@
+# Gold-traces manifest for the loan-summary read of a re-aged equal-amortization loan.
+# See the appmap-gold-traces skill. Recording is server-side: the boot jar runs under
+# -javaagent with request recording on, and the runner is the project's Cucumber E2E suite
+# over HTTPS followed by curl reads. The engine's in-process `update --record` cannot drive
+# this; see reproduce.sh.
+schema_version: 2
+
+revisions:
+  base: {sha: 02b49e20fd9a0b705ddac74258fefe68e647cc61, committed: "2026-09-10T15:13:17Z", note: main before apache/fineract#6417 (merge of #6332), first parent of the merge}
+  head: {sha: 4b95e9d5f576971e3e74fa20ab60edcf3ec01755, committed: "2026-09-11T14:03:08Z", note: merge commit of apache/fineract#6417}
+
+commands:
+  framework: gradle
+  runner: >-
+    ./gradlew :fineract-e2e-tests-runner:cucumber -x spotlessCheck -x allureReport
+    -Pcucumber.features=src/test/resources/features-appmap-probe/FixedInterestTillDateProbe.feature
+  record_env:
+    JAVA_HOME: /home/ubuntu/.jdks/jdk-25.0.4.1+1
+    INITIALIZATION_ENABLED: "true"   # fresh database: the E2E suite seeds products, GL accounts and jobs once
+    TESTDB_USERNAME: root
+    TESTDB_PASSWORD: postgres
+
+entries:
+  - feature: loan-summary-not-due-interest-on-reage-day
+    test_file: fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/FixedInterestTillDateProbe.feature
+    test_name: "Verify Accrual Posting ... outstanding payable interest - UC1 (step: Loan has 0.0 total unpaid payable not due interest, 15 March 2024)"
+    appmap_path: files/traces/{base,head}/runner_s1_loan1_summary_2024-03-15.appmap.json
+    summary: >-
+      GET /loans/1?associations=repaymentSchedule made by the project's step definition on the re-age day.
+      Anchor: ProgressiveLoanSummaryDataProvider#computeTotalUnpaidPayableNotDueInterestAmountOnActualPeriod
+      (businessDate=2024-03-15). Base: getOutstandingAmountsTillDate(targetDate) returns outstandingInterest
+      EUR 0.71, the bucket is 0.71 and the step fails. Head: getOutstandingAmountsTillDate(targetDate,
+      fixedInterestTillDate=true) calls RepaymentPeriod#calculateFixedInterestTillDate six times, all EUR 0.00,
+      the bucket is 0 and the step passes. 1134 vs 1158 events, 2 SQL under the anchor on both sides, 200.
+  - feature: loan-summary-not-due-interest-day-by-day
+    test_file: reproduce.sh (summary() reads after the feature)
+    test_name: GET /loans/2 summary on 15 March, 16 March, 25 March, 1 April and 1 May 2024, COB run before each read
+    appmap_path: files/traces/{base,head}/walk_s2_loan2_summary_{2024-03-15,2024-03-16,2024-03-25,2024-04-01,2024-05-01}.appmap.json
+    summary: >-
+      Same anchor on loan 2 (scenario 2, identical loan left after its re-age). Base returns 0.71 on every day of
+      the first re-aged period and 0.59 on 1 April, 0.47 on 1 May: the fixed interest of every period not yet due
+      (6 x 0.12, minus 0.01 rounding). Head returns 0 on the period start, 0.01 on 16 March (1/17 of 0.12), 0.07 on
+      25 March, 0 on the due dates. calculateFixedInterestTillDate appears only on head. Transaction and schedule
+      rows read from PostgreSQL after the walk are identical on both sides apart from ids.

@@ -1,0 +1,59 @@
+ id | loan_status_id | closedon_date | written_off_on_date | is_charged_off | charged_off_on_date 
+----+----------------+---------------+---------------------+----------------+---------------------
+ 22 |            600 | 2026-01-04    |                     | f              | 
+(1 row)
+
+  principal   | principal_paid | total_discount_fee |  realized   | fee_adj  | principal_written_off | overpayment_amount 
+--------------+----------------+--------------------+-------------+----------+-----------------------+--------------------
+ 10000.000000 |   10000.000000 |        1000.000000 | 1000.000000 | 0.000000 |              0.000000 |           0.000000
+(1 row)
+
+ id  | type |    date    |   amount    | rev | reversed_on_date 
+-----+------+------------+-------------+-----+------------------
+ 157 |    1 | 2026-01-01 | 9000.000000 | f   | 
+ 158 |   44 | 2026-01-01 | 1000.000000 | f   | 
+ 159 |    2 | 2026-01-02 |   50.000000 | f   | 
+ 160 |   45 | 2026-01-02 |    9.610000 | f   | 
+ 161 |   27 | 2026-01-03 | 9950.000000 | t   | 2026-01-04
+ 162 |   45 | 2026-01-03 |  990.390000 | t   | 2026-01-04
+ 163 |    6 | 2026-01-04 | 9950.000000 | t   | 2026-01-04
+ 164 |    2 | 2026-01-04 | 9950.000000 | f   | 
+ 165 |   45 | 2026-01-04 |  990.390000 | f   | 
+(9 rows)
+
+ id  |  txn  | entry_date | dc | gl_code |           name            |   amount    | reversed 
+-----+-------+------------+----+---------+---------------------------+-------------+----------
+ 341 | WC158 | 2026-01-01 |  2 | 112601  | Loans Receivable          | 1000.000000 | f
+ 342 | WC158 | 2026-01-01 |  1 | 240005  | Deferred Interest Revenue | 1000.000000 | f
+ 343 | WC159 | 2026-01-02 |  1 | 112601  | Loans Receivable          |   50.000000 | f
+ 344 | WC159 | 2026-01-02 |  2 | 145023  | Suspense/Clearing account |   50.000000 | f
+ 345 | WC160 | 2026-01-02 |  2 | 240005  | Deferred Interest Revenue |    9.610000 | f
+ 346 | WC160 | 2026-01-02 |  1 | 404000  | Interest Income           |    9.610000 | f
+ 347 | WC161 | 2026-01-03 |  2 | 744007  | Credit Loss/Bad Debt      | 9950.000000 | t
+ 348 | WC161 | 2026-01-03 |  1 | 112601  | Loans Receivable          | 9950.000000 | t
+ 349 | WC162 | 2026-01-03 |  2 | 240005  | Deferred Interest Revenue |  990.390000 | t
+ 350 | WC162 | 2026-01-03 |  1 | 744007  | Credit Loss/Bad Debt      |  990.390000 | t
+ 351 | WC163 | 2026-01-04 |  2 | e4      | Written off               | 9950.000000 | t
+ 352 | WC163 | 2026-01-04 |  1 | 744007  | Credit Loss/Bad Debt      | 9950.000000 | t
+ 353 | WC163 | 2026-01-04 |  1 | e4      | Written off               | 9950.000000 | f
+ 354 | WC163 | 2026-01-04 |  2 | 744007  | Credit Loss/Bad Debt      | 9950.000000 | f
+ 355 | WC162 | 2026-01-04 |  1 | 240005  | Deferred Interest Revenue |  990.390000 | f
+ 356 | WC162 | 2026-01-04 |  2 | 744007  | Credit Loss/Bad Debt      |  990.390000 | f
+ 357 | WC161 | 2026-01-04 |  1 | 744007  | Credit Loss/Bad Debt      | 9950.000000 | f
+ 358 | WC161 | 2026-01-04 |  2 | 112601  | Loans Receivable          | 9950.000000 | f
+ 359 | WC164 | 2026-01-04 |  1 | 112601  | Loans Receivable          | 9950.000000 | f
+ 360 | WC164 | 2026-01-04 |  2 | 145023  | Suspense/Clearing account | 9950.000000 | f
+ 361 | WC165 | 2026-01-04 |  2 | 240005  | Deferred Interest Revenue |  990.390000 | f
+ 362 | WC165 | 2026-01-04 |  1 | 404000  | Interest Income           |  990.390000 | f
+(22 rows)
+
+ gl_code |           name            | debit_minus_credit 
+---------+---------------------------+--------------------
+ 112601  | Loans Receivable          |       -9000.000000
+ 145023  | Suspense/Clearing account |       10000.000000
+ 240005  | Deferred Interest Revenue |           0.000000
+ 404000  | Interest Income           |       -1000.000000
+ 744007  | Credit Loss/Bad Debt      |           0.000000
+ e4      | Written off               |           0.000000
+(6 rows)
+

@@ -1,0 +1,5 @@
+15:17:15.814 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan created with ID: 17
+15:17:17.419 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan created with ID: 18
+15:17:18.788 [main] INFO  o.a.f.t.s.l.WorkingCapitalLoanAccountStepDef - Working Capital Loan created with ID: 19
+3 scenarios (3 passed)
+82 steps (82 passed)

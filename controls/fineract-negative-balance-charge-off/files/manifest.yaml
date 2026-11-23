@@ -1,0 +1,36 @@
+# Gold-traces manifest for the Fineract charge-off path — see the appmap-gold-traces skill.
+# Recording is server-side: the boot jar runs under -javaagent with request recording on,
+# and the runner is the project's Cucumber E2E suite over HTTPS. The engine's in-process
+# `update --record` cannot drive this; see reproduce.sh for the start/record/stop sequence.
+schema_version: 2
+
+revisions:
+  base: {sha: d8e9014df3b90acdd982e6ed8d0ea69679636acd, committed: "2026-09-14T17:14:35Z", note: main before apache/fineract#6444}
+  head: {sha: fc04c60951247ae70b7a3feb979f41945ba8c224, committed: "2026-09-15T12:05:51Z", note: merge commit of apache/fineract#6444}
+
+commands:
+  framework: gradle
+  runner: >-
+    ./gradlew :fineract-e2e-tests-runner:cucumber -x spotlessCheck -x allureReport
+    -Pcucumber.features=src/test/resources/features-appmap-probe -Pcucumber.tags=@AppMapProbe
+  record_env:
+    JAVA_HOME: /home/ubuntu/.jdks/jdk-25.0.4.1+1
+    INITIALIZATION_ENABLED: "true"   # fresh database: the E2E suite must seed loan products, GL accounts and jobs once
+    TESTDB_USERNAME: root
+    TESTDB_PASSWORD: postgres
+
+entries:
+  - feature: loan-charge-off
+    test_file: fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/ChargeOffProbe.feature
+    test_name: status and outstanding after charge-off
+    appmap_path: request_recording/<largest POST loans/{id}/transactions recording>.appmap.json
+    summary: >-
+      Accelerated-maturity charge-off on the day of a second tranche with auto down payment.
+      Anchor: Loan#getInstallmentsUpToTransactionDate list size and
+      LoanBalanceService#calculateTotalOverpayment return (base 3 / EUR 50.00, head 4 / EUR 0.00).
+      Stable over 4 base and 3 head runs (2,884 / 2,924 events).
+  - feature: loan-payoff
+    test_file: fineract-e2e-tests-runner/src/test/resources/features/LoanReAgingEqualAmortization-Part3.feature
+    test_name: Re-aging considers the down payment installment while add additional disbursement with following charge-off - UC6
+    appmap_path: request_recording/<POST loans/{id}/transactions?command=repayment 455.54>.appmap.json
+    summary: Payoff of 455.54 closes the loan (status 600) on both sides; shows the 505.54 base summary was not real money.

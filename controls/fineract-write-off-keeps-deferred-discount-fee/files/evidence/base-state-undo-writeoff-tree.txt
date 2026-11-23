@@ -1,0 +1,25 @@
+## 1790090329_175__fineract-provider_api_v1_working-capital-loans_20_transactions.appmap.json
+  WorkingCapitalLoanModelProcessingService#findLoanIdsRequiringModelRecalculation
+    WorkingCapitalLoanTransactionsApiResource#executeLoanTransactionById
+      SQL INSERT INTO "m_portfolio_command_source" ("action_name", "checked_on_date_utc", "client_id", "client_ip", "command_as_js
+      WorkingCapitalLoanWriteOffWriteServiceImpl#undoWriteOff
+        SQL UPDATE "m_wc_loan_transaction" SET "is_reversed" = ?, "reversal_external_id" = ?, "reversed_on_date" = ?, "last_modified
+        WorkingCapitalLoanWriteOffDomainService#undoWriteOff
+        SQL UPDATE "m_wc_loan" SET "loan_status_id" = ?, "closedon_date" = ?, "closedon_userid" = ?, "written_off_on_date" = ?, "las
+        SQL UPDATE "m_wc_loan_balance" SET "principal_written_off" = ?, "fee_written_off" = ?, "penalty_written_off" = ?, "last_modi
+            WorkingCapitalLoanPausePeriodUtils#applyPauses
+          LoanTransactionType#values
+        AccrualWithDeferredRevenueAmortizationAccountingProcessorForWorkingCapitalLoan#postReversalJournalEntries
+          AccountingProcessorHelperImpl#getLatestClosureByBranch
+          AccountingProcessorHelperImpl#checkForBranchClosures
+          AccountingProcessorHelperImpl#persistJournalEntry
+            SQL INSERT INTO "acc_gl_journal_entry" ("amount", "client_transaction_id", "created_by", "created_on_utc", "currency_code", 
+          AccountingProcessorHelperImpl#persistJournalEntry
+            SQL UPDATE "acc_gl_journal_entry" SET "reversed" = ?, "reversal_id" = ?, "last_modified_on_utc" = ? WHERE ("id" = ?)
+          AccountingProcessorHelperImpl#persistJournalEntry
+            SQL INSERT INTO "acc_gl_journal_entry" ("amount", "client_transaction_id", "created_by", "created_on_utc", "currency_code", 
+          AccountingProcessorHelperImpl#persistJournalEntry
+            SQL UPDATE "acc_gl_journal_entry" SET "reversed" = ?, "reversal_id" = ?, "last_modified_on_utc" = ? WHERE ("id" = ?)
+      SQL UPDATE "m_portfolio_command_source" SET "client_id" = ?, "loan_external_id" = ?, "made_on_date_utc" = ?, "office_id" = ?
+  SQL UPDATE "m_portfolio_command_source" SET "result" = ? WHERE ("id" = ?)
+sql calls 82 status [200]

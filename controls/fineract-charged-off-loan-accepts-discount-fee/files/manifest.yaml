@@ -1,0 +1,48 @@
+# Gold-traces manifest for the working-capital-loan discount-fee path after a charge-off.
+# See the appmap-gold-traces skill. Recording is server-side: the boot jar runs under
+# -javaagent with request recording on, and the runner is the project's Cucumber E2E suite
+# over HTTPS. The engine's in-process `update --record` cannot drive this; see reproduce.sh.
+schema_version: 2
+
+revisions:
+  base: {sha: 4b95e9d5f576971e3e74fa20ab60edcf3ec01755, committed: "2026-09-11T14:03:08Z", note: main before apache/fineract#6431 (merge of #6417)}
+  head: {sha: 1bb89089ebf8a00544d63f2fd23c3bff7cfe93c1, committed: "2026-09-11T14:09:56Z", note: merge commit of apache/fineract#6431}
+
+commands:
+  framework: gradle
+  runner: >-
+    ./gradlew :fineract-e2e-tests-runner:cucumber -x spotlessCheck -x allureReport
+    -Pcucumber.features=src/test/resources/features-appmap-probe/ChargedOffDiscountFeeProbe.feature
+  record_env:
+    JAVA_HOME: /home/ubuntu/.jdks/jdk-25.0.4.1+1
+    INITIALIZATION_ENABLED: "true"   # fresh database: the E2E suite seeds products, GL accounts and jobs once. Set to "false" (explicitly) on a database already seeded
+    TESTDB_USERNAME: root
+    TESTDB_PASSWORD: postgres
+
+entries:
+  - feature: wc-loan-discount-fee-after-charge-off
+    test_file: fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/ChargedOffDiscountFeeProbe.feature
+    test_name: A charged-off loan refuses a new discount fee (contract asserted by the PR)
+    appmap_path: files/traces/{base,head}/s1_contract_loan1_discount-fee.appmap.json
+    summary: >-
+      POST /working-capital-loans/{id}/transactions?command=discountFee on a loan charged off the same day.
+      Anchor: WorkingCapitalLoanWritePlatformServiceImpl#makeDiscountFee. On base the tree runs on into
+      WorkingCapitalLoanTransaction#discountFee, the amortization schedule rewrite and
+      postJournalEntriesForDiscountFee (248 events, 79 SQL, 2 journal rows, 200). On head it ends at
+      makeDiscountFee with GeneralPlatformDomainRuleException (86 events, 35 SQL, no writes, 403).
+      Same counts on the second loan of the run (244/77 and 84/34).
+  - feature: wc-loan-charge-off
+    test_file: fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/ChargedOffDiscountFeeProbe.feature
+    test_name: A charged-off loan refuses a new discount fee (contract asserted by the PR)
+    appmap_path: files/traces/{base,head}/s1_contract_loan1_chargeoff.appmap.json
+    summary: >-
+      Control: the charge-off itself (WorkingCapitalLoanChargeOffWriteServiceImpl#chargeOff) posts
+      Dr 744007 Credit Loss / Cr 112601 Loans Receivable 9000 on both sides, 186 vs 190 events, 58 vs 57 SQL.
+  - feature: wc-loan-undo-charge-off
+    test_file: fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/ChargedOffDiscountFeeProbe.feature
+    test_name: undo after the fee attempt
+    appmap_path: files/traces/base/s2_state_loan2_undo-chargeoff.appmap.json, files/traces/head/s1_contract_loan1_undo-chargeoff.appmap.json
+    summary: >-
+      Base: undoChargeOff stops after getLastUserTransaction, 403 "charge-off cannot be undone. User transaction
+      was found after charge-off!" (110 events). Head: the refused fee left nothing behind, undoChargeOff lifts
+      the charge-off and posts the four reversal rows, 200 (174 events).

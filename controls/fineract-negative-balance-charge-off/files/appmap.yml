@@ -1,0 +1,12 @@
+name: fineract
+appmap_dir: tmp/appmap
+language: java
+packages:
+  # The loan account subsystem: the transaction processors, the repayment schedule
+  # services and the loan domain. Frameworks show indirectly through HTTP and SQL.
+  - path: org.apache.fineract.portfolio.loanaccount.domain.transactionprocessor
+  - path: org.apache.fineract.portfolio.loanaccount.service
+  - path: org.apache.fineract.portfolio.loanaccount.loanschedule
+  - path: org.apache.fineract.portfolio.loanaccount.api
+  - path: org.apache.fineract.portfolio.loanaccount.domain
+    shallow: true

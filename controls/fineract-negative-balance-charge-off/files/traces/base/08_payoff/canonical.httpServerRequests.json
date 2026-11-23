@@ -1,0 +1,7 @@
+[
+  {
+    "route": "POST /fineract-provider/api/v1/loans/:int/transactions",
+    "parameters": "(command)",
+    "status": 200
+  }
+]

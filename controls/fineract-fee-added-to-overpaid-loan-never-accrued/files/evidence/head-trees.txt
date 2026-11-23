@@ -1,0 +1,43 @@
+
+POST /fineract-provider/api/v1/jobs/WC_LOAN_COB/inline -> 200   (294 events, 1790104972_175__fineract-provider_api_v1_jobs_WC_LOAN_COB_inline.appmap.json)
+    WorkingCapitalLoanChargeAccrualService#processChargeAccrualsOnCOB(businessDate=2028-09-04)
+
+POST /fineract-provider/api/v1/working-capital-loans/1/transactions -> 200   (282 events, 1790104972_308__fineract-provider_api_v1_working-capital-loans_1_transactions.appmap.json)
+          WorkingCapitalLoanChargeAccrualService#accrueOnClosure(closingDate=2028-09-05)
+            WorkingCapitalLoanChargeAccrualService#processClosureAccruals(closingDate=2028-09-05)
+
+POST /fineract-provider/api/v1/working-capital-loans/1/charges -> 200   (226 events, 1790104972_437__fineract-provider_api_v1_working-capital-loans_1_charges.appmap.json)
+        WorkingCapitalLoanChargeAccrualService#processOnChargeAdded(charge=org.apache.fineract.portfolio.workingcapitalloan.domain.W...)
+        WorkingCapitalLoanChargeAccrualService#accrueOnClosure(closingDate=2028-09-05)
+          WorkingCapitalLoanChargeAccrualService#processClosureAccruals(closingDate=2028-09-05)
+            WorkingCapitalLoanTransaction#accrual(externalId=org.apache.fineract.infrastructure.core.domain.ExternalId@66, amount=40.0, transactionDate=2028-09-05)
+
+POST /fineract-provider/api/v1/jobs/WC_LOAN_COB/inline -> 200   (310 events, 1790104973_172__fineract-provider_api_v1_jobs_WC_LOAN_COB_inline.appmap.json)
+    WorkingCapitalLoanChargeAccrualService#processChargeAccrualsOnCOB(businessDate=2028-10-04)
+
+POST /fineract-provider/api/v1/working-capital-loans/2/transactions -> 200   (276 events, 1790104973_235__fineract-provider_api_v1_working-capital-loans_2_transactions.appmap.json)
+          WorkingCapitalLoanChargeAccrualService#accrueOnClosure(closingDate=2028-10-05)
+            WorkingCapitalLoanChargeAccrualService#processClosureAccruals(closingDate=2028-10-05)
+
+POST /fineract-provider/api/v1/working-capital-loans/2/charges -> 200   (170 events, 1790104973_311__fineract-provider_api_v1_working-capital-loans_2_charges.appmap.json)
+        WorkingCapitalLoanChargeAccrualService#processOnChargeAdded(charge=org.apache.fineract.portfolio.workingcapitalloan.domain.W...)
+        WorkingCapitalLoanChargeAccrualService#accrueOnClosure(closingDate=2028-10-05)
+
+POST /fineract-provider/api/v1/jobs/WC_LOAN_COB/inline -> 200   (3926 events, 1790104973_387__fineract-provider_api_v1_jobs_WC_LOAN_COB_inline.appmap.json)
+    WorkingCapitalLoanChargeAccrualService#processChargeAccrualsOnCOB(businessDate=2028-10-05)
+    WorkingCapitalLoanChargeAccrualService#processChargeAccrualsOnCOB(businessDate=2028-10-06)
+    WorkingCapitalLoanChargeAccrualService#processChargeAccrualsOnCOB(businessDate=2028-10-07)
+    WorkingCapitalLoanChargeAccrualService#processChargeAccrualsOnCOB(businessDate=2028-10-08)
+    WorkingCapitalLoanChargeAccrualService#processChargeAccrualsOnCOB(businessDate=2028-10-09)
+    WorkingCapitalLoanChargeAccrualService#processChargeAccrualsOnCOB(businessDate=2028-10-10)
+    WorkingCapitalLoanChargeAccrualService#processChargeAccrualsOnCOB(businessDate=2028-10-11)
+    WorkingCapitalLoanChargeAccrualService#processChargeAccrualsOnCOB(businessDate=2028-10-12)
+    WorkingCapitalLoanChargeAccrualService#processChargeAccrualsOnCOB(businessDate=2028-10-13)
+    WorkingCapitalLoanChargeAccrualService#processChargeAccrualsOnCOB(businessDate=2028-10-14)
+    WorkingCapitalLoanChargeAccrualService#processChargeAccrualsOnCOB(businessDate=2028-10-15)
+    WorkingCapitalLoanChargeAccrualService#processChargeAccrualsOnCOB(businessDate=2028-10-16)
+    WorkingCapitalLoanChargeAccrualService#processChargeAccrualsOnCOB(businessDate=2028-10-17)
+    WorkingCapitalLoanChargeAccrualService#processChargeAccrualsOnCOB(businessDate=2028-10-18)
+    WorkingCapitalLoanChargeAccrualService#processChargeAccrualsOnCOB(businessDate=2028-10-19)
+    WorkingCapitalLoanChargeAccrualService#processChargeAccrualsOnCOB(businessDate=2028-10-20)
+      WorkingCapitalLoanTransaction#accrual(externalId=org.apache.fineract.infrastructure.core.domain.ExternalId@66, amount=40.000000, transactionDate=2028-10-20)

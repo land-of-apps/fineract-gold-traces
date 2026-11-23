@@ -1,0 +1,50 @@
+# Gold-traces manifest for the terminal transactions (charge-off, write-off) of a working-capital loan whose
+# discount fee was adjusted below the income already realized. See the appmap-gold-traces skill. Recording is
+# server-side: the boot jar runs under -javaagent with request recording on, and the runner is the project's
+# Cucumber E2E suite over HTTPS. The engine's in-process `update --record` cannot drive this; see reproduce.sh.
+schema_version: 2
+
+revisions:
+  base: {sha: cb6195f6184f8074fbf2161bae2c91b8d2af32ee, committed: "2026-09-16T08:56:53Z", note: main before apache/fineract#6434 (merge of #6385), first parent of the merge}
+  head: {sha: 6689f02bc25898a9fffa8aca81b1b6af4c7eee13, committed: "2026-09-16T09:01:52Z", note: merge commit of apache/fineract#6434}
+
+commands:
+  framework: gradle
+  runner: >-
+    ./gradlew :fineract-e2e-tests-runner:cucumber -x spotlessCheck -x allureReport
+    -Pcucumber.features=src/test/resources/features-appmap-probe/DiscountFeeAdjustmentBeforeTerminalProbe.feature
+  record_env:
+    JAVA_HOME: /home/ubuntu/.jdks/jdk-25.0.4.1+1
+    INITIALIZATION_ENABLED: "true"   # fresh database: the E2E suite seeds products, GL accounts and jobs once
+    TESTDB_USERNAME: root
+    TESTDB_PASSWORD: postgres
+
+entries:
+  - feature: wc-loan-discount-fee-adjustment-below-realized-income
+    test_file: fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/DiscountFeeAdjustmentBeforeTerminalProbe.feature
+    test_name: "Probe: discount fee adjustment then same-day charge-off (step: Admin adds Discount fee adjustment with 995 amount)"
+    appmap_path: files/traces/{base,head}/loan5_discount_fee_adjustment_995.appmap.json
+    summary: >-
+      POST /working-capital-loans/5/transactions?command=discountFeeAdjustment, 995 on 4 January 2026 against a 1000
+      discount fee of which 9.61 is already amortized. Anchor: WorkingCapitalLoanWritePlatformServiceImpl#makeDiscountFeeAdjustment.
+      Same shape on both sides (a DISCOUNT_FEE_ADJUSTMENT transaction, postJournalEntriesForDiscountFeeAdjustment, 200):
+      the adjustment itself does not touch the amortization already posted on either side.
+  - feature: wc-loan-charge-off-after-discount-fee-adjustment
+    test_file: fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/DiscountFeeAdjustmentBeforeTerminalProbe.feature
+    test_name: "Probe: discount fee adjustment then same-day charge-off (step: Admin charges off the Working Capital loan on 04 January 2026)"
+    appmap_path: files/traces/{base,head}/loan5_charge_off.appmap.json
+    summary: >-
+      POST /working-capital-loans/5/transactions?command=charge-off on the same day. Anchor:
+      WorkingCapitalLoanChargeOffWriteServiceImpl#chargeOff -> processFinalDiscountFeeAmortization. Base: the final
+      amortization step is entered and posts nothing (196 events), realized income stays 9.61 on a 5.00 pool and
+      4.61 stays in Deferred Interest Revenue. Head: it creates DISCOUNT_FEE_AMORTIZATION_ADJUSTMENT 4.61,
+      postJournalEntriesForDiscountFeeAmortizationAdjustment(routeToExpense=true), recalculateRealizedIncome (270 events),
+      realized income 5.00, deferred revenue 0. 200 on both sides.
+  - feature: wc-loan-write-off-after-discount-fee-adjustment
+    test_file: fineract-e2e-tests-runner/src/test/resources/features-appmap-probe/DiscountFeeAdjustmentBeforeTerminalProbe.feature
+    test_name: "Probe: discount fee adjustment then same-day write-off (step: Admin writes off the Working Capital loan on 04 January 2026)"
+    appmap_path: files/traces/{base,head}/loan6_write_off.appmap.json
+    summary: >-
+      POST /working-capital-loans/6/transactions?command=writeoff, same loan shape. Anchor:
+      WorkingCapitalLoanWriteOffWriteServiceImpl#writeOff -> processFinalDiscountFeeAmortization. Base 256 events,
+      no correction; head 330 events, DISCOUNT_FEE_AMORTIZATION_ADJUSTMENT 4.61 routed to the write-off expense.
