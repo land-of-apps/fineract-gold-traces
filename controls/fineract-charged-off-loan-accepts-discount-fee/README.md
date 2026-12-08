@@ -1,6 +1,37 @@
 # Fineract: a charged-off loan took a new discount fee, grew its receivable and could not be un-charged-off
 
-    track          control, known defect, HEAD is the fix; the review found it blind on BASE
+<!-- cover:start -->
+## At a glance
+
+Apache Fineract is a core banking platform. A charged-off working-capital loan has already been written to expense in full. On BASE, such a loan still accepted a new discount fee: its receivable and a deferred-revenue liability grew on a loan the bank had already written off, and the charge-off could no longer be undone. PR 6431 (FINERACT-2455) refuses the fee. **Data integrity, money, SQL, web requests.** Control case: the defect is on BASE and HEAD fixes it.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before** (BASE `4b95e9d5f`): the discount fee on the charged-off loan is accepted: the loan row is updated and two journal entries are written.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After** (HEAD `1bb89089e`): `makeDiscountFee` refuses the fee with `GeneralPlatformDomainRuleException`; nothing is posted and the command is recorded as failed.
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          control, known defect, HEAD is the fix; the review found it blind on BASE
     upstream       apache/fineract
     what it is     Core banking platform: loan and savings products, general ledger, REST API
                    used by banks and microfinance institutions

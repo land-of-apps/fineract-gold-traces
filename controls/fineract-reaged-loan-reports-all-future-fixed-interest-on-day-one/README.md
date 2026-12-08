@@ -1,6 +1,37 @@
 # Fineract: a re-aged loan reports all of its future fixed interest as accrued on day one
 
-    track          control, known defect, HEAD is the fix; the review found it blind on BASE
+<!-- cover:start -->
+## At a glance
+
+Apache Fineract's loan summary shows how much interest has built up but is not yet due. For a re-aged loan with fixed interest, BASE put the whole fixed interest of every future installment into that figure from the day of the re-age, instead of only the part that had elapsed. PR 6417 scales each period's fixed interest by the days elapsed. **Data integrity, money, web requests.** Control case: the defect is on BASE and HEAD fixes it.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before** (BASE `02b49e20f`): the summary sums each future period's fixed interest whole.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After** (HEAD `4b95e9d5f`): `calculateFixedInterestTillDate` scales each period's fixed interest by the days elapsed.
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          control, known defect, HEAD is the fix; the review found it blind on BASE
     upstream       apache/fineract
     what it is     Core banking platform: loan and savings products, general ledger, REST API
                    used by banks and microfinance institutions

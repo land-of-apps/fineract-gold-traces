@@ -1,0 +1,91 @@
+{
+ "summary": "Apache Fineract's loan summary shows how much interest has built up but is not yet due. For a re-aged loan with fixed interest, BASE put the whole fixed interest of every future installment into that figure from the day of the re-age, instead of only the part that had elapsed. PR 6417 scales each period's fixed interest by the days elapsed. **Data integrity, money, web requests.** Control case: the defect is on BASE and HEAD fixes it.",
+ "flow": {
+  "title": "What goes wrong on BASE",
+  "steps": [
+   {
+    "title": "A loan with equal fixed interest is re-aged",
+    "sub": "Its remaining installments are rescheduled"
+   },
+   {
+    "title": "The next day, someone opens the loan",
+    "sub": "GET /loans/2: the summary is computed"
+   },
+   {
+    "title": "getOutstandingAmountsTillDate sums the not-yet-due periods",
+    "sub": "Each period's fixed interest counts in full from its first day",
+    "tone": "bad"
+   },
+   {
+    "title": "The 'not yet due' interest is far too high",
+    "sub": "All future fixed interest shows on day one",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What the summary shows",
+   "value": "Interest not yet due",
+   "sub": "A routine figure on the loan page",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "Overstated",
+   "sub": "All future fixed interest reported on day one",
+   "tone": "bad"
+  },
+  "caption": "From the recorded server requests on BASE 02b49e20f and HEAD 4b95e9d5f (PR 6417), loan 2's summary read on 16 March 2024, the day after the re-age."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/traces/base/walk_s2_loan2_summary_2024-03-16.appmap.json",
+   "caption": "**Before** (BASE `02b49e20f`): the summary sums each future period's fixed interest whole.",
+   "notes": {
+    "keep": [
+     "withTransactionAmountsSummary#2",
+     "getOutstandingAmountsTillDate",
+     "calculateFixedInterestTillDate"
+    ],
+    "title": "Before PR 6417 (BASE 02b49e20f)",
+    "subtitle": "Each period's fixed interest counts in full.",
+    "pageTitle": "Before PR 6417 (BASE 02b49e20f)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "getOutstandingAmountsTillDate",
+      "kind": "error",
+      "lines": [
+       "Whole fixed interest summed"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/traces/head/walk_s2_loan2_summary_2024-03-16.appmap.json",
+   "caption": "**After** (HEAD `4b95e9d5f`): `calculateFixedInterestTillDate` scales each period's fixed interest by the days elapsed.",
+   "notes": {
+    "keep": [
+     "withTransactionAmountsSummary#2",
+     "getOutstandingAmountsTillDate",
+     "calculateFixedInterestTillDate"
+    ],
+    "title": "After PR 6417 (HEAD 4b95e9d5f)",
+    "subtitle": "Fixed interest is scaled to the days elapsed.",
+    "pageTitle": "After PR 6417 (HEAD 4b95e9d5f)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "getOutstandingAmountsTillDate",
+      "kind": "ok",
+      "lines": [
+       "Scaled to days elapsed"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

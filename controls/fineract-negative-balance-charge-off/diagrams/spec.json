@@ -1,0 +1,91 @@
+{
+ "summary": "Apache Fineract keeps a loan's summary row (what every report and statement reads) in step with its transaction ledger. On BASE, when a second tranche was disbursed and the loan charged off the same day, the charge-off left out that morning's down-payment installment. The summary then said the loan owed 505.54 while its own ledger said 455.54, and the general ledger wrote off a different principal again. PR 6444 keeps that installment. **Data integrity, money, SQL.** Control case: the defect is on BASE and HEAD fixes it.",
+ "flow": {
+  "title": "What goes wrong on BASE",
+  "steps": [
+   {
+    "title": "A second tranche is disbursed with a 50.00 down payment",
+    "sub": "A zero-length installment is created that morning"
+   },
+   {
+    "title": "The loan is charged off the same day",
+    "sub": "The schedule is rebuilt from installments up to today"
+   },
+   {
+    "title": "The selection uses a strict date comparison",
+    "sub": "Today's down-payment installment is left out",
+    "tone": "bad"
+   },
+   {
+    "title": "The 50.00 down payment has nowhere to belong",
+    "sub": "The summary counts it as an overpayment",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What the charge-off reports",
+   "value": "Charged off",
+   "sub": "The request succeeds",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "505.54 vs 455.54",
+   "sub": "Summary and ledger disagree by 50.00",
+   "tone": "bad"
+  },
+  "caption": "From the recorded server requests on BASE d8e9014df and HEAD fc04c6095 (PR 6444): getInstallmentsUpToTransactionDate(2026-06-10) returns 3 installments on BASE and 4 on HEAD."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/traces/base/06_chargeoff.appmap.json",
+   "caption": "**Before** (BASE `d8e9014df`): the charge-off asks for the installments up to the transaction date and gets 3, missing that day's down-payment installment; the summary is rebuilt from them.",
+   "notes": {
+    "keep": [
+     "chargeOff#1",
+     "getInstallmentsUpToTransactionDate",
+     "updateSummary#2"
+    ],
+    "title": "Before PR 6444 (BASE d8e9014df)",
+    "subtitle": "The same-day down-payment installment is left out.",
+    "pageTitle": "Before PR 6444 (BASE d8e9014df)",
+    "setup": false,
+    "notes": [
+     {
+      "kind": "error",
+      "lines": [
+       "3 installments: one missing"
+      ],
+      "after": "getInstallmentsUpToTransactionDate"
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/traces/head/06_chargeoff.appmap.json",
+   "caption": "**After** (HEAD `fc04c6095`): the same call returns all 4 installments, so the summary agrees with the ledger.",
+   "notes": {
+    "keep": [
+     "chargeOff#1",
+     "getInstallmentsUpToTransactionDate",
+     "updateSummary#2"
+    ],
+    "title": "After PR 6444 (HEAD fc04c6095)",
+    "subtitle": "All 4 installments are kept.",
+    "pageTitle": "After PR 6444 (HEAD fc04c6095)",
+    "setup": false,
+    "notes": [
+     {
+      "kind": "ok",
+      "lines": [
+       "4 installments"
+      ],
+      "after": "getInstallmentsUpToTransactionDate"
+     }
+    ]
+   }
+  }
+ ]
+}

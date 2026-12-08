@@ -1,6 +1,37 @@
 # Fineract: a written-off loan left 990.39 of its discount fee sitting in a liability account
 
-    track          control, known defect, HEAD is the fix; the review found it blind on BASE
+<!-- cover:start -->
+## At a glance
+
+In Apache Fineract a working-capital loan's discount fee sits in a deferred-revenue liability until it is earned. On BASE, writing the loan off left the unearned part of the fee (990.39 in the recording) in that liability for a loan that was closed, booked the gross principal as loss instead of the net, and the summary still reported unrealized income. PR 6428 settles the fee at write-off. **Data integrity, money, SQL, web requests.** Control case: the defect is on BASE and HEAD fixes it.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before** (BASE `1bb89089e`): the write-off posts its journal entries and stops; the deferred discount fee is not touched.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After** (HEAD `3597c668f`): the write-off runs the final discount-fee amortization, which books the remaining fee and its journal entries.
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          control, known defect, HEAD is the fix; the review found it blind on BASE
     upstream       apache/fineract
     what it is     Core banking platform: loan and savings products, general ledger, REST API
                    used by banks and microfinance institutions

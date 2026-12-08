@@ -1,0 +1,95 @@
+{
+ "summary": "In Apache Fineract a working-capital loan's discount fee sits in a deferred-revenue liability until it is earned. On BASE, writing the loan off left the unearned part of the fee (990.39 in the recording) in that liability for a loan that was closed, booked the gross principal as loss instead of the net, and the summary still reported unrealized income. PR 6428 settles the fee at write-off. **Data integrity, money, SQL, web requests.** Control case: the defect is on BASE and HEAD fixes it.",
+ "flow": {
+  "title": "What goes wrong on BASE",
+  "steps": [
+   {
+    "title": "A working-capital loan carries a discount fee",
+    "sub": "Booked to Deferred Interest Revenue, earned over time"
+   },
+   {
+    "title": "The loan is written off",
+    "sub": "POST /working-capital-loans/{id}/transactions"
+   },
+   {
+    "title": "The write-off posts the loss",
+    "sub": "But never settles the unearned fee",
+    "tone": "bad"
+   },
+   {
+    "title": "990.39 stays in the liability account",
+    "sub": "On a loan that is now closed",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What the loan shows",
+   "value": "Written off",
+   "sub": "The loan is closed",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "990.39 stranded",
+   "sub": "Liability left on a closed loan; loss booked gross",
+   "tone": "bad"
+  },
+  "caption": "From the recorded server requests on BASE 1bb89089e and HEAD 3597c668f (PR 6428), the write-off step of scenario uc24."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/traces/base/uc24_writeoff.appmap.json",
+   "caption": "**Before** (BASE `1bb89089e`): the write-off posts its journal entries and stops; the deferred discount fee is not touched.",
+   "notes": {
+    "keep": [
+     "writeOff#1",
+     "postJournalEntries",
+     "processFinalDiscountFeeAmortization",
+     "discountFeeAmortization",
+     "postJournalEntriesForDiscountFeeAmortization"
+    ],
+    "title": "Before PR 6428 (BASE 1bb89089e)",
+    "subtitle": "The write-off leaves the deferred fee in place.",
+    "pageTitle": "Before PR 6428 (BASE 1bb89089e)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "postJournalEntries",
+      "kind": "error",
+      "lines": [
+       "Deferred fee never settled"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/traces/head/uc24_writeoff.appmap.json",
+   "caption": "**After** (HEAD `3597c668f`): the write-off runs the final discount-fee amortization, which books the remaining fee and its journal entries.",
+   "notes": {
+    "keep": [
+     "writeOff#1",
+     "postJournalEntries",
+     "processFinalDiscountFeeAmortization",
+     "discountFeeAmortization",
+     "postJournalEntriesForDiscountFeeAmortization"
+    ],
+    "title": "After PR 6428 (HEAD 3597c668f)",
+    "subtitle": "The remaining fee is settled at write-off.",
+    "pageTitle": "After PR 6428 (HEAD 3597c668f)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "postJournalEntriesForDiscountFeeAmortization",
+      "kind": "ok",
+      "lines": [
+       "Deferred fee settled"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

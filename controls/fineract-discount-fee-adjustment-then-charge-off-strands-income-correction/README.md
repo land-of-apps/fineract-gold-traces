@@ -1,6 +1,37 @@
 # Fineract: a discount fee adjusted below its realized income, then charged off or written off, keeps the excess income
 
-    track          control, known defect, HEAD is the fix; the review found it blind on BASE
+<!-- cover:start -->
+## At a glance
+
+In Apache Fineract a working-capital loan's discount fee is booked as deferred revenue and released to income as the borrower repays. If the fee is then adjusted down below the income already released, and the loan is charged off or written off before the nightly close-of-business job, BASE never takes the excess income back: income stays overstated and the liability goes negative. PR 6434 (FINERACT-2455) makes the final settlement correct it. **Data integrity, money, SQL.** Control case: the defect is on BASE and HEAD fixes it.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before** (BASE `cb6195f61`): the charge-off runs the final amortization, which finds nothing to add and returns without correcting the excess income.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After** (HEAD `6689f02bc`): the final amortization books an adjustment that reverses the excess income and posts its journal entries.
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          control, known defect, HEAD is the fix; the review found it blind on BASE
     upstream       apache/fineract
     what it is     Core banking platform: loan and savings products, general ledger, REST API
                    used by banks and microfinance institutions

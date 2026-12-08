@@ -1,6 +1,37 @@
 # Fineract: A charged-off loan owed 505.54 in its summary and 455.54 in its ledger
 
-    track          control, known defect, HEAD is the fix; the review found it blind on BASE
+<!-- cover:start -->
+## At a glance
+
+Apache Fineract keeps a loan's summary row (what every report and statement reads) in step with its transaction ledger. On BASE, when a second tranche was disbursed and the loan charged off the same day, the charge-off left out that morning's down-payment installment. The summary then said the loan owed 505.54 while its own ledger said 455.54, and the general ledger wrote off a different principal again. PR 6444 keeps that installment. **Data integrity, money, SQL.** Control case: the defect is on BASE and HEAD fixes it.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before** (BASE `d8e9014df`): the charge-off asks for the installments up to the transaction date and gets 3, missing that day's down-payment installment; the summary is rebuilt from them.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After** (HEAD `fc04c6095`): the same call returns all 4 installments, so the summary agrees with the ledger.
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          control, known defect, HEAD is the fix; the review found it blind on BASE
     upstream       apache/fineract
     what it is     Core banking platform: loan and savings products, repayment schedules,
                    general ledger, REST API used by banks and microfinance institutions

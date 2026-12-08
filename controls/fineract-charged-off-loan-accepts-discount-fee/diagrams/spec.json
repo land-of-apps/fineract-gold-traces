@@ -1,0 +1,97 @@
+{
+ "summary": "Apache Fineract is a core banking platform. A charged-off working-capital loan has already been written to expense in full. On BASE, such a loan still accepted a new discount fee: its receivable and a deferred-revenue liability grew on a loan the bank had already written off, and the charge-off could no longer be undone. PR 6431 (FINERACT-2455) refuses the fee. **Data integrity, money, SQL, web requests.** Control case: the defect is on BASE and HEAD fixes it.",
+ "flow": {
+  "title": "What goes wrong on BASE",
+  "steps": [
+   {
+    "title": "A 9,000.00 working-capital loan is charged off",
+    "sub": "The whole principal goes to expense; the loan is flagged charged-off"
+   },
+   {
+    "title": "Someone posts a discount fee on it",
+    "sub": "POST /working-capital-loans/1/transactions"
+   },
+   {
+    "title": "makeDiscountFee does not check the charged-off flag",
+    "sub": "The fee is stored and journal entries posted",
+    "tone": "bad"
+   },
+   {
+    "title": "Receivable and deferred revenue grow",
+    "sub": "On a loan already expensed in full",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What the API says",
+   "value": "200 OK",
+   "sub": "The fee is accepted",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "Books inflated",
+   "sub": "A written-off loan owes more, and the charge-off can't be undone",
+   "tone": "bad"
+  },
+  "caption": "From the recorded server requests on BASE 4b95e9d5f and HEAD 1bb89089e (PR 6431), loan 1: charge off, then post a discount fee."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/traces/base/s1_contract_loan1_discount-fee.appmap.json",
+   "caption": "**Before** (BASE `4b95e9d5f`): the discount fee on the charged-off loan is accepted: the loan row is updated and two journal entries are written.",
+   "notes": {
+    "keep": [
+     "makeDiscountFee",
+     "discountFee",
+     "postJournalEntriesForDiscountFee",
+     "sql:update \"m_wc_loan\" set \"discount\"",
+     "sql:insert into \"acc_gl_journal_entry\"",
+     "sql:update \"m_portfolio_command_source\" set \"made_on"
+    ],
+    "title": "Before PR 6431 (BASE 4b95e9d5f)",
+    "subtitle": "A discount fee on a charged-off loan is accepted and posted.",
+    "pageTitle": "Before PR 6431 (BASE 4b95e9d5f)",
+    "setup": false,
+    "notes": [
+     {
+      "after": "makeDiscountFee",
+      "kind": "error",
+      "lines": [
+       "Charged-off loan takes the fee"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/traces/head/s1_contract_loan1_discount-fee.appmap.json",
+   "caption": "**After** (HEAD `1bb89089e`): `makeDiscountFee` refuses the fee with `GeneralPlatformDomainRuleException`; nothing is posted and the command is recorded as failed.",
+   "notes": {
+    "keep": [
+     "makeDiscountFee",
+     "discountFee",
+     "postJournalEntriesForDiscountFee",
+     "sql:update \"m_wc_loan\" set \"discount\"",
+     "sql:insert into \"acc_gl_journal_entry\"",
+     "sql:update \"m_portfolio_command_source\" set \"made_on"
+    ],
+    "title": "After PR 6431 (HEAD 1bb89089e)",
+    "subtitle": "The fee is refused; nothing reaches the ledger.",
+    "pageTitle": "After PR 6431 (HEAD 1bb89089e)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "makeDiscountFee",
+      "kind": "ok",
+      "lines": [
+       "Refused: loan is charged off"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

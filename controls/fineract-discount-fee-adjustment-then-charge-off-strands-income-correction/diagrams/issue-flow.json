@@ -1,0 +1,35 @@
+{
+ "title": "What goes wrong on BASE",
+ "steps": [
+  {
+   "title": "A loan's discount fee is partly released to income",
+   "sub": "By repayments, as the borrower pays down principal"
+  },
+  {
+   "title": "The fee is adjusted down below what was released",
+   "sub": "Now more income has been recognized than the fee allows"
+  },
+  {
+   "title": "The loan is charged off before the nightly job",
+   "sub": "processFinalDiscountFeeAmortization settles the fee"
+  },
+  {
+   "title": "The settlement only ever adds income",
+   "sub": "The excess is never taken back",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the loan page shows",
+  "value": "Charged off",
+  "sub": "The charge-off succeeds",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "Income overstated",
+  "sub": "Excess income kept; deferred revenue below zero",
+  "tone": "bad"
+ },
+ "caption": "From the recorded server requests on BASE cb6195f61 and HEAD 6689f02bc (PR 6434), loan 5: discount fee adjusted to 995, then charged off."
+}

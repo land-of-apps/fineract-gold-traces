@@ -1,0 +1,94 @@
+{
+ "summary": "In Apache Fineract a working-capital loan's discount fee is booked as deferred revenue and released to income as the borrower repays. If the fee is then adjusted down below the income already released, and the loan is charged off or written off before the nightly close-of-business job, BASE never takes the excess income back: income stays overstated and the liability goes negative. PR 6434 (FINERACT-2455) makes the final settlement correct it. **Data integrity, money, SQL.** Control case: the defect is on BASE and HEAD fixes it.",
+ "flow": {
+  "title": "What goes wrong on BASE",
+  "steps": [
+   {
+    "title": "A loan's discount fee is partly released to income",
+    "sub": "By repayments, as the borrower pays down principal"
+   },
+   {
+    "title": "The fee is adjusted down below what was released",
+    "sub": "Now more income has been recognized than the fee allows"
+   },
+   {
+    "title": "The loan is charged off before the nightly job",
+    "sub": "processFinalDiscountFeeAmortization settles the fee"
+   },
+   {
+    "title": "The settlement only ever adds income",
+    "sub": "The excess is never taken back",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What the loan page shows",
+   "value": "Charged off",
+   "sub": "The charge-off succeeds",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "Income overstated",
+   "sub": "Excess income kept; deferred revenue below zero",
+   "tone": "bad"
+  },
+  "caption": "From the recorded server requests on BASE cb6195f61 and HEAD 6689f02bc (PR 6434), loan 5: discount fee adjusted to 995, then charged off."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/traces/base/loan5_charge_off.appmap.json",
+   "caption": "**Before** (BASE `cb6195f61`): the charge-off runs the final amortization, which finds nothing to add and returns without correcting the excess income.",
+   "notes": {
+    "keep": [
+     "chargeOff#1",
+     "sql:update \"m_wc_loan\" set \"is_charged_off\"",
+     "processFinalDiscountFeeAmortization",
+     "discountFeeAmortizationAdjustment",
+     "postJournalEntriesForDiscountFeeAmortizationAdjustment"
+    ],
+    "title": "Before PR 6434 (BASE cb6195f61)",
+    "subtitle": "The final settlement does not take back the excess income.",
+    "pageTitle": "Before PR 6434 (BASE cb6195f61)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "processFinalDiscountFeeAmortization",
+      "kind": "error",
+      "lines": [
+       "No correction posted"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/traces/head/loan5_charge_off.appmap.json",
+   "caption": "**After** (HEAD `6689f02bc`): the final amortization books an adjustment that reverses the excess income and posts its journal entries.",
+   "notes": {
+    "keep": [
+     "chargeOff#1",
+     "sql:update \"m_wc_loan\" set \"is_charged_off\"",
+     "processFinalDiscountFeeAmortization",
+     "discountFeeAmortizationAdjustment",
+     "postJournalEntriesForDiscountFeeAmortizationAdjustment"
+    ],
+    "title": "After PR 6434 (HEAD 6689f02bc)",
+    "subtitle": "The excess income is reversed at charge-off.",
+    "pageTitle": "After PR 6434 (HEAD 6689f02bc)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "postJournalEntriesForDiscountFeeAmortizationAdjustment",
+      "kind": "ok",
+      "lines": [
+       "Excess income reversed"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

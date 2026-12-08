@@ -1,0 +1,79 @@
+{
+ "title": "Before PR 6332 (BASE f5ff16756)",
+ "subtitle": "The fee is paid from the overpayment and never accrued.",
+ "pageTitle": "Before PR 6332 (BASE f5ff16756)",
+ "setup": false,
+ "notes": [
+  {
+   "end": "processOnChargeAdded",
+   "kind": "error",
+   "lines": [
+    "No accrual written"
+   ]
+  }
+ ],
+ "hide": [
+  "apply",
+  "apply#1",
+  "build",
+  "build#1",
+  "build#2",
+  "convertToDatabaseColumn",
+  "convertToDatabaseColumn#1",
+  "convertToDatabaseColumn#2",
+  "convertToDatabaseColumn#3",
+  "convertToEntityAttribute",
+  "convertToEntityAttribute#1",
+  "convertToEntityAttribute#2",
+  "convertToEntityAttribute#3",
+  "findLoanIdsRequiringModelRecalculation",
+  "findLoanIdsRequiringModelRecalculation#1",
+  "fund",
+  "fund#1",
+  "plan",
+  "plan#1",
+  "sql:INSERT INTO \"m_portfolio_command_source\" (\"action_name\", \"checked_on_date_utc\", \"client_id\", \"client_ip\", \"command_as_json\", \"creditbureau_id\", \"entity_name\", \"group_id\", \"idempotency_key\", \"job_name\", \"loan_external_id\", \"loan_id\", \"made_on_date_utc\", \"office_id\", \"organisation_creditbureau_id\", \"product_id\", \"resource_external_id\", \"api_get_url\", \"resource_id\", \"result\", \"result_status_code\", \"is_sanitized\", \"savings_account_id\", \"status\", \"subresource_external_id\", \"subresource_id\", \"transaction_id\", \"checker_id\", \"maker_id\") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+  "sql:INSERT INTO \"m_wc_loan_charge_paid_by\" (\"amount\", \"wc_loan_charge_id\", \"wc_loan_transaction_id\") VALUES (?, ?, ?)",
+  "sql:SELECT \"id\" FROM \"m_appuser\" WHERE (\"id\" = ?)",
+  "sql:SELECT \"id\", \"account_no\", \"activation_date\", \"closedon_date\", \"created_by\", \"created_on_utc\", \"date_of_birth\", \"display_name\", \"email_address\", \"external_id\", \"firstname\", \"fullname\", \"image_id\", \"is_staff\", \"last_modified_by\", \"last_modified_on_utc\", \"lastname\", \"legal_form_enum\", \"middlename\", \"mobile_no\", \"office_joining_date\", \"proposed_transfer_date\", \"reactivated_on_date\", \"rejectedon_date\", \"reopened_on_date\", \"default_savings_account\", \"default_savings_product\", \"status_enum\", \"submittedon_date\", \"withdrawn_on_date\", \"activatedon_userid\", \"client_classification_cv_id\", \"client_type_cv_id\", \"closedon_userid\", \"closure_reason_cv_id\", \"gender_cv_id\", \"office_id\", \"reactivated_on_userid\", \"rejectedon_userid\", \"reject_reason_cv_id\", \"reopened_by_userid\", \"staff_id\", \"sub_status\", \"transfer_to_office_id\", \"withdraw_reason_cv_id\", \"withdraw_on_userid\" FROM \"m_client\" WHERE (\"id\" = ?)",
+  "sql:SELECT \"id\", \"account_no\", \"approvedon_date\", \"approved_principal\", \"is_charged_off\", \"charged_off_on_date\", \"closedon_date\", \"created_by\", \"created_on_utc\", \"expected_maturedon_date\", \"external_id\", \"is_fraud\", \"last_closed_business_date\", \"last_modified_by\", \"last_modified_on_utc\", \"loan_counter\", \"loan_product_counter\", \"loan_status_id\", \"maturedon_date\", \"overpaid_on_date\", \"principal_amount_proposed\", \"rejectedon_date\", \"submittedon_date\", \"total_payment_volume\", \"version\", \"written_off_on_date\", \"amortization_type\", \"breach_grace_days\", \"breach_start_type\", \"delinquency_grace_days\", \"delinquency_start_type\", \"discount\", \"discount_approved\", \"discount_proposed\", \"npv_day_count\", \"period_payment_rate\", \"principal_amount\", \"repayment_every\", \"repayment_frequency_enum\", \"currency_code\", \"currency_digits\", \"currency_multiplesof\", \"breach_id\", \"delinquency_bucket_classification_id\", \"near_breach_id\", \"approvedon_userid\", \"charge_off_reason_cv_id\", \"charged_off_by_userid\", \"client_id\", \"closedon_userid\", \"fund_id\", \"product_id\", \"rejectedon_userid\", \"write_off_reason_cv_id\" FROM \"m_wc_loan\" WHERE (\"id\" = ?)",
+  "sql:SELECT \"id\", \"accounting_type\", \"close_date\", \"description\", \"external_id\", \"name\", \"short_name\", \"start_date\", \"currency_code\", \"currency_digits\", \"currency_multiplesof\", \"max_period_payment_rate\", \"max_principal_amount\", \"min_period_payment_rate\", \"min_principal_amount\", \"amortization_type\", \"breach_grace_days\", \"breach_start_type\", \"delinquency_grace_days\", \"delinquency_start_type\", \"discount\", \"npv_day_count\", \"period_payment_rate\", \"principal_amount\", \"repayment_every\", \"repayment_frequency_enum\", \"breach_id\", \"delinquency_bucket_classification_id\", \"fund_id\", \"near_breach_id\" FROM \"m_wc_loan_product\" WHERE (\"id\" = ?)",
+  "sql:SELECT \"id\", \"action_name\", \"checked_on_date_utc\", \"client_id\", \"client_ip\", \"command_as_json\", \"creditbureau_id\", \"entity_name\", \"group_id\", \"idempotency_key\", \"job_name\", \"loan_external_id\", \"loan_id\", \"made_on_date_utc\", \"office_id\", \"organisation_creditbureau_id\", \"product_id\", \"resource_external_id\", \"api_get_url\", \"resource_id\", \"result\", \"result_status_code\", \"is_sanitized\", \"savings_account_id\", \"status\", \"subresource_external_id\", \"subresource_id\", \"transaction_id\", \"checker_id\", \"maker_id\" FROM \"m_portfolio_command_source\" WHERE (\"id\" = ?)",
+  "sql:SELECT \"id\", \"action_name\", \"checked_on_date_utc\", \"client_id\", \"client_ip\", \"command_as_json\", \"creditbureau_id\", \"entity_name\", \"group_id\", \"idempotency_key\", \"job_name\", \"loan_external_id\", \"loan_id\", \"made_on_date_utc\", \"office_id\", \"organisation_creditbureau_id\", \"product_id\", \"resource_external_id\", \"api_get_url\", \"resource_id\", \"result\", \"result_status_code\", \"is_sanitized\", \"savings_account_id\", \"status\", \"subresource_external_id\", \"subresource_id\", \"transaction_id\", \"checker_id\", \"maker_id\" FROM \"m_portfolio_command_source\" WHERE (((\"action_name\" = ?) AND (\"entity_name\" = ?)) AND (\"idempotency_key\" = ?))",
+  "sql:SELECT \"id\", \"allocation_types\", \"created_by\", \"created_on_utc\", \"last_modified_by\", \"last_modified_on_utc\", \"transaction_type\", \"wc_loan_id\" FROM \"m_wc_loan_payment_allocation_rule\" WHERE (\"wc_loan_id\" = ?)",
+  "sql:SELECT \"id\", \"allocation_types\", \"created_by\", \"created_on_utc\", \"last_modified_by\", \"last_modified_on_utc\", \"transaction_type\", \"wc_loan_product_id\" FROM \"m_wc_loan_product_payment_allocation_rule\" WHERE (\"wc_loan_product_id\" = ?)",
+  "sql:SELECT \"id\", \"breach_overridable\", \"delinquency_bucket_classification_overridable\", \"discount_default_overridable\", \"period_payment_frequency_overridable\", \"period_payment_frequency_type_overridable\", \"wc_loan_product_id\" FROM \"m_wc_loan_product_configurable_attributes\" WHERE (\"wc_loan_product_id\" = ?)",
+  "sql:SELECT \"id\", \"breach_pastdue_amount\", \"created_by\", \"created_on_utc\", \"fee\", \"fee_paid\", \"fee_written_off\", \"last_modified_by\", \"last_modified_on_utc\", \"overpayment_amount\", \"penalty\", \"penalty_paid\", \"penalty_written_off\", \"principal\", \"principal_adjustment\", \"principal_paid\", \"principal_written_off\", \"realized_income_from_discount_fee\", \"total_disbursement\", \"total_discount_fee\", \"total_discount_fee_adjustment\", \"total_recovered\", \"version\", \"wc_loan_id\" FROM \"m_wc_loan_balance\" WHERE (\"wc_loan_id\" = ?)",
+  "sql:SELECT \"id\", \"created_by\", \"created_on_utc\", \"date\", \"last_modified_by\", \"last_modified_on_utc\", \"type\", \"version\" FROM \"m_business_date\"",
+  "sql:SELECT \"id\", \"created_by\", \"created_on_utc\", \"fee_charges_portion\", \"last_modified_by\", \"last_modified_on_utc\", \"overpayment_portion\", \"penalty_charges_portion\", \"principal_portion\", \"version\", \"wc_loan_transaction_id\" FROM \"m_wc_loan_transaction_allocation\" WHERE (\"wc_loan_transaction_id\" = ?)",
+  "sql:SELECT \"id\", \"date_value\", \"description\", \"enabled\", \"is_trap_door\", \"name\", \"string_value\", \"value\" FROM \"c_configuration\" WHERE (\"name\" = ?)",
+  "sql:SELECT \"id\", \"external_id\", \"hierarchy\", \"name\", \"opening_date\", \"parent_id\" FROM \"m_office\" WHERE (\"id\" = ?)",
+  "sql:SELECT \"id\", \"is_active\", \"amount\", \"charge_applies_to_enum\", \"charge_calculation_enum\", \"charge_payment_mode_enum\", \"charge_time_enum\", \"currency_code\", \"is_deleted\", \"is_free_withdrawal\", \"is_payment_type\", \"fee_frequency\", \"fee_interval\", \"fee_on_day\", \"fee_on_month\", \"free_withdrawal_charge_frequency\", \"max_cap\", \"min_cap\", \"name\", \"is_penalty\", \"restart_frequency\", \"restart_frequency_enum\", \"income_or_liability_account_id\", \"payment_type_id\", \"tax_group_id\" FROM \"m_charge\" WHERE (\"id\" = ?)",
+  "sql:SELECT \"id\", \"nonexpired\", \"nonlocked\", \"cannot_change_password\", \"nonexpired_credentials\", \"is_deleted\", \"email\", \"enabled\", \"failed_login_attempts\", \"firsttime_login_remaining\", \"firstname\", \"last_time_password_updated\", \"lastname\", \"is_login_retries_enabled\", \"password\", \"password_never_expires\", \"is_password_reset_enabled\", \"password_reset_required\", \"temporary_password\", \"temporary_password_expiry_time\", \"username\", \"office_id\", \"staff_id\" FROM \"m_appuser\" WHERE (\"id\" = ?)",
+  "sql:SELECT DISTINCT t1.\"id\", t1.\"nonexpired\", t1.\"nonlocked\", t1.\"cannot_change_password\", t1.\"nonexpired_credentials\", t1.\"is_deleted\", t1.\"email\", t1.\"enabled\", t1.\"failed_login_attempts\", t1.\"firsttime_login_remaining\", t1.\"firstname\", t1.\"last_time_password_updated\", t1.\"lastname\", t1.\"is_login_retries_enabled\", t1.\"password\", t1.\"password_never_expires\", t1.\"is_password_reset_enabled\", t1.\"password_reset_required\", t1.\"temporary_password\", t1.\"temporary_password_expiry_time\", t1.\"username\", t1.\"office_id\", t1.\"staff_id\", t0.\"id\", t0.\"external_id\", t0.\"hierarchy\", t0.\"name\", t0.\"opening_date\", t0.\"parent_id\", t2.\"id\", t2.\"description\", t2.\"is_disabled\", t2.\"name\" FROM \"m_appuser\" t1 LEFT OUTER JOIN (\"m_appuser_role\" t3 JOIN \"m_role\" t2 ON (t2.\"id\" = t3.\"role_id\")) ON (t3.\"appuser_id\" = t1.\"id\"), \"m_office\" t0 WHERE ((((t1.\"username\" = ?) AND (t1.\"is_deleted\" = ?)) AND (t1.\"enabled\" = ?)) AND (t0.\"id\" = t1.\"office_id\"))",
+  "sql:SELECT t0.\"id\" FROM \"m_wc_loan\" t0, \"m_wc_loan_amortization_model\" t1 WHERE ((((t1.\"loan_id\" IN (?)) AND (t0.\"loan_status_id\" IN (?,?,?))) AND (t1.\"json_model_version\" <> ?)) AND (t0.\"id\" = t1.\"loan_id\"))",
+  "sql:SELECT t1.\"id\", t1.\"action_name\", t1.\"can_maker_checker\", t1.\"code\", t1.\"entity_name\", t1.\"grouping\" FROM \"m_role_permission\" t0, \"m_permission\" t1 WHERE ((t0.\"role_id\" = ?) AND (t1.\"id\" = t0.\"permission_id\"))",
+  "sql:SELECT t1.\"id\", t1.\"breach_pastdue_amount\", t1.\"created_by\", t1.\"created_on_utc\", t1.\"fee\", t1.\"fee_paid\", t1.\"fee_written_off\", t1.\"last_modified_by\", t1.\"last_modified_on_utc\", t1.\"overpayment_amount\", t1.\"penalty\", t1.\"penalty_paid\", t1.\"penalty_written_off\", t1.\"principal\", t1.\"principal_adjustment\", t1.\"principal_paid\", t1.\"principal_written_off\", t1.\"realized_income_from_discount_fee\", t1.\"total_disbursement\", t1.\"total_discount_fee\", t1.\"total_discount_fee_adjustment\", t1.\"total_recovered\", t1.\"version\", t1.\"wc_loan_id\" FROM \"m_wc_loan_balance\" t1 LEFT OUTER JOIN \"m_wc_loan\" t0 ON (t0.\"id\" = t1.\"wc_loan_id\") WHERE (t0.\"id\" = ?)",
+  "sql:SELECT t1.\"id\", t1.\"created_by\", t1.\"created_on_utc\", t1.\"external_id\", t1.\"last_modified_by\", t1.\"last_modified_on_utc\", t1.\"reversal_external_id\", t1.\"is_reversed\", t1.\"reversed_on_date\", t1.\"submitted_on_date\", t1.\"transaction_amount\", t1.\"transaction_date\", t1.\"transaction_type_id\", t1.\"version\", t1.\"classification_cv_id\", t1.\"wc_loan_id\", t1.\"payment_detail_id\" FROM \"m_wc_loan_transaction\" t1 LEFT OUTER JOIN \"m_wc_loan\" t0 ON (t0.\"id\" = t1.\"wc_loan_id\") WHERE (t0.\"id\" = ?) ORDER BY t1.\"transaction_date\" ASC, t1.\"id\" ASC",
+  "sql:SELECT t1.\"id\", t1.\"description\", t1.\"is_disabled\", t1.\"name\" FROM \"m_appuser_role\" t0, \"m_role\" t1 WHERE ((t0.\"appuser_id\" = ?) AND (t1.\"id\" = t0.\"role_id\"))",
+  "sql:SELECT t1.\"id\", t1.\"is_active\", t1.\"amount\", t1.\"amount_paid\", t1.\"amount_written_off\", t1.\"charge_calculation_type\", t1.\"charge_payment_mode\", t1.\"charge_time_type\", t1.\"created_by\", t1.\"created_on_utc\", t1.\"due_date\", t1.\"external_id\", t1.\"last_modified_by\", t1.\"last_modified_on_utc\", t1.\"is_paid\", t1.\"is_penalty\", t1.\"submitted_on_date\", t1.\"charge_id\", t1.\"loan_id\" FROM \"m_wc_loan\" t0, \"m_wc_loan_charge\" t1 WHERE (((t1.\"loan_id\" = ?) AND (t1.\"is_active\" = ?)) AND (t0.\"id\" = t1.\"loan_id\")) ORDER BY t1.\"due_date\" ASC, t1.\"id\" ASC",
+  "sql:UPDATE \"m_portfolio_command_source\" SET \"client_id\" = ?, \"made_on_date_utc\" = ?, \"office_id\" = ?, \"resource_external_id\" = ?, \"resource_id\" = ?, \"result\" = ?, \"result_status_code\" = ?, \"status\" = ? WHERE (\"id\" = ?)",
+  "sql:UPDATE \"m_portfolio_command_source\" SET \"result\" = ? WHERE (\"id\" = ?)",
+  "sql:UPDATE \"m_wc_loan_balance\" SET \"fee\" = ?, \"last_modified_on_utc\" = ?, \"version\" = ? WHERE ((\"id\" = ?) AND (\"version\" = ?))",
+  "sql:UPDATE \"m_wc_loan_balance\" SET \"overpayment_amount\" = ?, \"fee_paid\" = ?, \"last_modified_on_utc\" = ?, \"version\" = ? WHERE ((\"id\" = ?) AND (\"version\" = ?))",
+  "sql:UPDATE \"m_wc_loan_charge\" SET \"amount_paid\" = ?, \"is_paid\" = ?, \"last_modified_on_utc\" = ? WHERE (\"id\" = ?)",
+  "sql:UPDATE \"m_wc_loan_transaction_allocation\" SET \"fee_charges_portion\" = ?, \"overpayment_portion\" = ?, \"last_modified_on_utc\" = ?, \"version\" = ? WHERE ((\"id\" = ?) AND (\"version\" = ?))",
+  "sql:select   t.id, ts.id as connectionId ,  t.timezone_id as timezoneId , t.name,t.identifier, ts.schema_name as schemaName, ts.schema_server as schemaServer, ts.schema_server_port as schemaServerPort, ts.schema_connection_parameters as schemaConnectionParameters, ts.auto_update as autoUpdate, ts.schema_username as schemaUsername, ts.schema_password as schemaPassword , ts.pool_initial_size as initialSize, ts.pool_validation_interval as validationInterval, ts.pool_remove_abandoned as removeAbandoned, ts.pool_remove_abandoned_timeout as removeAbandonedTimeout, ts.pool_log_abandoned as logAbandoned, ts.pool_abandon_when_percentage_full as abandonedWhenPercentageFull, ts.pool_test_on_borrow as testOnBorrow, ts.pool_max_active as poolMaxActive, ts.pool_min_idle as poolMinIdle, ts.pool_max_idle as poolMaxIdle, ts.pool_suspect_timeout as poolSuspectTimeout, ts.pool_time_between_eviction_runs_millis as poolTimeBetweenEvictionRunsMillis, ts.pool_min_evictable_idle_time_millis as poolMinEvictableIdleTimeMillis, ts.readonly_schema_server as readOnlySchemaServer,  ts.readonly_schema_server_port as readOnlySchemaServerPort,  ts.readonly_schema_name as readOnlySchemaName,  ts.readonly_schema_username as readOnlySchemaUsername,  ts.readonly_schema_password as readOnlySchemaPassword,  ts.readonly_schema_connection_parameters as readOnlySchemaConnectionParameters,  ts.master_password_hash as masterPasswordHash  from tenants t left join tenant_server_connections ts  on t.oltp_Id = ts.id where t.identifier = ?",
+  "sql:select job.display_name from job job where job.currently_running=true and job.updates_allowed=false",
+  "sql:select lastval()"
+ ],
+ "laneLabels": {
+  "package:org/apache/fineract/portfolio/workingcapitalloan/api": {
+   "sub": "WorkingCapitalLoanChargesApiResource"
+  }
+ },
+ "rootLaneName": "API client",
+ "expand": [
+  "package:org/apache/fineract/portfolio/workingcapitalloan/service"
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "summary": "In Apache Fineract, when a borrower has overpaid a working-capital loan, a fee added afterwards is paid straight out of the overpayment. With accruals recorded on due dates, BASE never books that fee as earned income, because the nightly job skips overpaid loans. The fee is collected but never shows up as accrued fee income. PR 6332 accrues it when it is added. **Data integrity, money, SQL, web requests.** Control case: the defect is on BASE and HEAD fixes it.",
+ "flow": {
+  "title": "What goes wrong on BASE",
+  "steps": [
+   {
+    "title": "A borrower overpays a working-capital loan",
+    "sub": "Repayment of 9,100.00"
+   },
+   {
+    "title": "A fee of 40.00 is added to the loan",
+    "sub": "POST /working-capital-loans/1/charges"
+   },
+   {
+    "title": "The fee is paid from the overpayment at once",
+    "sub": "applyChargePayment"
+   },
+   {
+    "title": "No accrual is written, now or later",
+    "sub": "The nightly job does not visit overpaid loans",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What the loan shows",
+   "value": "Fee paid",
+   "sub": "40.00 collected",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "Never accrued",
+   "sub": "Fee income missing from the books",
+   "tone": "bad"
+  },
+  "caption": "From the recorded server requests on BASE f5ff16756 and HEAD 02b49e20f (PR 6332), loan 1: overpaid, then a 40.00 fee added."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/traces/base/loan1_add_fee_40_while_overpaid.appmap.json",
+   "caption": "**Before** (BASE `f5ff16756`): the fee is stored and paid from the overpayment; `processOnChargeAdded` writes no accrual.",
+   "notes": {
+    "keep": [
+     "createLoanCharge#2",
+     "applyChargePayment",
+     "processOnChargeAdded",
+     "accrueOnClosure",
+     "processClosureAccruals",
+     "accrual",
+     "sql:insert into \"m_wc_loan_charge\" "
+    ],
+    "title": "Before PR 6332 (BASE f5ff16756)",
+    "subtitle": "The fee is paid from the overpayment and never accrued.",
+    "pageTitle": "Before PR 6332 (BASE f5ff16756)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "processOnChargeAdded",
+      "kind": "error",
+      "lines": [
+       "No accrual written"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/traces/head/loan1_add_fee_40_while_overpaid.appmap.json",
+   "caption": "**After** (HEAD `02b49e20f`): adding the fee to an overpaid loan also runs the closure accruals, so the fee is accrued.",
+   "notes": {
+    "keep": [
+     "createLoanCharge#2",
+     "applyChargePayment",
+     "processOnChargeAdded",
+     "accrueOnClosure",
+     "processClosureAccruals",
+     "accrual",
+     "sql:insert into \"m_wc_loan_charge\" "
+    ],
+    "title": "After PR 6332 (HEAD 02b49e20f)",
+    "subtitle": "The fee is accrued when it is added.",
+    "pageTitle": "After PR 6332 (HEAD 02b49e20f)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "accrueOnClosure",
+      "kind": "ok",
+      "lines": [
+       "Fee accrued"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

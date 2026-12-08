@@ -1,0 +1,36 @@
+{
+ "title": "What goes wrong on BASE",
+ "steps": [
+  {
+   "title": "A 9,000.00 working-capital loan is charged off",
+   "sub": "The whole principal goes to expense; the loan is flagged charged-off"
+  },
+  {
+   "title": "Someone posts a discount fee on it",
+   "sub": "POST /working-capital-loans/1/transactions"
+  },
+  {
+   "title": "makeDiscountFee does not check the charged-off flag",
+   "sub": "The fee is stored and journal entries posted",
+   "tone": "bad"
+  },
+  {
+   "title": "Receivable and deferred revenue grow",
+   "sub": "On a loan already expensed in full",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the API says",
+  "value": "200 OK",
+  "sub": "The fee is accepted",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "Books inflated",
+  "sub": "A written-off loan owes more, and the charge-off can't be undone",
+  "tone": "bad"
+ },
+ "caption": "From the recorded server requests on BASE 4b95e9d5f and HEAD 1bb89089e (PR 6431), loan 1: charge off, then post a discount fee."
+}

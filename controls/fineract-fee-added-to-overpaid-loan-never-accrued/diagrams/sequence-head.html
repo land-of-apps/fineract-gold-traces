@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After PR 6332 (HEAD 02b49e20f)</title>
+<style>
+:root{
+  --bg:#f7f7f5; --card:#ffffff; --ink:#1d1f23; --muted:#6b7078; --line:#c9ccd1;
+  --lane:#e9ebee; --call:#2f5fd0; --sql:#7a4fc4; --err:#c7362f; --err-bg:#fdecea;
+  --ghost:#8a9099; --client:#b7791f; --client-bg:#fff6e6; --ok:#2e7d4f;
+  --add:#2e7d4f; --del:#c7362f; --chg:#b7791f; --mov:#2f7f99;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --card:#1e2125; --ink:#e7e9ec; --muted:#9aa0a8; --line:#3a3f46;
+    --lane:#262a30; --call:#7aa2ff; --sql:#b896f5; --err:#ff7a70; --err-bg:#3a1f1d;
+    --ghost:#7d838b; --client:#e3a948; --client-bg:#33291a; --ok:#6ccf94;
+    --add:#6ccf94; --del:#ff7a70; --chg:#e3a948; --mov:#6cc3df;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --card:#1e2125; --ink:#e7e9ec; --muted:#9aa0a8; --line:#3a3f46;
+  --lane:#262a30; --call:#7aa2ff; --sql:#b896f5; --err:#ff7a70; --err-bg:#3a1f1d;
+  --ghost:#7d838b; --client:#e3a948; --client-bg:#33291a; --ok:#6ccf94;
+  --add:#6ccf94; --del:#ff7a70; --chg:#e3a948; --mov:#6cc3df;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:20px 16px 40px}
+main{margin:0 auto}
+h1{font-size:19px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.diagram{overflow-x:auto;padding:8px 6px}
+.diagram svg{display:block;min-width:600px;width:100%;height:auto}
+
+/* svg text */
+svg text{font-family:inherit;fill:var(--ink);font-size:11.5px}
+svg .mono{font-family:var(--mono)}
+svg .bold{font-weight:700}
+.t-head{font-size:12.5px;font-weight:600;text-anchor:middle}
+.t-headsub{font-size:10.5px;text-anchor:middle;fill:var(--muted)}
+.t-step{font-size:11px;font-weight:700;fill:var(--muted)}
+.t-label{font-size:12px}
+.t-note{font-size:11.5px}
+.t-small{font-size:10.5px}
+.t-muted{fill:var(--muted)}
+.c-call{fill:var(--ink)}
+.c-sql{fill:var(--sql)}
+.c-err,.c-error{fill:var(--err)}
+.c-client{fill:var(--client)}
+.c-info{fill:var(--muted)}
+.c-ok{fill:var(--ok)}
+.d-add{fill:var(--add)} .d-del{fill:var(--del);text-decoration:line-through}
+.d-chg{fill:var(--chg)} .d-mov{fill:var(--mov)}
+
+/* svg shapes */
+.head{fill:var(--lane);stroke:var(--line)}
+.head-client{fill:var(--client-bg);stroke:var(--client);stroke-dasharray:4 3}
+.lifeline{stroke:var(--line);stroke-width:1.2;stroke-dasharray:3 4}
+.setup{fill:var(--lane)}
+.loopbox{fill:none;stroke:var(--line);stroke-dasharray:2 3}
+.act{fill:var(--card);stroke:var(--call)}
+.act-err{fill:var(--err-bg);stroke:var(--err)}
+.note{stroke-width:1}
+.note-client{fill:var(--client-bg);stroke:var(--client)}
+.note-error{fill:var(--err-bg);stroke:var(--err)}
+.note-info{fill:var(--lane);stroke:var(--line)}
+.note-ok{fill:var(--card);stroke:var(--ok)}
+line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
+.s-call{stroke:var(--call)} .s-sql{stroke:var(--sql)} .s-err{stroke:var(--err);stroke-width:1.8}
+.s-client{stroke:var(--client)} .s-add{stroke:var(--add)} .s-del{stroke:var(--del);stroke-dasharray:5 3}
+.s-chg{stroke:var(--chg)} .s-mov{stroke:var(--mov)}
+.dashed{stroke-dasharray:6 4}
+.f-call{fill:var(--call)} .f-sql{fill:var(--sql)} .f-err{fill:var(--err)} .f-client{fill:var(--client)}
+.f-add{fill:var(--add)} .f-del{fill:var(--del)} .f-chg{fill:var(--chg)} .f-mov{fill:var(--mov)}
+
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin-top:8px}
+.lg::before{content:"";display:inline-block;width:18px;height:0;border-top:2px solid var(--line);margin-right:6px;vertical-align:middle}
+.lg-call::before{border-color:var(--call)} .lg-sql::before{border-color:var(--sql)}
+.lg-err::before{border-color:var(--err)} .lg-client::before{border-color:var(--client);border-top-style:dashed}
+.lg-loop::before{border-top-style:dotted} .lg-add::before{border-color:var(--add)}
+.lg-del::before{border-color:var(--del);border-top-style:dashed} .lg-chg::before{border-color:var(--chg)}
+.lg-mov::before{border-color:var(--mov)}
+
+</style>
+</head>
+<body>
+<main style="max-width:1880px">
+  <h1>After PR 6332 (HEAD 02b49e20f)</h1>
+  <p class="sub">The fee is accrued when it is added.</p>
+  <div class="card diagram">
+<svg viewBox="0 0 1820 494" role="img" aria-label="After PR 6332 (HEAD 02b49e20f)">
+<defs>
+<marker id="m-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-call"/></marker>
+<marker id="m-sql" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-sql"/></marker>
+<marker id="m-err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-err"/></marker>
+<marker id="m-client" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-client"/></marker>
+<marker id="m-add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-add"/></marker>
+<marker id="m-del" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-del"/></marker>
+<marker id="m-chg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-chg"/></marker>
+<marker id="m-mov" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-mov"/></marker>
+</defs>
+<rect x="10" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="80" y="28" class="t-head">API client</text>
+<text x="80" y="43" class="t-headsub ">the recorded test</text>
+<line x1="80" y1="50" x2="80" y2="464" class="lifeline"/>
+<rect x="474" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="544" y="35" class="t-head" textLength="128" lengthAdjust="spacingAndGlyphs">HTTP server requests</text>
+<line x1="544" y1="50" x2="544" y2="464" class="lifeline"/>
+<rect x="664" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="734" y="28" class="t-head">api</text>
+<text x="734" y="43" class="t-headsub " textLength="128" lengthAdjust="spacingAndGlyphs">WorkingCapitalLoanChargesApiResource</text>
+<line x1="734" y1="50" x2="734" y2="464" class="lifeline"/>
+<rect x="854" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="924" y="35" class="t-head" textLength="128" lengthAdjust="spacingAndGlyphs">WorkingCapitalLoanChargeWritePlatformServiceImpl</text>
+<line x1="924" y1="50" x2="924" y2="464" class="lifeline"/>
+<rect x="1044" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="1114" y="28" class="t-head">domain</text>
+<text x="1114" y="43" class="t-headsub " textLength="128" lengthAdjust="spacingAndGlyphs">WorkingCapitalLoanTransaction</text>
+<line x1="1114" y1="50" x2="1114" y2="464" class="lifeline"/>
+<rect x="1234" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="1304" y="35" class="t-head" textLength="128" lengthAdjust="spacingAndGlyphs">WorkingCapitalLoanChargePaymentHandler</text>
+<line x1="1304" y1="50" x2="1304" y2="464" class="lifeline"/>
+<rect x="1424" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="1494" y="35" class="t-head" textLength="128" lengthAdjust="spacingAndGlyphs">WorkingCapitalLoanChargeAccrualService</text>
+<line x1="1494" y1="50" x2="1494" y2="464" class="lifeline"/>
+<rect x="1670" y="10" width="140" height="40" rx="7" class="head"/>
+<text x="1740" y="35" class="t-head">Database</text>
+<line x1="1740" y1="50" x2="1740" y2="464" class="lifeline"/>
+<rect x="1298" y="222" width="12" height="14" class="act act-call"/>
+<rect x="1488" y="262" width="12" height="14" class="act act-call"/>
+<rect x="1108" y="366" width="12" height="14" class="act act-call"/>
+<rect x="1494" y="332" width="12" height="46" class="act act-call"/>
+<rect x="1488" y="302" width="12" height="122" class="act act-call"/>
+<rect x="918" y="154" width="12" height="276" class="act act-call"/>
+<rect x="728" y="120" width="12" height="316" class="act act-call"/>
+<rect x="538" y="86" width="12" height="356" class="act act-call"/>
+<text x="312" y="78" text-anchor="middle" class="t-label mono c-call">POST /fineract-provider/api/v1/working-capital-loans/1/charges</text>
+<line x1="86" y1="86" x2="537" y2="86" class="s-call" marker-end="url(#m-call)"/>
+<text x="639" y="112" text-anchor="middle" class="t-label mono c-call">createLoanCharge()</text>
+<line x1="550" y1="120" x2="727" y2="120" class="s-call" marker-end="url(#m-call)"/>
+<text x="829" y="146" text-anchor="middle" class="t-label mono c-call">createLoanCharge()</text>
+<line x1="740" y1="154" x2="917" y2="154" class="s-call" marker-end="url(#m-call)"/>
+<text x="1332" y="180" text-anchor="middle" class="t-label mono c-sql"><title>INSERT INTO &quot;m_wc_loan_charge&quot; (&quot;is_active&quot;, &quot;amount&quot;, &quot;amount_paid&quot;, &quot;amount_written_off&quot;, &quot;charge_calculation_type&quot;, &quot;charge_payment_mode&quot;, &quot;charge_time_type&quot;, &quot;created_by&quot;, &quot;created_on_utc&quot;, &quot;due_date&quot;, &quot;external_id&quot;, &quot;last_modified_by&quot;, &quot;last_modified_on_utc&quot;, &quot;is_paid&quot;, &quot;is_penalty&quot;, &quot;submitted_on_date&quot;, &quot;charge_id&quot;, &quot;loan_id&quot;) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)</title>INSERT INTO &quot;m_wc_loan_charge&quot; (&quot;is_active&quot;…</text>
+<line x1="930" y1="188" x2="1733" y2="188" class="s-sql" marker-end="url(#m-sql)"/>
+<text x="1114" y="214" text-anchor="middle" class="t-label mono c-call">applyChargePayment()</text>
+<line x1="930" y1="222" x2="1297" y2="222" class="s-call" marker-end="url(#m-call)"/>
+<text x="1209" y="254" text-anchor="middle" class="t-label mono c-call">processOnChargeAdded()</text>
+<line x1="930" y1="262" x2="1487" y2="262" class="s-call" marker-end="url(#m-call)"/>
+<text x="1209" y="294" text-anchor="middle" class="t-label mono c-call">accrueOnClosure()</text>
+<line x1="930" y1="302" x2="1487" y2="302" class="s-call" marker-end="url(#m-call)"/>
+<path d="M1500,322 h40 v18 h-34" fill="none" class="s-call" marker-end="url(#m-call)"/>
+<text x="1548" y="335" class="t-label mono">processClosureAccruals()</text>
+<text x="1304" y="358" text-anchor="middle" class="t-label mono c-call">accrual()</text>
+<line x1="1494" y1="366" x2="1121" y2="366" class="s-call" marker-end="url(#m-call)"/>
+<rect x="1510" y="390" width="93.3" height="28" rx="7" class="note note-ok"/>
+<text x="1522" y="408" class="t-note c-ok">Fee accrued</text>
+<text x="910" y="486" text-anchor="middle" class="t-muted t-small">Calls, SQL and exceptions are from the recording.</text>
+</svg>
+  <div class="legend"><span class="lg lg-call">function call (recorded)</span><span class="lg lg-sql">SQL (recorded)</span></div>
+  </div>
+</main>
+</body>
+</html>

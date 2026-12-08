@@ -1,0 +1,36 @@
+{
+ "title": "What goes wrong on BASE",
+ "steps": [
+  {
+   "title": "A working-capital loan carries a discount fee",
+   "sub": "Booked to Deferred Interest Revenue, earned over time"
+  },
+  {
+   "title": "The loan is written off",
+   "sub": "POST /working-capital-loans/{id}/transactions"
+  },
+  {
+   "title": "The write-off posts the loss",
+   "sub": "But never settles the unearned fee",
+   "tone": "bad"
+  },
+  {
+   "title": "990.39 stays in the liability account",
+   "sub": "On a loan that is now closed",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the loan shows",
+  "value": "Written off",
+  "sub": "The loan is closed",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "990.39 stranded",
+  "sub": "Liability left on a closed loan; loss booked gross",
+  "tone": "bad"
+ },
+ "caption": "From the recorded server requests on BASE 1bb89089e and HEAD 3597c668f (PR 6428), the write-off step of scenario uc24."
+}

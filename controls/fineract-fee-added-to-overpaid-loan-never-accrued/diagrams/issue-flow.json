@@ -1,0 +1,35 @@
+{
+ "title": "What goes wrong on BASE",
+ "steps": [
+  {
+   "title": "A borrower overpays a working-capital loan",
+   "sub": "Repayment of 9,100.00"
+  },
+  {
+   "title": "A fee of 40.00 is added to the loan",
+   "sub": "POST /working-capital-loans/1/charges"
+  },
+  {
+   "title": "The fee is paid from the overpayment at once",
+   "sub": "applyChargePayment"
+  },
+  {
+   "title": "No accrual is written, now or later",
+   "sub": "The nightly job does not visit overpaid loans",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the loan shows",
+  "value": "Fee paid",
+  "sub": "40.00 collected",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "Never accrued",
+  "sub": "Fee income missing from the books",
+  "tone": "bad"
+ },
+ "caption": "From the recorded server requests on BASE f5ff16756 and HEAD 02b49e20f (PR 6332), loan 1: overpaid, then a 40.00 fee added."
+}

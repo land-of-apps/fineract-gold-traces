@@ -1,6 +1,37 @@
 # Fineract: a fee added to an overpaid working-capital loan is collected and never accrued
 
-    track          control, defect on BASE fixed by HEAD; the PR calls itself a feature, the review found the gap blind on BASE
+<!-- cover:start -->
+## At a glance
+
+In Apache Fineract, when a borrower has overpaid a working-capital loan, a fee added afterwards is paid straight out of the overpayment. With accruals recorded on due dates, BASE never books that fee as earned income, because the nightly job skips overpaid loans. The fee is collected but never shows up as accrued fee income. PR 6332 accrues it when it is added. **Data integrity, money, SQL, web requests.** Control case: the defect is on BASE and HEAD fixes it.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before** (BASE `f5ff16756`): the fee is stored and paid from the overpayment; `processOnChargeAdded` writes no accrual.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After** (HEAD `02b49e20f`): adding the fee to an overpaid loan also runs the closure accruals, so the fee is accrued.
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          control, defect on BASE fixed by HEAD; the PR calls itself a feature, the review found the gap blind on BASE
     upstream       apache/fineract
     what it is     Core banking platform: loan and savings products, general ledger, REST API
                    used by banks and microfinance institutions

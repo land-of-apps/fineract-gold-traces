@@ -1,0 +1,36 @@
+{
+ "title": "What goes wrong on BASE",
+ "steps": [
+  {
+   "title": "A second tranche is disbursed with a 50.00 down payment",
+   "sub": "A zero-length installment is created that morning"
+  },
+  {
+   "title": "The loan is charged off the same day",
+   "sub": "The schedule is rebuilt from installments up to today"
+  },
+  {
+   "title": "The selection uses a strict date comparison",
+   "sub": "Today's down-payment installment is left out",
+   "tone": "bad"
+  },
+  {
+   "title": "The 50.00 down payment has nowhere to belong",
+   "sub": "The summary counts it as an overpayment",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the charge-off reports",
+  "value": "Charged off",
+  "sub": "The request succeeds",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "505.54 vs 455.54",
+  "sub": "Summary and ledger disagree by 50.00",
+  "tone": "bad"
+ },
+ "caption": "From the recorded server requests on BASE d8e9014df and HEAD fc04c6095 (PR 6444): getInstallmentsUpToTransactionDate(2026-06-10) returns 3 installments on BASE and 4 on HEAD."
+}
